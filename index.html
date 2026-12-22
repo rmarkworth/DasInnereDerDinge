@@ -32,6 +32,7 @@
 }
 /* Seiten-CSS: Signalgelb für den Hauptknopf überall, das Signet, Bildgrößen, Name über die ganze Breite */
 .btn--primary { --action: #fdc73b; --action-ink: #15252a; }
+.btn--primary:focus-visible { outline: 2px solid #15252a !important; outline-offset: 2px !important; box-shadow: 0 0 0 2px #ffffff !important; }
 .nav__logo img { width: 36px; height: 36px; }
 .tile__media { --tile-ratio: 4 / 5; }
 .tile__media > img { object-position: 45% 50%; }
@@ -40,7 +41,12 @@
 @media (max-width: 639px) { .nav:not(.is-open) .nav__actions { display: none; } .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: auto; } }
 @media (max-width: 1023px) { .tile__media { --tile-ratio: 4 / 3; } .statement .mo-wh__text { font-size: clamp(34px, 6.2vw, 78px); } }
 @media (min-width: 640px) and (max-width: 1023px) { .hero--photo { --photo: 54svh; } .footer .closing__links .footer__col { grid-column: auto / span 6; } }
-@media (max-width: 639px) { main > .section > .wrap > .grid.fill { flex: 1 0 auto; } main .grid.fill > .frame--fill { flex: 0 0 auto; height: 200px; min-height: 0; } main #innenleben .grid.fill > .frame--fill { height: 310px; } }
+@media (max-width: 639px) { main > .section > .wrap > .grid.fill { flex: 1 0 auto; } main .grid.fill > .frame--fill { flex: 0 0 auto; height: 200px; min-height: 0; } main #innenleben .grid.fill > .frame--fill { height: 285px; } }
+/* fünf Folgen: am Rechner nebeneinander, darunter als Liste mit Bild links */
+.folgenreihe { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gutter); }
+.folge__text { display: grid; gap: var(--s-2); margin-top: var(--s-3); } .folge__text > * { margin: 0; }
+@media (max-width: 1023px) { .folgenreihe { grid-template-columns: 1fr; gap: var(--s-4); } .folgenreihe .tile { display: grid; grid-template-columns: minmax(112px, 28%) 1fr; column-gap: var(--s-5); align-items: center; } .folge__text { margin: 0; } }
+@media (max-width: 639px) { .folgenreihe { gap: var(--s-3); } .folge__text { gap: var(--s-1); } }
 .gitterbild { margin-top: var(--s-6); min-height: 200px !important; } .schritte { row-gap: var(--s-5); } .schritte h3 { margin-bottom: var(--s-2); }
 @media (min-width: 1024px) and (max-width: 1279px) { .closing .close__word { font-size: 9.2vw; } }
 main .stack-4 > ul.rows { margin-top: var(--s-5); }
@@ -64,9 +70,9 @@ main > section.rechtstext { height: auto; min-height: 100svh; }
     <nav class="nav__links" aria-label="Hauptmenü">
       <div class="nav__item"><a class="nav__link" href="#folgen">Folgen <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="nav__menu"><div class="wrap grid">
-          <a class="menu-card span-4" href="#weitere"><span class="panel"><img class="frame__img" src="img/motor-1200.webp" srcset="img/motor-640.webp 640w, img/motor-1200.webp 1200w" sizes="410px" alt="" width="1200" height="900" loading="lazy" data-source="client" data-subject="motor"></span><span class="t-card">Motor</span><span class="t-small muted">Was macht der Sprit im Motor?</span></a>
           <a class="menu-card span-4" href="#weitere"><span class="panel"><img class="frame__img" src="img/heizung-1200.webp" srcset="img/heizung-640.webp 640w, img/heizung-1200.webp 1200w" sizes="410px" alt="" width="1200" height="900" loading="lazy" data-source="client" data-subject="heizung"></span><span class="t-card">Heizung</span><span class="t-small muted">Warum wird die Heizung warm?</span></a>
-          <a class="menu-card span-4" href="#weitere"><span class="panel"><img class="frame__img" src="img/zaehler-1200.webp" srcset="img/zaehler-640.webp 640w, img/zaehler-1200.webp 1200w" sizes="410px" alt="" width="1200" height="900" loading="lazy" data-source="client" data-subject="zaehler"></span><span class="t-card">Strom</span><span class="t-small muted">Was passiert, wenn du das Licht anmachst?</span></a>
+          <a class="menu-card span-4" href="#weitere"><span class="panel"><img class="frame__img" src="img/leitungswasser-1200.webp" srcset="img/leitungswasser-640.webp 640w, img/leitungswasser-1200.webp 1200w" sizes="410px" alt="" width="1200" height="900" loading="lazy" data-source="client" data-subject="leitungswasser"></span><span class="t-card">Leitungswasser</span><span class="t-small muted">Woher kommt dein Leitungswasser?</span></a>
+          <a class="menu-card span-4" href="#weitere"><span class="panel"><img class="frame__img" src="img/motor-1200.webp" srcset="img/motor-640.webp 640w, img/motor-1200.webp 1200w" sizes="410px" alt="" width="1200" height="900" loading="lazy" data-source="client" data-subject="motor"></span><span class="t-card">Motor</span><span class="t-small muted">Was macht der Sprit im Motor?</span></a>
         </div></div></div>
       <div class="nav__item"><a class="nav__link" href="#innenleben">Innenleben</a></div>
       <div class="nav__item"><a class="nav__link" href="#entstehung">Entstehung</a></div>
@@ -100,12 +106,13 @@ main > section.rechtstext { height: auto; min-height: 100svh; }
 
   <section class="section" id="weitere" aria-labelledby="weitere-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="weitere-h">Vier weitere Folgen sind geplant</h2><p>Jede beginnt mit etwas, das du schon hundertmal getan hast.</p></div>
-      <div class="grid">
-        <article class="tile span-3"><div class="tile__media"><img class="frame__img" src="img/toilette-1200.webp" srcset="img/toilette-640.webp 640w, img/toilette-1200.webp 1200w" sizes="(min-width: 1024px) 520px, (min-width: 640px) 48vw, 48vw" alt="Toilette mit offenem Spülkasten, das Wasser leuchtet blau" width="1200" height="900" loading="lazy" data-source="client" data-subject="toilette"></div><h3 class="t-card">Was passiert nach der Spülung?</h3><p>Vom Spülkasten bis in den Fluss.</p></article>
-        <article class="tile span-3"><div class="tile__media"><img class="frame__img" src="img/heizung-1200.webp" srcset="img/heizung-640.webp 640w, img/heizung-1200.webp 1200w" sizes="(min-width: 1024px) 520px, (min-width: 640px) 48vw, 48vw" alt="Aufgeschnittener Heizkörper mit rot leuchtendem Heizwasser und Umwälzpumpe" width="1200" height="900" loading="lazy" data-source="client" data-subject="heizung"></div><h3 class="t-card">Warum wird die Heizung warm?</h3><p>Vom Thermostat bis zur Wärmequelle.</p></article>
-        <article class="tile span-3"><div class="tile__media"><img class="frame__img" src="img/zaehler-1200.webp" srcset="img/zaehler-640.webp 640w, img/zaehler-1200.webp 1200w" sizes="(min-width: 1024px) 520px, (min-width: 640px) 48vw, 48vw" alt="Offener Zählerschrank mit Stromzähler, Sicherungen und Kabeln" width="1200" height="900" loading="lazy" data-source="client" data-subject="zaehler"></div><h3 class="t-card">Was passiert, wenn du das Licht anmachst?</h3><p>Vom Schalter bis ins Kraftwerk.</p></article>
-        <article class="tile span-3"><div class="tile__media"><img class="frame__img" src="img/motor-1200.webp" srcset="img/motor-640.webp 640w, img/motor-1200.webp 1200w" sizes="(min-width: 1024px) 520px, (min-width: 640px) 48vw, 48vw" alt="Aufgeschnittener Zylinder mit Kolben, Ventilen und Kurbelwelle" width="1200" height="900" loading="lazy" data-source="client" data-subject="motor"></div><h3 class="t-card">Was macht der Sprit im Motor?</h3><p>Vom Tank bis ans Rad.</p></article>
+      <div class="section-head"><h2 id="weitere-h">Fünf weitere Folgen sind geplant</h2><p>Jede beginnt mit etwas, das du schon hundertmal getan hast.</p></div>
+      <div class="folgenreihe">
+        <article class="tile"><div class="tile__media"><img class="frame__img" src="img/heizung-1200.webp" srcset="img/heizung-640.webp 640w, img/heizung-1200.webp 1200w" sizes="(min-width: 1024px) 480px, (min-width: 640px) 240px, 140px" alt="Aufgeschnittener Heizkörper mit rot leuchtendem Heizwasser und Umwälzpumpe" width="1200" height="900" loading="lazy" data-source="client" data-subject="heizung"></div><div class="folge__text"><h3 class="t-card">Warum wird die Heizung warm?</h3><p>Vom Thermostat bis zur Wärmequelle.</p></div></article>
+        <article class="tile"><div class="tile__media"><img class="frame__img" src="img/leitungswasser-1200.webp" srcset="img/leitungswasser-640.webp 640w, img/leitungswasser-1200.webp 1200w" sizes="(min-width: 1024px) 480px, (min-width: 640px) 240px, 140px" alt="Waschbecken mit laufendem Hahn, darunter Wasserzähler, Filter und Leitung mit blau leuchtendem Wasser" width="1200" height="900" loading="lazy" data-source="client" data-subject="leitungswasser"></div><div class="folge__text"><h3 class="t-card">Woher kommt dein Leitungswasser?</h3><p>Vom Hahn bis zum Regen.</p></div></article>
+        <article class="tile"><div class="tile__media"><img class="frame__img" src="img/motor-1200.webp" srcset="img/motor-640.webp 640w, img/motor-1200.webp 1200w" sizes="(min-width: 1024px) 480px, (min-width: 640px) 240px, 140px" alt="Aufgeschnittener Zylinder mit Kolben, Ventilen und Kurbelwelle" width="1200" height="900" loading="lazy" data-source="client" data-subject="motor"></div><div class="folge__text"><h3 class="t-card">Was macht der Sprit im Motor?</h3><p>Vom Tank bis ans Rad.</p></div></article>
+        <article class="tile"><div class="tile__media"><img class="frame__img" src="img/toilette-1200.webp" srcset="img/toilette-640.webp 640w, img/toilette-1200.webp 1200w" sizes="(min-width: 1024px) 480px, (min-width: 640px) 240px, 140px" alt="Toilette mit offenem Spülkasten, das Wasser leuchtet blau" width="1200" height="900" loading="lazy" data-source="client" data-subject="toilette"></div><div class="folge__text"><h3 class="t-card">Was passiert nach der Spülung?</h3><p>Vom Spülkasten bis in den Fluss.</p></div></article>
+        <article class="tile"><div class="tile__media"><img class="frame__img" src="img/zaehler-1200.webp" srcset="img/zaehler-640.webp 640w, img/zaehler-1200.webp 1200w" sizes="(min-width: 1024px) 480px, (min-width: 640px) 240px, 140px" alt="Offener Zählerschrank mit Stromzähler, Sicherungen und Kabeln" width="1200" height="900" loading="lazy" data-source="client" data-subject="zaehler"></div><div class="folge__text"><h3 class="t-card">Was passiert, wenn du das Licht anmachst?</h3><p>Vom Schalter bis ins Kraftwerk.</p></div></article>
       </div>
     </div>
   </section>
@@ -146,7 +153,7 @@ main > section.rechtstext { height: auto; min-height: 100svh; }
   <div class="wrap">
     <div class="closing__cta close--word">
       <div class="section-head--split">
-        <div><h2 id="close-h">Fünf Folgen über Alltagstechnik</h2><p class="t-lead">Die erste handelt vom Sprit und ist in Arbeit.</p></div>
+        <div><h2 id="close-h">Sechs Folgen über Alltagstechnik</h2><p class="t-lead">Die erste handelt vom Sprit und ist in Arbeit.</p></div>
         <a class="btn btn--primary" href="#folgen">Folgenplan ansehen<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
       <p class="close__word" aria-hidden="true">Das Innere der Dinge</p>

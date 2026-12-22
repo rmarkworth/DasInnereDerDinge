@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="de" data-type="product" data-radius="soft" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Woher kommt Benzin? Der Weg vom Ölfeld bis zur Zapfsäule</title>
+<meta name="description" content="Woher kommt dein Benzin? Vom Ölfeld über Pipeline, Raffinerie und Tanklager bis zur Zapfpistole, einfach erklärt, mit Zahlen für 2025 und 2026.">
+<meta name="site-kind" content="other"><meta name="page-type" content="product">
+<meta property="og:type" content="article"><meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Woher kommt Benzin? Der Weg vom Ölfeld bis zur Zapfsäule">
+<meta property="og:description" content="Woher kommt dein Benzin? Vom Ölfeld über Pipeline, Raffinerie und Tanklager bis zur Zapfpistole, einfach erklärt, mit Zahlen für 2025 und 2026.">
+<meta property="og:image" content="https://rmarkworth.github.io/DasInnereDerDinge/img/sprit-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f1efe6">
+<link rel="canonical" href="https://rmarkworth.github.io/DasInnereDerDinge/woher-kommt-benzin.html">
+<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+@font-face { font-family: "Archivo"; src: url("fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --p-bg: #f1efe6; --p-surface: #e4e2d8; --p-ink: #15252a; --p-muted: #4c5b60;
+  --p-accent: #035a67; --p-accent-ink: #ffffff; --p-action: #035a67; --p-action-ink: #ffffff;
+  --p-inv-bg: #023f4a; --p-inv-surface: #0b4d59; --p-inv-ink: #f1efe6; --p-inv-muted: #b9cbcc;
+  --p-inv-accent: #fdc73b; --p-inv-accent-ink: #15252a; --p-inv-action: #fdc73b; --p-inv-action-ink: #15252a;
+  --font-display: "Archivo", "Franklin Gothic Medium", Arial, sans-serif; --font-text: "Archivo", Arial, sans-serif;
+  --display-weight: 700; --display-tracking: -0.022em; --display-tracking-xl: -0.03em; --ly-scale: .86;
+}
+/* Seiten-CSS: Signalgelb für den Hauptknopf überall, das Signet, Bildgrößen, Name über die ganze Breite */
+.btn--primary { --action: #fdc73b; --action-ink: #15252a; }
+.btn--primary:focus-visible { outline: 2px solid #15252a !important; outline-offset: 2px !important; box-shadow: 0 0 0 2px #ffffff !important; }
+.nav__logo img { width: 36px; height: 36px; }
+.tile__media { --tile-ratio: 4 / 5; }
+.tile__media > img { object-position: 45% 50%; }
+.statement .mo-wh__text { font-size: clamp(34px, 5.4vw, 78px); line-height: 1.12; max-width: none; }
+@media (max-width: 1023px) { .hero--photo[data-box="none"][data-tone="dark"] { --ink: var(--p-ink); --muted: var(--p-muted); --line-strong: color-mix(in oklab, var(--p-ink) 30%, transparent); color: var(--p-ink); } .hero--photo .btn--secondary { color: var(--p-ink) !important; } }
+@media (max-width: 639px) { .nav:not(.is-open) .nav__actions { display: none; } .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: auto; } }
+@media (max-width: 1023px) { .tile__media { --tile-ratio: 4 / 3; } .statement .mo-wh__text { font-size: clamp(34px, 6.2vw, 78px); } }
+@media (min-width: 640px) and (max-width: 1023px) { .hero--photo { --photo: 54svh; } .footer .closing__links .footer__col { grid-column: auto / span 6; } }
+@media (max-width: 639px) { main > .section > .wrap > .grid.fill { flex: 1 0 auto; } main .grid.fill > .frame--fill { flex: 0 0 auto; height: 200px; min-height: 0; } main #innenleben .grid.fill > .frame--fill { height: 285px; } }
+/* fünf Folgen: am Rechner nebeneinander, darunter als Liste mit Bild links */
+.folgenreihe { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gutter); }
+.folge__text { display: grid; gap: var(--s-2); margin-top: var(--s-3); } .folge__text > * { margin: 0; }
+@media (max-width: 1023px) { .folgenreihe { grid-template-columns: 1fr; gap: var(--s-4); } .folgenreihe .tile { display: grid; grid-template-columns: minmax(112px, 28%) 1fr; column-gap: var(--s-5); align-items: center; } .folge__text { margin: 0; } }
+@media (max-width: 639px) { .folgenreihe { gap: var(--s-3); } .folge__text { gap: var(--s-1); } }
+.gitterbild { margin-top: var(--s-6); min-height: 200px !important; } .schritte { row-gap: var(--s-5); } .schritte h3 { margin-bottom: var(--s-2); }
+@media (min-width: 1024px) and (max-width: 1279px) { .closing .close__word { font-size: 9.2vw; } }
+main .stack-4 > ul.rows { margin-top: var(--s-5); }
+.close__word { font-size: clamp(28px, 9.7vw, 140px); white-space: nowrap; line-height: 1.15; }
+.recht { max-width: 720px; } .recht h1 { font-size: var(--t-h2); line-height: 1.1; margin: 0 0 var(--s-6); hyphens: manual; } .recht h2 { font-size: 20px; line-height: 1.3; margin: var(--s-6) 0 var(--s-2); } .recht p { margin: 0 0 var(--s-3); line-height: 1.6; overflow-wrap: anywhere; }
+main > section.rechtstext { height: auto; min-height: 100svh; }
+
+.hero--film h1 { font-size: clamp(32px, 3.5vw, 50px); max-width: none; }
+@media (min-width: 1024px) { #fragen .faq { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gutter); } #fragen .faq__item { padding: var(--s-4) 0; border-bottom: 0; } #fragen .faq__item:nth-child(-n+2) { padding-top: 0; } }
+.hero--film .hero__media > img { object-position: 50% 50%; }
+@media (max-width: 1023px) { .hero--film .hero__media > img, .hero--film .hero__media > picture > img { object-position: 50% 0; } }
+@media (min-width: 1024px) { .zahlen--zwei tbody th { width: 50%; } }
+@media (max-width: 479px) { #herkunft .zahlen :is(th, td):nth-child(2) { display: none; } .zahlen th, .zahlen td { padding-right: var(--s-3); } #herkunft td.zahl { white-space: normal; } }
+.balken { display: block; height: 14px; border-radius: 3px; background: var(--p-accent); }
+.hero--film .hero__media > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; z-index: 3; }
+.zahlen { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.zahlen th, .zahlen td { text-align: left; vertical-align: top; padding: var(--s-3) var(--s-4) var(--s-3) 0; border-bottom: 1px solid var(--line); line-height: 1.45; }
+.zahlen thead th { font-size: var(--t-small); font-weight: 500; color: var(--muted); } .zahlen tbody th { font-weight: 500; }
+.zahlen .zahl { text-align: right; padding-right: 0; white-space: nowrap; } .zahlen .zahl + .zahl { padding-left: var(--s-4); }
+.text > * { margin: 0; } .text { display: grid; gap: var(--s-4); align-content: start; } .text p, .text li { line-height: 1.55; }
+.folgeschritte { list-style: decimal inside; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
+.zahlen thead .zahl { white-space: normal; }
+img[data-subject="saeule-offen"] { object-position: 50% 100%; } img[data-subject="erdschichten"] { object-position: 12% 50%; }
+.quellen { columns: 2; column-gap: var(--gutter); padding: 0; margin: 0; list-style: none; } .quellen li { break-inside: avoid; padding: 0 0 var(--s-3); line-height: 1.45; }
+@media (max-width: 1023px) { .quellen { columns: 1; } }
+@media (max-width: 639px) { .quellen a { display: inline-block; padding-block: 10px; } .quellen li { padding-bottom: var(--s-1); } }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Woher kommt Benzin? Der Weg vom Ölfeld bis zur Zapfsäule", "description": "Woher kommt dein Benzin? Vom Ölfeld über Pipeline, Raffinerie und Tanklager bis zur Zapfpistole, einfach erklärt, mit Zahlen für 2025 und 2026.", "inLanguage": "de", "mainEntityOfPage": "https://rmarkworth.github.io/DasInnereDerDinge/woher-kommt-benzin.html", "image": "https://rmarkworth.github.io/DasInnereDerDinge/img/sprit-poster-1920.webp", "dateModified": "2026-12-22", "author": {"@type": "Person", "name": "Ronald Markworth"}, "publisher": {"@type": "Organization", "name": "Das Innere der Dinge", "url": "https://rmarkworth.github.io/DasInnereDerDinge/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Das Innere der Dinge", "item": "https://rmarkworth.github.io/DasInnereDerDinge/"}, {"@type": "ListItem", "position": 2, "name": "Woher dein Benzin kommt", "item": "https://rmarkworth.github.io/DasInnereDerDinge/woher-kommt-benzin.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie funktioniert eine Zapfpistole?", "acceptedAnswer": {"@type": "Answer", "text": "Fließendes Benzin erzeugt im Griff einen Sog, der durch ein kleines Loch an der Rohrspitze Luft ansaugt. Erreicht das Benzin das Loch, fehlt die Luft, und der stärkere Sog löst das Ventil aus. Das geht rein mechanisch."}}, {"@type": "Question", "name": "Warum schaltet die Zapfpistole zu früh ab?", "acceptedAnswer": {"@type": "Answer", "text": "Weil etwas anderes das Loch verdeckt. Schaum im Stutzen reicht, ein ungünstiger Winkel oder ein enger Einfüllstutzen auch. Dreh die Pistole ein Stück und tank etwas langsamer."}}, {"@type": "Question", "name": "Woher bekommt Deutschland sein Öl?", "acceptedAnswer": {"@type": "Answer", "text": "Vor allem aus Norwegen und den USA, zusammen 2025 ein Drittel. Danach folgten Libyen und Kasachstan."}}, {"@type": "Question", "name": "Kommt noch Öl aus Russland?", "acceptedAnswer": {"@type": "Answer", "text": "Russisches Rohöl wurde seit 2025 nicht mehr nachgewiesen. Öl aus Kasachstan läuft teils weiter über russisches Gebiet."}}, {"@type": "Question", "name": "Ist Benzin an teuren Tankstellen anders?", "acceptedAnswer": {"@type": "Answer", "text": "Der Grundkraftstoff ist gleich und muss überall dieselbe Norm erfüllen. Der Unterschied sind die Additive, meist deutlich unter einem Prozent."}}, {"@type": "Question", "name": "Wie wird aus Erdöl Benzin?", "acceptedAnswer": {"@type": "Answer", "text": "Das Rohöl wird erhitzt und in einem Turm nach Kettenlänge getrennt. Lange Ketten werden zusätzlich zerbrochen. Danach wird das Rohbenzin entschwefelt und veredelt."}}, {"@type": "Question", "name": "Besteht Erdöl aus Dinosauriern?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Erdöl entstand überwiegend aus Algen und anderem Plankton, das auf den Grund von Meeren oder Seen sank."}}, {"@type": "Question", "name": "Wie alt ist das Öl in meinem Tank?", "acceptedAnswer": {"@type": "Answer", "text": "Das lässt sich nicht sagen, denn jeder Liter ist ein Gemisch aus vielen Ländern. Der Ton, aus dem das meiste Nordseeöl stammt, ist rund 150 Millionen Jahre alt."}}]}]}</script>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Zum Inhalt</a>
+    <a class="nav__logo" href="./"><img src="img/signet-96.png" alt="" width="36" height="36">Das Innere der Dinge</a>
+    <nav class="nav__links" aria-label="Hauptmenü">
+      <div class="nav__item"><a class="nav__link" href="./#folgen">Folgen <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu"><div class="wrap grid">
+          <a class="menu-card span-4" href="./#weitere"><span class="panel"><img class="frame__img" src="img/heizung-1200.webp" srcset="img/heizung-640.webp 640w, img/heizung-1200.webp 1200w" sizes="410px" alt="" width="1200" height="900" loading="lazy" data-source="client" data-subject="heizung"></span><span class="t-card">Heizung</span><span class="t-small muted">Warum wird die Heizung warm?</span></a>
+          <a class="menu-card span-4" href="./#weitere"><span class="panel"><img class="frame__img" src="img/leitungswasser-1200.webp" srcset="img/leitungswasser-640.webp 640w, img/leitungswasser-1200.webp 1200w" sizes="410px" alt="" width="1200" height="900" loading="lazy" data-source="client" data-subject="leitungswasser"></span><span class="t-card">Leitungswasser</span><span class="t-small muted">Woher kommt dein Leitungswasser?</span></a>
+          <a class="menu-card span-4" href="./#weitere"><span class="panel"><img class="frame__img" src="img/motor-1200.webp" srcset="img/motor-640.webp 640w, img/motor-1200.webp 1200w" sizes="410px" alt="" width="1200" height="900" loading="lazy" data-source="client" data-subject="motor"></span><span class="t-card">Motor</span><span class="t-small muted">Was macht der Sprit im Motor?</span></a>
+        </div></div></div>
+      <div class="nav__item"><a class="nav__link" href="./#innenleben">Innenleben</a></div>
+      <div class="nav__item"><a class="nav__link" href="./#entstehung">Entstehung</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="./#folgen">Folgenplan ansehen</a></div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menü"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+<main id="top">
+  <section class="hero hero--film" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in"><div class="hero__media hero__fill">
+      <picture style="display: contents"><source media="(max-width: 1023px)" srcset="img/sprit-poster-hoch.webp"><img src="img/sprit-poster-1920.webp" srcset="img/sprit-poster-960.webp 960w, img/sprit-poster-1920.webp 1920w" sizes="(min-width: 1440px) 1280px, 95vw" alt="Ein leuchtend oranger Tropfen Benzin hängt am Rohr einer Zapfpistole" width="1920" height="1080" fetchpriority="high" data-source="client" data-subject="sprit"></picture>
+      <div class="hero__over">
+        <div><h1 id="hero-h">Woher dein Benzin kommt</h1><p class="hero__lead">Aus Algen, die vor rund 150 Millionen Jahren im Meer trieben. So war es jedenfalls beim Öl aus der Nordsee. Wie daraus Sprit für dein Auto wird, steht hier Station für Station.</p><div class="btn-row"><a class="btn btn--primary" href="#weg">Weg des Benzins ansehen<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div></div>
+        <button class="ly-play" type="button" data-film="video/sprit.mp4"><span class="ly-play__disc"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 2.6v12.8c0 .8.9 1.3 1.6.9l10.3-6.4c.6-.4.6-1.3 0-1.7L6.1 1.7c-.7-.4-1.6.1-1.6.9Z" fill="currentColor"/></svg></span><span class="ly-play__label">Video ansehen<small>Anfang von Folge 1, 6 Sekunden, ohne Ton</small></span></button>
+      </div>
+    </div></div></div>
+  </section>
+  <section class="section" id="weg" aria-labelledby="weg-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="weg-h">Der Weg vom Ölfeld bis zur Zapfsäule</h2><p>Vom Anfang bis zu deinem Tank, sieben Stationen. Als Beispiel dient Öl aus der norwegischen Nordsee.</p></div>
+      <table class="zahlen zahlen--zwei"><caption class="sr-only">Stationen vom Meer bis zur Tankstelle</caption><thead><tr><th scope="col">Station</th><th scope="col">Was dort passiert</th></tr></thead><tbody><tr><th scope="row">Meer der Jurazeit</th><td>Algen fangen Sonnenlicht ein, sterben und sinken auf den Grund.</td></tr><tr><th scope="row">Schwarzer Ton</th><td>Tief begraben wird der Schlamm 60 bis 120 Grad warm. Über Jahrmillionen entsteht daraus Öl.</td></tr><tr><th scope="row">Ölfeld</th><td>Das Öl steigt durchs Gestein auf, bis eine dichte Schicht es festhält.</td></tr><tr><th scope="row">Tanker und Pipeline</th><td>Per Schiff geht es zum Beispiel nach Wilhelmshaven, von dort durch ein Rohr zur Raffinerie.</td></tr><tr><th scope="row">Raffinerie</th><td>Ein Turm sortiert das Öl. Lange Molekülketten werden danach zerbrochen.</td></tr><tr><th scope="row">Tanklager</th><td>Tanklaster laden hier, und jede Marke bekommt ihre Zusätze.</td></tr><tr><th scope="row">Tankstelle</th><td>Das Benzin liegt im Erdtank unter dem Asphalt, bis du den Hebel ziehst.</td></tr></tbody></table>
+    </div>
+  </section>
+  <section class="section" id="zapfpistole" aria-labelledby="zapfpistole-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="zapfpistole-h">So merkt die Zapfpistole, dass der Tank voll ist</h2><p>Da steckt kein Sensor drin und auch keine Elektronik. Den Job macht ein kleines Loch vorn am Rohr.</p></div>
+      <div class="grid grid--top fill"><div class="span-5 text"><ol class="folgeschritte"><li>Im Griff muss das Benzin durch eine Engstelle. Dort wird es schnell, und es entsteht ein Sog.</li><li>Der Sog zieht durch einen dünnen Kanal Luft an, und zwar durch das Loch an der Rohrspitze.</li><li>Steigt das Benzin bis ans Loch, kommt keine Luft mehr nach. Der Sog wird schlagartig stärker.</li><li>Er bewegt eine Membran um ungefähr einen Millimeter. Eine Klinke rutscht weg, eine Feder drückt das Ventil zu.</li></ol><p>Kennst du vom Strohhalm: unten zuhalten, weitersaugen, und es zieht dir die Wangen ein.</p></div><div class="frame frame--photo frame--fill span-6 start-7"><img class="frame__img" src="img/zapfpistole-1080.webp" srcset="img/zapfpistole-640.webp 640w, img/zapfpistole-1080.webp 1080w" sizes="(min-width: 1024px) 628px, 90vw" alt="Grüne Zapfpistole im Halter an der Seite einer Zapfsäule" width="1080" height="1080" loading="lazy" data-source="client" data-subject="zapfpistole"></div></div>
+    </div>
+  </section>
+  <section class="section" id="dampf" aria-labelledby="dampf-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="dampf-h">Warum die Tankstelle kaum noch nach Benzin riecht</h2><p>Läuft Benzin in deinen Tank, muss die Luft darin raus. Und die ist voller Benzindampf.</p></div>
+      <div class="grid grid--top fill"><div class="span-5 text"><p>Die Zapfsäule saugt den Dampf gleich an der Pistole ab. Er läuft durch eine zweite Leitung im Schlauch zurück in den Erdtank. Der hat zwei Wände aus Stahl, und der Raum dazwischen wird ständig auf Lecks überwacht.</p><p>Kommt der Tanklaster, wiederholt sich das Spiel: Ein Schlauch bringt Benzin, ein zweiter nimmt den Dampf mit.</p><p>Vorgeschrieben ist beides in Deutschland seit 1992. Fällt die Absaugung 72 Stunden lang aus, dreht die Säule den Hahn zu. Für Diesel gilt das Ganze nicht.</p></div><div class="frame frame--photo frame--fill span-6 start-7"><img class="frame__img" src="img/saeule-offen-1080.webp" srcset="img/saeule-offen-640.webp 640w, img/saeule-offen-1080.webp 1080w" sizes="(min-width: 1024px) 628px, 90vw" alt="Zapfsäule ohne Tür: unten Motor und Pumpe, darüber das Messwerk und Schaugläser mit orangem Kraftstoff" width="1080" height="1080" loading="lazy" data-source="client" data-subject="saeule-offen"></div></div>
+    </div>
+  </section>
+  <section class="section" id="herkunft" aria-labelledby="herkunft-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="herkunft-h">Rohöl für Deutschland kommt vor allem aus Norwegen und den USA</h2><p>Beide lagen 2025 fast gleichauf und lieferten zusammen ein Drittel. Aus Russland kam nichts mehr.</p></div>
+      <table class="zahlen"><caption class="sr-only">Rohöleinfuhr nach Deutschland in Millionen Tonnen</caption><thead><tr><th scope="col">Herkunft</th><th scope="col">Vergleich 2025</th><th scope="col" class="zahl">2025 in Mio. Tonnen</th><th scope="col" class="zahl">2026 bis August</th></tr></thead><tbody><tr><th scope="row">Norwegen</th><td><span class="balken" style="width: 100%"></span></td><td class="zahl">12,5</td><td class="zahl">8,0</td></tr><tr><th scope="row">USA</th><td><span class="balken" style="width: 99%"></span></td><td class="zahl">12,4</td><td class="zahl">10,8</td></tr><tr><th scope="row">Libyen</th><td><span class="balken" style="width: 83%"></span></td><td class="zahl">10,4</td><td class="zahl">keine Angabe</td></tr><tr><th scope="row">Kasachstan</th><td><span class="balken" style="width: 82%"></span></td><td class="zahl">10,3</td><td class="zahl">6,8</td></tr><tr><th scope="row">Naher Osten zusammen</th><td><span class="balken" style="width: 37%"></span></td><td class="zahl">4,6</td><td class="zahl">keine Angabe</td></tr><tr><th scope="row">Alle Länder</th><td></td><td class="zahl">75,7</td><td class="zahl">49,1</td></tr></tbody></table><p style="margin-top: var(--s-4)">Die Zahlen stammen vom <a class="link" href="https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/10/PD26_372_51.html">Statistischen Bundesamt</a>. Saudi-Arabien allein kam 2025 auf 0,8 Prozent. Bis 2022 lag Russland noch vorn.</p>
+    </div>
+  </section>
+  <section class="section" id="marken" aria-labelledby="marken-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="marken-h">Marke oder billig: Der Grundkraftstoff ist derselbe</h2><p>Vor dem Tanklager stehen die Laster der teuren und der billigen Tankstellen in einer Schlange.</p></div>
+      <div class="grid grid--top"><div class="span-6 text"><h3 class="t-card">Die Marke kommt erst beim Beladen dazu</h3><p>Was eine Raffinerie liefert, ist für alle Abnehmer gleich. Teilen sich Firmen ein Tanklager, wird ihr Sprit dort sogar gemischt. Im Tank weiß also niemand mehr, welcher Liter wem gehörte.</p><p>Beim Beladen spritzt ein Rechner die Zusätze der Marke in den Strom, die Additive. Meist ist das deutlich weniger als ein Liter auf hundert Liter Sprit. Premiumsorten können eine eigene Rezeptur haben.</p></div><div class="span-6 text"><h3 class="t-card">2026 wurde es am Rhein knapp</h3><p>Viele Tanklager im Westen bekommen ihren Sprit per Schiff. Im Sommer und Herbst 2026 stand der Rhein an vielen Stellen so tief wie noch nie gemessen. Die Schiffe fuhren zeitweise nur mit etwa einem Viertel ihrer Ladung.</p><p>Benzin gab es genug, es kam nur schlecht an. Im Westen war Tanken teurer als anderswo. Das lag auch am Ölpreis und am Wettbewerb vor Ort.</p></div></div><div style="margin-top: var(--s-6)"><table class="zahlen zahlen--zwei"><caption class="sr-only">Vergleich von Markentankstelle und freier Tankstelle</caption><thead><tr><th scope="col">Beim Benzin</th><th scope="col">Marke und freie Tankstelle</th></tr></thead><tbody><tr><th scope="row">Grundkraftstoff</th><td>gleich</td></tr><tr><th scope="row">Vorgeschriebene Norm</th><td>gleich, EN 228</td></tr><tr><th scope="row">Additive</th><td>verschieden, meist deutlich unter einem Prozent</td></tr><tr><th scope="row">In ganz Deutschland</th><td>knapp 14.400 Tankstellen und etwa 220 Tanklager</td></tr></tbody></table></div>
+    </div>
+  </section>
+  <section class="section" id="raffinerie" aria-labelledby="raffinerie-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="raffinerie-h">In der Raffinerie wird Rohöl erst mal sortiert</h2><p>Rohöl ist ein Gemisch aus Tausenden Sorten von Molekülen. Ein Ofen macht es rund 350 Grad heiß, der Dampf steigt in einen Turm.</p></div>
+      <div class="grid grid--top fill"><div class="span-5 text"><p>Nach oben wird es im Turm kühler. Lange Ketten werden schon weit unten wieder flüssig, kurze erst außerhalb, in einem Kühler neben dem Turm. Aus denen wird später Benzin.</p><p>Im Rohöl steckt aber mehr Schweres, als gebraucht wird. Deshalb macht die Raffinerie lange Ketten heiß und mischt einen Katalysator dazu, bis sie zerbrechen. Das heißt Cracken.</p><p>Fertig ist das Rohbenzin damit noch nicht. Es wird entschwefelt und umgebaut.</p></div><div class="span-6 start-7"><table class="zahlen"><caption class="sr-only">Richtwerte für die Temperaturen im Destillationsturm</caption><thead><tr><th scope="col">Im Turm</th><th scope="col">Was dort ankommt</th><th scope="col" class="zahl">Grad Celsius</th></tr></thead><tbody><tr><th scope="row">Ganz oben</th><td>Gase und Rohbenzin</td><td class="zahl">120–130</td></tr><tr><th scope="row">Weiter oben</th><td>Kerosin</td><td class="zahl">190–200</td></tr><tr><th scope="row">Weiter unten</th><td>Diesel</td><td class="zahl">280–300</td></tr><tr><th scope="row">Am Boden</th><td>zäher Rest, Grundstoff für Schweröl</td><td class="zahl">340–350</td></tr></tbody></table></div></div>
+    </div>
+  </section>
+  <section class="section" id="oelfeld" aria-labelledby="oelfeld-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="oelfeld-h">Ein Ölfeld ist Stein, kein unterirdischer See</h2><p>Das Öl sitzt in winzigen Lücken zwischen Sandkörnern. Wie Kaffee in einem Zuckerwürfel.</p></div>
+      <div class="grid grid--top fill"><div class="span-5 text"><p>Beispiel Johan Sverdrup, eines der größten Ölfelder Norwegens: Die Plattformen pressen Wasser ins Gestein. Das drückt das Öl durch die Poren bis zum Förderrohr.</p><p>Per Rohr geht es an die Küste und dann aufs Schiff. In Wilhelmshaven beginnt die Nord-West Oelleitung. Sie ist nicht mal einen Meter dick. Trotzdem passt im Jahr rund ein Fünftel der deutschen Rohöleinfuhr hindurch.</p></div><ul class="rows rows--spec span-6 start-7"><li><span class="rows__name">Tiefe des Ölfelds</span><span class="rows__value">1.900 Meter</span></li><li><span class="rows__name">Wasser darüber</span><span class="rows__value">115 Meter</span></li><li><span class="rows__name">Förderung seit</span><span class="rows__value">Oktober 2019</span></li><li><span class="rows__name">Durchmesser der Oelleitung</span><span class="rows__value">71 Zentimeter</span></li><li><span class="rows__name">Platz für</span><span class="rows__value">16,3 Mio. Tonnen im Jahr</span></li><li><span class="rows__name">Tempo im Rohr</span><span class="rows__value">etwa 3 bis 5 km/h</span></li></ul></div>
+    </div>
+  </section>
+  <section class="section" id="algen" aria-labelledby="algen-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="algen-h">Algen statt Dinosaurier</h2><p>Dinosaurier gab es damals wirklich, aber an Land. Das Öl der Nordsee stammt aus winzigen Algen im Meer.</p></div>
+      <div class="grid grid--top"><div class="span-6 text"><p>Vor rund 150 Millionen Jahren bedeckte ein Meer große Teile des heutigen Nordwesteuropas. Tote Algen sanken in Massen auf den Grund. Weil dort Sauerstoff fehlte, zersetzten sie sich kaum.</p></div><div class="span-6 text"><p>Gelebt haben sie von Licht. Damit bauten sie aus Wasser und Kohlendioxid energiereiche Stoffe auf. Diese Energie steckt bis heute im Öl.</p></div></div><div class="frame frame--photo fill" style="margin-top: var(--s-6); min-height: 200px"><img class="frame__img" src="img/erdschichten-1280.webp" srcset="img/erdschichten-640.webp 640w, img/erdschichten-1280.webp 1280w" sizes="(min-width: 1440px) 1280px, 90vw" alt="Dinosaurierskelett zwischen Gesteinsschichten, darunter eine orange Linie aus Öl" width="1280" height="454" loading="lazy" data-source="client" data-subject="erdschichten"></div>
+    </div>
+  </section>
+  <section class="section statement" id="merksatz" data-moment="word-highlight" aria-label="Das Wichtigste in einem Satz">
+    <div class="wrap"><p class="mo-wh__text">Was in deinen Tank läuft, hat als Licht angefangen. Du fährst mit <strong>Sonnenschein aus der Jurazeit</strong>.</p></div>
+  </section>
+  <section class="section" id="fragen" aria-labelledby="fragen-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="fragen-h">Häufige Fragen</h2></div>
+      <div class="faq"><div class="faq__item"><h3>Wie funktioniert eine Zapfpistole?</h3><p>Fließendes Benzin erzeugt im Griff einen Sog, der durch ein kleines Loch an der Rohrspitze Luft ansaugt. Erreicht das Benzin das Loch, fehlt die Luft, und der stärkere Sog löst das Ventil aus. Das geht rein mechanisch.</p></div><div class="faq__item"><h3>Warum schaltet die Zapfpistole zu früh ab?</h3><p>Weil etwas anderes das Loch verdeckt. Schaum im Stutzen reicht, ein ungünstiger Winkel oder ein enger Einfüllstutzen auch. Dreh die Pistole ein Stück und tank etwas langsamer.</p></div><div class="faq__item"><h3>Woher bekommt Deutschland sein Öl?</h3><p>Vor allem aus Norwegen und den USA, zusammen 2025 ein Drittel. Danach folgten Libyen und Kasachstan.</p></div><div class="faq__item"><h3>Kommt noch Öl aus Russland?</h3><p>Russisches Rohöl wurde seit 2025 nicht mehr nachgewiesen. Öl aus Kasachstan läuft teils weiter über russisches Gebiet.</p></div><div class="faq__item"><h3>Ist Benzin an teuren Tankstellen anders?</h3><p>Der Grundkraftstoff ist gleich und muss überall dieselbe Norm erfüllen. Der Unterschied sind die Additive, meist deutlich unter einem Prozent.</p></div><div class="faq__item"><h3>Wie wird aus Erdöl Benzin?</h3><p>Das Rohöl wird erhitzt und in einem Turm nach Kettenlänge getrennt. Lange Ketten werden zusätzlich zerbrochen. Danach wird das Rohbenzin entschwefelt und veredelt.</p></div><div class="faq__item"><h3>Besteht Erdöl aus Dinosauriern?</h3><p>Nein. Erdöl entstand überwiegend aus Algen und anderem Plankton, das auf den Grund von Meeren oder Seen sank.</p></div><div class="faq__item"><h3>Wie alt ist das Öl in meinem Tank?</h3><p>Das lässt sich nicht sagen, denn jeder Liter ist ein Gemisch aus vielen Ländern. Der Ton, aus dem das meiste Nordseeöl stammt, ist rund 150 Millionen Jahre alt.</p></div></div>
+    </div>
+  </section>
+  <section class="section" id="quellen" aria-labelledby="quellen-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="quellen-h">Quellen und Stand der Zahlen</h2><p>Stand: 22.12.2026.</p></div>
+      <ul class="quellen"><li><a class="link" href="https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/03/PD26_N016_51.html">Statistisches Bundesamt, Rohölimporte 2025</a><br>Herkunft des Rohöls, Naher Osten</li><li><a class="link" href="https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/10/PD26_372_51.html">Statistisches Bundesamt, Rohölimporte bis August 2026</a><br>Vergleich 2026, Russland</li><li><a class="link" href="https://www.auto-motor-und-sport.de/verkehr/unscheinbar-und-superwichtig-in-der-zapfpistole-das-geheimnis-des-kleinen-lochs/">auto motor und sport, Das Geheimnis des kleinen Lochs</a><br>Abschaltung der Zapfpistole</li><li><a class="link" href="https://www.umweltbundesamt.de/themen/wirtschaft-konsum/industriebranchen/lagerungtransport-umschlag-von-stoffen/lagerungtransport-umschlag-von-brennbaren">Umweltbundesamt, Lagerung und Umschlag von Kraftstoff</a><br>Rückführung des Benzindampfs</li><li><a class="link" href="https://www.bundeskartellamt.de/SharedDocs/Publikation/DE/Sektoruntersuchungen/Sektoruntersuchung%20Kraftstoffe%20-%20Abschlussbericht.pdf">Bundeskartellamt, Sektoruntersuchung Kraftstoffe 2011</a><br>Grundkraftstoff, Tanklager, Additive</li><li><a class="link" href="https://www.bafg.de/SharedDocs/Downloads/DE/bfg_niedrigwasserbericht/2026/261001_nw_bericht.pdf?__blob=publicationFile&amp;v=4">Bundesanstalt für Gewässerkunde, Niedrigwasserbericht vom 1. Oktober 2026</a><br>Wasserstände am Rhein</li><li><a class="link" href="https://www.lfu.bayern.de/wasser/umgang_mit_wgs/tankstellen/index.htm">Landesamt für Umwelt Bayern, Tankstellen</a><br>Gasrückführung und ihre Überwachung</li><li><a class="link" href="https://presse.adac.de/meldungen/adac-ev/verkehr/niedrigwasser-am-rhein-treibt-spritpreise-im-westen.html">ADAC, Niedrigwasser am Rhein</a><br>Spritpreise im Sommer 2026</li><li><a class="link" href="https://www.spektrum.de/news/sieden-cracken-veredeln/959127">Spektrum der Wissenschaft, Sieden, Cracken, Veredeln</a><br>Ablauf in der Raffinerie</li><li><a class="link" href="https://en.wikipedia.org/wiki/Atmospheric_distillation_of_crude_oil">Wikipedia, Atmospheric distillation of crude oil</a><br>Richtwerte zu den Temperaturen im Turm</li><li><a class="link" href="https://de.wikipedia.org/wiki/Nord-West_Oelleitung">Wikipedia, Nord-West Oelleitung</a><br>Durchmesser, Kapazität, Tempo</li><li><a class="link" href="https://www.norskpetroleum.no/en/facts/field/johan-sverdrup/">Norwegian Petroleum, Johan Sverdrup</a><br>Daten zum Ölfeld</li><li><a class="link" href="https://www.norskpetroleum.no/en/petroleum-resources/petroleum-formation/">Norwegian Petroleum, How is petroleum formed?</a><br>Algen, Ton, Entstehung des Öls</li><li><a class="link" href="https://www.planet-wissen.de/technik/energie/erdoel/pwiewieisterdoelentstanden100.html">Planet Wissen, Wie ist Erdöl entstanden?</a><br>Öl in Gesteinsporen, Plankton</li></ul>
+    </div>
+  </section>
+</main>
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Sechs Folgen über Alltagstechnik</h2><p class="t-lead">Die erste handelt vom Sprit und ist in Arbeit.</p></div>
+        <a class="btn btn--primary" href="./#folgen">Folgenplan ansehen<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">Das Innere der Dinge</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4"><p class="footer__lede">Eine deutsche 3D-Serie von Ronald Markworth.</p></div>
+        <div class="span-3 footer__col"><h3>Seite</h3><ul><li><a href="./#folgen">Folgen</a></li><li><a href="./#innenleben">Innenleben</a></li><li><a href="./#entstehung">Entstehung</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Kontakt</h3><ul><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul></div>
+      </div>
+      <div class="footer__legal"><span>&copy; 2026 Ronald Markworth</span><span>Bilder in 3D gebaut, Stimme digital erzeugt</span></div>
+    </div>
+  </div>
+</footer>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script src="mail.js"></script>
+</body>
+</html>

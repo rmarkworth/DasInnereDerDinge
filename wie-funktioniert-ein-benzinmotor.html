@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="de" data-type="product" data-radius="soft" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wie funktioniert ein Benzinmotor? Viertaktmotor, Zündung, Katalysator und Auspuff</title>
+<meta name="description" content="Wie arbeitet ein Benzinmotor? Direkteinspritzung, Viertaktmotor, Flamme statt Explosion, Klopfen, Oktanzahl, Wirkungsgrad, Turbolader, Katalysator und Wasser aus dem Auspuff erklärt.">
+<meta name="site-kind" content="other"><meta name="page-type" content="product">
+<meta property="og:type" content="article"><meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Wie funktioniert ein Benzinmotor? Viertaktmotor, Zündung, Katalysator und Auspuff">
+<meta property="og:description" content="Wie arbeitet ein Benzinmotor? Direkteinspritzung, Viertaktmotor, Flamme statt Explosion, Klopfen, Oktanzahl, Wirkungsgrad, Turbolader, Katalysator und Wasser aus dem Auspuff erklärt.">
+<meta property="og:image" content="https://dasinnerederdinge.de/img/f4-hero-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f1efe6">
+<link rel="canonical" href="https://dasinnerederdinge.de/wie-funktioniert-ein-benzinmotor.html">
+<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+@font-face { font-family: "Archivo"; src: url("fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --p-bg: #f1efe6; --p-surface: #e4e2d8; --p-ink: #15252a; --p-muted: #4c5b60;
+  --p-accent: #035a67; --p-accent-ink: #ffffff; --p-action: #035a67; --p-action-ink: #ffffff;
+  --p-inv-bg: #023f4a; --p-inv-surface: #0b4d59; --p-inv-ink: #f1efe6; --p-inv-muted: #b9cbcc;
+  --p-inv-accent: #fdc73b; --p-inv-accent-ink: #15252a; --p-inv-action: #fdc73b; --p-inv-action-ink: #15252a;
+  --font-display: "Archivo", "Franklin Gothic Medium", Arial, sans-serif; --font-text: "Archivo", Arial, sans-serif;
+  --display-weight: 700; --display-tracking: -0.022em; --display-tracking-xl: -0.03em; --ly-scale: .86;
+}
+/* Seiten-CSS: Signalgelb für Hauptknopf, Signet, Bildgrößen, 320px-Sicherheit */
+.btn--primary { --action: #fdc73b; --action-ink: #15252a; }
+.btn--primary:focus-visible { outline: 2px solid #15252a !important; outline-offset: 2px !important; box-shadow: 0 0 0 2px #ffffff !important; }
+.nav__logo img { width: 36px; height: 36px; flex: none; }
+.nav__logo { white-space: nowrap; }
+@media (max-width: 380px) {
+  .nav__logo { font-size: 16px; gap: 8px; }
+  .nav__logo img { width: 28px; height: 28px; }
+}
+.tile__media { --tile-ratio: 1 / 1; }
+.tile__media > img { object-position: 50% 50%; }
+.statement .mo-wh__text { font-size: clamp(32px, 5.1vw, 74px); line-height: 1.12; max-width: none; }
+@media (max-width: 1023px) {
+  .hero--photo[data-box="none"][data-tone="dark"] { --ink: var(--p-ink); --muted: var(--p-muted); --line-strong: color-mix(in oklab, var(--p-ink) 30%, transparent); color: var(--p-ink); }
+  .hero--photo .btn--secondary { color: var(--p-ink) !important; }
+  .tile__media { --tile-ratio: 16 / 10; }
+  .statement .mo-wh__text { font-size: clamp(30px, 6vw, 72px); }
+}
+@media (max-width: 639px) {
+  .nav:not(.is-open) .nav__actions { display: none; }
+  .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: auto; }
+  main > .section > .wrap > .grid.fill { flex: 1 0 auto; }
+  main .grid.fill > .frame--fill { flex: 0 0 auto; height: 210px; min-height: 0; }
+  main #innenleben .grid.fill > .frame--fill { height: 270px; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .hero--photo { --photo: 48svh; }
+  .footer .closing__links .footer__col { grid-column: auto / span 6; }
+}
+/* vier fertige Folgen auf der Startseite */
+.folgengrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+.folge__karte { display: flex; flex-direction: column; text-decoration: none; color: inherit; }
+.folge__text { display: grid; gap: var(--s-2); margin-top: var(--s-3); }
+.folge__text > * { margin: 0; }
+.folge__meta { font-size: var(--t-small); color: var(--muted); }
+@media (max-width: 1023px) {
+  .folgengrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); }
+}
+@media (max-width: 639px) {
+  .folgengrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+  .folge__text { margin-top: var(--s-2); gap: 4px; }
+  .folge__text h3 { font-size: 16px; line-height: 1.25; }
+  .folge__meta { font-size: 13px; }
+  .folge__text p:not(.folge__meta) { display: none; }
+}
+.paar-bilder { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); align-self: start; }
+.paar-bilder > .frame { aspect-ratio: 3 / 4; height: auto; min-height: 0; }
+@media (max-width: 639px) { .paar-bilder > .frame { aspect-ratio: 4 / 3; height: auto; } }
+.gitterbild { margin-top: var(--s-6); min-height: 200px !important; }
+.schritte { row-gap: var(--s-5); }
+.schritte h3 { margin-bottom: var(--s-2); }
+@media (min-width: 1024px) and (max-width: 1279px) { .closing .close__word { font-size: 9.2vw; } }
+main .stack-4 > ul.rows { margin-top: var(--s-5); }
+.close__word { font-size: clamp(28px, 9.7vw, 140px); white-space: nowrap; line-height: 1.15; }
+.recht { max-width: 720px; }
+.recht h1 { font-size: var(--t-h2); line-height: 1.1; margin: 0 0 var(--s-6); hyphens: manual; }
+.recht h2 { font-size: 20px; line-height: 1.3; margin: var(--s-6) 0 var(--s-2); }
+.recht p { margin: 0 0 var(--s-3); line-height: 1.6; overflow-wrap: anywhere; }
+main > section.rechtstext { height: auto; min-height: 100svh; }
+
+.hero--photo:not([data-box="none"]) .hero__text { max-width: 628px; }
+.hero--photo h1 { font-size: clamp(32px, 4.4vw, 60px); max-width: 16ch; }
+.hero__kicker { font-weight: 500; }
+.section-head h2 { overflow-wrap: break-word; hyphens: auto; }
+.grid > * { min-width: 0; }
+.zahlen { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: var(--t-small); }
+.zahlen th, .zahlen td { text-align: left; vertical-align: top; padding: var(--s-2) var(--s-3) var(--s-2) 0; border-bottom: 1px solid var(--line); line-height: 1.4; }
+.zahlen thead th { font-size: 13px; font-weight: 500; color: var(--muted); }
+.zahlen tbody th { font-weight: 500; }
+.zahlen .zahl { text-align: right; padding-right: 0; white-space: nowrap; }
+.zahlen .zahl + .zahl { padding-left: var(--s-3); }
+.text > * { margin: 0; }
+.text { display: grid; gap: var(--s-4); align-content: start; }
+.text p, .text li { line-height: 1.5; }
+.folgeschritte { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
+.folgeschritte li { display: grid; grid-template-columns: 24px 1fr; column-gap: var(--s-2); align-items: baseline; }
+.folgeschritte__nr { font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+.folge-werte { margin: 0; }
+.folge-werte li { padding-block: var(--s-2); gap: var(--s-3); }
+.folge-werte .rows__name { font-size: 15px; }
+.folge-werte .rows__value { font-size: 15px; text-align: right; }
+.weiter-link { margin-top: var(--s-2); }
+/* Vier unterschiedliche Bildcontainer, jeweils hoechstens 2x pro Seite */
+.szenen-bild { min-height: 280px; }
+.bildbox { position: relative; overflow: hidden; border-radius: var(--r-lg); background: var(--surface); aspect-ratio: 16 / 9; }
+.bildbox > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bildkarte { display: block; overflow: hidden; border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--surface); aspect-ratio: 4 / 3; }
+.bildkarte > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bildtafel { position: relative; overflow: hidden; border-radius: var(--r-md); background: var(--p-inv-surface); aspect-ratio: 16 / 10; }
+.bildtafel > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.quellen { columns: 2; column-gap: var(--gutter); padding: 0; margin: 0; list-style: none; font-size: 15px; }
+.quellen li { break-inside: avoid; padding: 0 0 var(--s-4); line-height: 1.48; }
+@media (min-width: 640px) {
+  #fragen .faq { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gutter); row-gap: var(--s-3); }
+  #fragen .faq__item { padding: var(--s-2) 0; border-bottom: 0; }
+  #fragen .faq__item h3 { font-size: 17px; margin-bottom: var(--s-1); }
+  #fragen .faq__item p { font-size: 15px; line-height: 1.45; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  main > .section { --padt: 96px; --padb: 48px; }
+  main > .section .section-head { margin-bottom: var(--s-4); }
+  .section-head h2 { font-size: clamp(28px, 3vw, 38px); }
+  .section-head p { font-size: 15px; }
+  .text { gap: var(--s-2); font-size: 14.5px; }
+  .text p, .text li { line-height: 1.42; }
+  .folgeschritte { gap: var(--s-2); }
+  .folge-werte li { padding-block: 4px; }
+  .folge-werte .rows__name, .folge-werte .rows__value { font-size: 14px; }
+  .zahlen { font-size: 13px; }
+  .zahlen th, .zahlen td { padding: 4px 8px 4px 0; }
+  #fragen .faq { row-gap: var(--s-2); }
+  #fragen .faq__item { padding: 2px 0; }
+  #fragen .faq__item h3 { font-size: 15px; margin-bottom: 2px; }
+  #fragen .faq__item p { font-size: 13.5px; line-height: 1.38; }
+  .quellen { font-size: 13px; }
+  .quellen li { padding-bottom: 4px; line-height: 1.32; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .szenen-bild { min-height: 240px; }
+  #fragen .faq__item h3 { font-size: 16px; }
+  #fragen .faq__item p { font-size: 14.5px; line-height: 1.4; }
+  .quellen { font-size: 15px; }
+  .quellen li { padding-bottom: 14px; line-height: 1.5; }
+}
+@media (max-width: 639px) {
+  .hero--photo { --photo: 36svh; --hgap: 20px; }
+  .hero--photo .hero__text > * + * { margin-top: var(--s-3); }
+  .hero--photo .hero__text > .btn-row { margin-top: var(--s-4); }
+  .hero--photo .hero__lead { font-size: 16px; line-height: 1.42; }
+  #fragen .faq__item { padding: 8px 0; }
+  #fragen .faq__item h3 { font-size: 16px; margin-bottom: 4px; }
+  #fragen .faq__item p { font-size: 14.5px; line-height: 1.42; }
+  .quellen { columns: 1; font-size: 14.5px; }
+  .quellen a { display: inline-block; padding-block: 6px; }
+  .quellen li { padding-bottom: 8px; line-height: 1.42; }
+  .zahlen { font-size: 13px; }
+  .zahlen th, .zahlen td { padding: 7px 8px 7px 0; overflow-wrap: anywhere; hyphens: auto; }
+  .zahlen .zahl { white-space: normal; }
+  .folge-werte li { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .folge-werte .rows__value { text-align: left; color: var(--muted); }
+  .szenen-bild { height: 220px; min-height: 220px; }
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Wie funktioniert ein Benzinmotor? Viertaktmotor, Zündung, Katalysator und Auspuff", "description": "Wie arbeitet ein Benzinmotor? Direkteinspritzung, Viertaktmotor, Flamme statt Explosion, Klopfen, Oktanzahl, Wirkungsgrad, Turbolader, Katalysator und Wasser aus dem Auspuff erklärt.", "inLanguage": "de", "mainEntityOfPage": "https://dasinnerederdinge.de/wie-funktioniert-ein-benzinmotor.html", "image": "https://dasinnerederdinge.de/img/f4-hero-1920.webp", "dateModified": "2026-12-28", "author": {"@type": "Person", "name": "Ronald Markworth"}, "publisher": {"@type": "Organization", "name": "Das Innere der Dinge", "url": "https://dasinnerederdinge.de/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Das Innere der Dinge", "item": "https://dasinnerederdinge.de/"}, {"@type": "ListItem", "position": 2, "name": "Wie ein Benzinmotor arbeitet", "item": "https://dasinnerederdinge.de/wie-funktioniert-ein-benzinmotor.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Warum tropft Wasser aus dem Auspuff?", "acceptedAnswer": {"@type": "Answer", "text": "Bei der Verbrennung von Benzin verbindet sich Wasserstoff aus dem Kraftstoff mit Luftsauerstoff zu Wasserdampf, knapp 0,9 Liter pro Liter Sprit. Im kalten Auspuff kondensiert der Dampf zu Wassertropfen. Verschwindet weißer Dampf auch bei warmem Motor nicht, sollte eine Werkstatt auf Kühlwasser prüfen."}}, {"@type": "Question", "name": "Explodiert Benzin im Motor wirklich?", "acceptedAnswer": {"@type": "Answer", "text": "Bei normaler Verbrennung nicht. Die Zündkerze startet eine Flammenfront, die den Brennraum geordnet durchläuft. Eine unkontrollierte Explosion nennt man Klopfen, und sie kann den Motor schädigen."}}, {"@type": "Question", "name": "Wie hoch ist der Wirkungsgrad eines Benzinmotors?", "acceptedAnswer": {"@type": "Answer", "text": "Im üblichen Straßenverkehr liegt er bei gut 20 Prozent. Unter optimalen Prüfstandbedingungen erreichen moderne Benziner 30 bis 40 Prozent. Der Rest wird zu Wärme."}}, {"@type": "Question", "name": "Bringt Super Plus mit 98 Oktan mehr Leistung?", "acceptedAnswer": {"@type": "Answer", "text": "Ist ein Motor für 95 Oktan (Super) ausgelegt, bringen 98 oder 102 Oktan in der Regel keinen spürbaren Vorteil. Der Energiegehalt je Kilogramm ist bei Super E5 und Super Plus fast gleich."}}, {"@type": "Question", "name": "Wie viel CO2 entsteht aus einem Liter Benzin?", "acceptedAnswer": {"@type": "Answer", "text": "Je nach Sorte und Dichte entstehen zwischen 2,26 und 2,37 Kilogramm Kohlendioxid je Liter Benzin, weil jedes Kohlenstoffatom zwei schwere Sauerstoffatome aus der Luft bindet."}}, {"@type": "Question", "name": "Wie viel Luft braucht ein Motor für einen Liter Benzin?", "acceptedAnswer": {"@type": "Answer", "text": "Für ein Kilogramm Benzin benötigt der Ottomotor rund 14,5 Kilogramm Luft. Pro Liter Super E5 sind das knapp 9.000 Liter Luft."}}, {"@type": "Question", "name": "Warum schmilzt der Aluminiumkolben bei über 2.000 Grad nicht?", "acceptedAnswer": {"@type": "Answer", "text": "Die Verbrennung dauert nur wenige Tausendstelsekunden, danach kühlt frische Luft. Außerdem führen die Kolbenringe 40 bis 70 Prozent der Wärme direkt in die wassergekühlte Zylinderwand ab."}}, {"@type": "Question", "name": "Was macht ein Drei-Wege-Katalysator im Auto?", "acceptedAnswer": {"@type": "Answer", "text": "Seine mit Platin, Palladium und Rhodium beschichteten Keramikkanäle wandeln Kohlenmonoxid, Stickoxide und unverbrannte Kohlenwasserstoffe bei Betriebstemperatur fast vollständig in unschädlichere Gase um."}}]}]}</script>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js"><link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+</head>
+<body>
+<!-- type: product, kind other | Folge 4: Benzinmotor | YouTube: vorbereitet (@DasInnereDerDinge) -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Zum Inhalt</a>
+    <a class="nav__logo" href="./"><img src="img/signet-96.png" alt="" width="36" height="36">Das Innere der Dinge</a>
+    <nav class="nav__links" aria-label="Hauptmenü">
+      <div class="nav__item"><a class="nav__link" href="./#folgen">Folgen <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu"><div class="wrap grid">
+          <a class="menu-card span-3" href="woher-kommt-benzin.html"><span class="panel"><img class="frame__img" src="img/pumpe-1500.webp" srcset="img/pumpe-800.webp 800w, img/pumpe-1500.webp 1500w" sizes="300px" alt="" width="1500" height="1200" loading="lazy" data-source="client" data-subject="pumpe"></span><span class="t-card">Benzin</span><span class="t-small muted">Woher kommt dein Benzin?</span></a><a class="menu-card span-3" href="warum-wird-die-heizung-warm.html"><span class="panel"><img class="frame__img" src="img/heizung-1200.webp" sizes="300px" alt="" width="1200" height="900" loading="lazy" data-source="client" data-subject="heizung"></span><span class="t-card">Heizung</span><span class="t-small muted">Warum wird die Heizung warm?</span></a><a class="menu-card span-3" href="woher-kommt-das-leitungswasser.html"><span class="panel"><img class="frame__img" src="img/leitungswasser-1200.webp" sizes="300px" alt="" width="1200" height="900" loading="lazy" data-source="client" data-subject="leitungswasser"></span><span class="t-card">Leitungswasser</span><span class="t-small muted">Woher kommt dein Leitungswasser?</span></a><a class="menu-card span-3" href="wie-funktioniert-ein-benzinmotor.html" aria-current="page"><span class="panel"><img class="frame__img" src="img/motor-1200.webp" sizes="300px" alt="" width="1200" height="900" loading="lazy" data-source="client" data-subject="motor"></span><span class="t-card">Benzinmotor</span><span class="t-small muted">Benzinmotor: Vom Tank zum Auspuff</span></a>
+        </div></div></div>
+      <div class="nav__item"><a class="nav__link" href="#weg">Stationen</a></div>
+      <div class="nav__item"><a class="nav__link" href="#fragen">Fragen</a></div>
+      <div class="nav__item"><a class="nav__link" href="#quellen">Quellen</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="https://www.youtube.com/@DasInnereDerDinge" target="_blank" rel="noopener">YouTube-Kanal öffnen</a></div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menü"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+<main id="top">
+  <section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
+    <img class="hero__bg" src="img/f4-hero-1920.webp" sizes="100vw" alt="Blick in einen Zylinder mit Kolben und blauer Flammenfront im Benzinmotor" width="1920" height="1080" style="--ly-pos: 56% 50%; --ly-pos-phone: 50% 50%" fetchpriority="high" data-source="client" data-subject="f4-hero">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Folge 4 · 11 Minuten · bald auf YouTube</p>
+        <h1 id="hero-h">Wie ein Benzinmotor arbeitet</h1>
+        <p class="hero__lead">Aus dem Auspuff tropft Wasser, obwohl du nur Benzin getankt hast. Wie ein Vierzylinder-Ottomotor einen Tropfen Kraftstoff zerstäubt, verbrennt und am Ende mehr als viermal so schwer wieder ausstößt.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="https://www.youtube.com/@DasInnereDerDinge" target="_blank" rel="noopener">YouTube-Kanal öffnen<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="#weg">Weg im Motor lesen</a>
+        </div>
+      </div>
+    </div></div>
+  </section>
+  <section class="section" id="weg" aria-labelledby="weg-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="weg-h">Der Weg eines Benzintropfens durchs Auto</h2><p>Vom 50-Liter-Tank über Hochdruckpumpe, Einspritzventil und Zylinder bis durch Turbolader und Katalysator ans Endrohr.</p></div>
+      <div class="grid grid--top fill">
+        <div class="span-5 text"><ul class="rows rows--spec folge-werte"><li><span class="rows__name">1. Kraftstoffpumpe</span><span class="rows__value">Fördert Benzin mit rund 6 Bar aus dem Tank.</span></li><li><span class="rows__name">2. Hochdruckpumpe</span><span class="rows__value">Steigert den Druck auf bis zu 200 Bar.</span></li><li><span class="rows__name">3. Einspritzventil</span><span class="rows__value">Zerstäubt einen winzigen Tropfen im Brennraum.</span></li><li><span class="rows__name">4. Zylinder und Kolben</span><span class="rows__value">Vier Takte pressen, zünden und treiben an.</span></li><li><span class="rows__name">5. Turbolader</span><span class="rows__value">Abgas treibt eine Turbine an und presst Frischluft.</span></li><li><span class="rows__name">6. Katalysator</span><span class="rows__value">Wandelt Schadstoffe an Edelmetallen um.</span></li><li><span class="rows__name">7. Auspuff</span><span class="rows__value">Kohlendioxid, Stickstoff und Wasserdampf treten aus.</span></li></ul></div>
+        <div class="frame frame--photo frame--fill span-6 start-7 szenen-bild"><img class="frame__img" src="img/f4-weg-1280.webp" sizes="(min-width: 1024px) 628px, 92vw" alt="Blaupause eines Autos mit Tank hinten, Benzinleitung, Vierzylindermotor vorn und Abgasanlage" width="1280" height="720" loading="lazy" data-source="client" data-subject="f4-weg"></div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="einspritzung" aria-labelledby="einspritzung-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="einspritzung-h">Benzin-Direkteinspritzung und Luftverhältnis</h2><p>Flüssiges Benzin selbst brennt nicht. Erst sein Dampf gemischt mit rund 14,5-mal so viel Luft ergibt ein zündfähiges Gemisch.</p></div>
+      <div class="grid grid--top">
+        <div class="span-5 text"><p>Bei der Benzin-Direkteinspritzung drückt eine Hochdruckpumpe den Kraftstoff mit 40 bis 200 Bar ins Verteilerrohr. Das entspricht dem Wasserdruck in 2.000 Metern Meerestiefe. Das Einspritzventil reißt den Strahl direkt im Zylinder zu feinem Nebel auseinander, damit er blitzschnell verdampft.</p><p>Ein Benzindampf-Luft-Gemisch brennt nur zwischen 0,6 und 8 Volumenprozent Dampf. Für ein Kilogramm Benzin braucht der Motor rund 14,5 Kilogramm Luft, also knapp 9.000 Liter Luft pro Liter Sprit. Eine Lambdasonde hält dieses Verhältnis genau ein.</p><p>Bei ruhiger Landstraßenfahrt mit 2.000 Umdrehungen pro Minute reicht eine einzige Einspritzung von 19 Kubikmillimetern, kleiner als ein Wassertropfen, für knapp 40 Zentimeter Fahrt.</p></div>
+        <figure class="bildbox span-6 start-7"><img class="frame__img" src="img/f4-einspritzung-1280.webp" sizes="(min-width: 1024px) 628px, 92vw" alt="Einspritzventil zerstäubt flüssiges Benzin in feinen orangen Nebel" width="1280" height="720" loading="lazy" data-source="client" data-subject="f4-einspritzung"></figure>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="zuendung" aria-labelledby="zuendung-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="zuendung-h">Viertaktmotor: Flammenfront statt Explosion</h2><p>Viele Ratgeber sprechen von einer Explosion im Zylinder. In Wahrheit wandert eine geordnete Flamme von der Zündkerze durch den Brennraum.</p></div>
+      <div class="grid grid--top">
+        <div class="span-5 text"><ol class="folgeschritte"><li><span class="folgeschritte__nr">1.</span><span>Ansaugen: Der Kolben fährt abwärts, Frischluft strömt ein, und das Ventil spritzt Benzin dazu.</span></li><li><span class="folgeschritte__nr">2.</span><span>Verdichten: Der Kolben presst das Gemisch auf etwa ein Zehntel des Raums zusammen, es erwärmt sich auf 400 bis 500 Grad.</span></li><li><span class="folgeschritte__nr">3.</span><span>Arbeiten: Kurz vor dem obersten Punkt zündet die Zündkerze. Eine Flamme breitet sich in wenigen Tausendstelsekunden aus, das Gas erreicht über 2.000 Grad und 80 bis 100 Bar und drückt den Kolben hinab.</span></li><li><span class="folgeschritte__nr">4.</span><span>Ausstoßen: Das Auslassventil öffnet sich, der Kolben schiebt das Abgas hinaus.</span></li></ol><p>In einem Vierzylinder zünden die Zylinder versetzt in der Folge 1-3-4-2, sodass immer ein Kolben schiebt. Bei 2.000 Umdrehungen pro Minute gibt es rund 67 Zündungen in jeder Sekunde.</p></div>
+        <figure class="bildkarte span-6 start-7"><img class="frame__img" src="img/f4-zuendung-1280.webp" sizes="(min-width: 1024px) 628px, 92vw" alt="Zündkerze und blaue Flamme im Zylinder über dem Aluminiumkolben" width="1280" height="720" loading="lazy" data-source="client" data-subject="f4-zuendung"></figure>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="klopfen" aria-labelledby="klopfen-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="klopfen-h">Motorklopfen und Oktanzahl von Super Plus</h2><p>Entzündet sich ein Teil des Gemischs unter Hitze und Druck von selbst, entstehen harte Druckwellen statt einer gleichmäßigen Flamme.</p></div>
+      <div class="grid grid--top">
+        <div class="span-5 text"><p>Diese unkontrollierte Selbstzündung heißt Klopfen. Anhaltendes oder starkes Klopfen belastet Kolben, Lager und Ventile schwer. Moderne Motoren tragen deshalb Klopfsensoren und verstellen die Zündung bei Bedarf sofort auf später.</p><p>Die Oktanzahl gibt an, wie gut ein Benzin dieser Selbstzündung widersteht: Super hat mindestens 95 Oktan, Super Plus mindestens 98. Ein Motor, der für 95 Oktan gebaut ist, gewinnt mit 98 oder 102 Oktan in der Regel keine spürbare Mehrleistung. Im Energiegehalt liegen Super E5 (42,05 MJ/kg) und Super Plus (41,99 MJ/kg) praktisch gleichauf.</p></div>
+        <figure class="bildbox span-6 start-7"><img class="frame__img" src="img/f4-klopfen-1280.webp" sizes="(min-width: 1024px) 628px, 92vw" alt="Vergleich im Zylinder: links normale Druckkurve, rechts zackige Druckspitzen beim Klopfen" width="1280" height="720" loading="lazy" data-source="client" data-subject="f4-klopfen"></figure>
+      </div>
+    </div>
+  </section>
+  <section class="section statement" id="merksatz" data-moment="word-highlight" aria-label="Kernaussage der Folge">
+    <div class="wrap"><p class="mo-wh__text">Aus einem Liter Benzin macht der Motor fast einen Liter Wasser und über zwei Kilo Kohlendioxid, <strong>gut viermal so schwer</strong> wie der Sprit selbst.</p></div>
+  </section>
+  <section class="section ground-inverse" id="kuehlung" aria-labelledby="kuehlung-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="kuehlung-h">Warum der Kolben bei 2.000 Grad nicht schmilzt</h2><p>Die meisten Pkw-Kolben bestehen aus Aluminiumlegierungen, die bei rund 600 Grad schmelzen. Direkt darüber brennt Gas mit über 2.000 Grad.</p></div>
+      <div class="grid grid--top">
+        <div class="span-5 text"><p>Der Kolben hält diese Hitze aus zwei Gründen aus: Die heiße Flamme brennt nur wenige Tausendstelsekunden lang, und gleich danach strömt kühle Frischluft ein.</p><p>Vor allem leiten die Kolbenringe 40 bis 70 Prozent der Kolbenwärme direkt in die wassergekühlte Zylinderwand ab. Weiteres Öl kühlt den Kolben von unten. Das warme Kühlwasser heizt im Winter außerdem den Innenraum des Autos.</p></div>
+        <figure class="bildtafel span-6 start-7"><img class="frame__img" src="img/f4-kuehlung-1280.webp" sizes="(min-width: 1024px) 628px, 92vw" alt="Glühender Brennraum über dem Kolben mit Kolbenringen zur Wärmeableitung an die Zylinderwand" width="1280" height="720" loading="lazy" data-source="client" data-subject="f4-kuehlung"></figure>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="wirkungsgrad" aria-labelledby="wirkungsgrad-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="wirkungsgrad-h">Wirkungsgrad: So wenig Sprit bewegt das Auto</h2><p>Von fünf Litern Benzin im Tank treibt bei normaler Fahrt nur gut ein Liter wirklich die Räder an. Der Rest wird zu Wärme.</p></div>
+      <div class="grid grid--top fill">
+        <div class="span-5 text"><p>Laut Bundesumweltministerium liegt der Wirkungsgrad eines Benzinmotors im üblichen Fahrbetrieb bei gut 20 Prozent. Über drei Viertel der Energie im Kraftstoff gehen über Kühler, Abgas und Reibung als Abwärme verloren.</p><p>Selbst im besten Betriebspunkt erreichen moderne Ottomotoren höchstens 35 bis 40 Prozent. Im Alltag läuft ein Automotor jedoch fast immer im unteren Teillastbereich, wo der Wirkungsgrad deutlich niedriger liegt.</p><ul class="rows rows--spec folge-werte"><li><span class="rows__name">Wirkungsgrad normale Fahrt</span><span class="rows__value">gut 20 Prozent</span></li><li><span class="rows__name">Wirkungsgrad Bestpunkt</span><span class="rows__value">30 bis 40 Prozent</span></li><li><span class="rows__name">Energieverlust als Wärme</span><span class="rows__value">über drei Viertel</span></li><li><span class="rows__name">Verbrauch 1.4 TSI (ADAC EcoTest)</span><span class="rows__value">5,8 Liter Super / 100 km</span></li></ul></div>
+        <div class="frame frame--photo frame--fill span-6 start-7 szenen-bild"><img class="frame__img" src="img/f4-block-1280.webp" sizes="(min-width: 1024px) 628px, 92vw" alt="Aufgeschnittener Vierzylinder-Benzinmotor mit Kolben, Pleueln, Kurbelwelle und Nockenwelle" width="1280" height="720" loading="lazy" data-source="client" data-subject="f4-block"></div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="abgas" aria-labelledby="abgas-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="abgas-h">Turbolader und Drei-Wege-Katalysator</h2><p>Bevor das Abgas den Auspuff verlässt, treibt es erst eine kleine Turbine an und strömt dann durch hunderte feine Keramikkanäle.</p></div>
+      <div class="grid grid--top">
+        <div class="span-5 text"><p>Der Turbolader nutzt Energie aus dem heißen Abgas: Eine Turbine im Abgasstrom treibt einen Verdichter an, der mehr Frischluft in die Zylinder drückt. Dadurch leistet ein kleinerer Motor ähnlich viel wie ein größerer ohne Aufladung.</p><p>Danach strömt das Abgas in den Drei-Wege-Katalysator. Seine Keramikwaben sind mit bis zu fünf Gramm Platin, Palladium und Rhodium beschichtet, weshalb Katalysatoren oft gestohlen werden. Warm wandelt er Kohlenmonoxid, Stickoxide und unverbrannte Kohlenwasserstoffe nahezu vollständig um.</p></div>
+        <figure class="bildkarte span-6 start-7"><img class="frame__img" src="img/f4-kat-1280.webp" sizes="(min-width: 1024px) 628px, 92vw" alt="Aufgeschnittener Drei-Wege-Katalysator aus Metall und Keramik neben dem Turbolader" width="1280" height="720" loading="lazy" data-source="client" data-subject="f4-kat"></figure>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="fragen" aria-labelledby="fragen-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="fragen-h">Häufige Fragen zu Benzinmotor</h2></div>
+      <div class="faq"><div class="faq__item"><h3>Warum tropft Wasser aus dem Auspuff?</h3><p>Bei der Verbrennung von Benzin verbindet sich Wasserstoff aus dem Kraftstoff mit Luftsauerstoff zu Wasserdampf, knapp 0,9 Liter pro Liter Sprit. Im kalten Auspuff kondensiert der Dampf zu Wassertropfen. Verschwindet weißer Dampf auch bei warmem Motor nicht, sollte eine Werkstatt auf Kühlwasser prüfen.</p></div><div class="faq__item"><h3>Explodiert Benzin im Motor wirklich?</h3><p>Bei normaler Verbrennung nicht. Die Zündkerze startet eine Flammenfront, die den Brennraum geordnet durchläuft. Eine unkontrollierte Explosion nennt man Klopfen, und sie kann den Motor schädigen.</p></div><div class="faq__item"><h3>Wie hoch ist der Wirkungsgrad eines Benzinmotors?</h3><p>Im üblichen Straßenverkehr liegt er bei gut 20 Prozent. Unter optimalen Prüfstandbedingungen erreichen moderne Benziner 30 bis 40 Prozent. Der Rest wird zu Wärme.</p></div><div class="faq__item"><h3>Bringt Super Plus mit 98 Oktan mehr Leistung?</h3><p>Ist ein Motor für 95 Oktan (Super) ausgelegt, bringen 98 oder 102 Oktan in der Regel keinen spürbaren Vorteil. Der Energiegehalt je Kilogramm ist bei Super E5 und Super Plus fast gleich.</p></div><div class="faq__item"><h3>Wie viel CO2 entsteht aus einem Liter Benzin?</h3><p>Je nach Sorte und Dichte entstehen zwischen 2,26 und 2,37 Kilogramm Kohlendioxid je Liter Benzin, weil jedes Kohlenstoffatom zwei schwere Sauerstoffatome aus der Luft bindet.</p></div><div class="faq__item"><h3>Wie viel Luft braucht ein Motor für einen Liter Benzin?</h3><p>Für ein Kilogramm Benzin benötigt der Ottomotor rund 14,5 Kilogramm Luft. Pro Liter Super E5 sind das knapp 9.000 Liter Luft.</p></div><div class="faq__item"><h3>Warum schmilzt der Aluminiumkolben bei über 2.000 Grad nicht?</h3><p>Die Verbrennung dauert nur wenige Tausendstelsekunden, danach kühlt frische Luft. Außerdem führen die Kolbenringe 40 bis 70 Prozent der Wärme direkt in die wassergekühlte Zylinderwand ab.</p></div><div class="faq__item"><h3>Was macht ein Drei-Wege-Katalysator im Auto?</h3><p>Seine mit Platin, Palladium und Rhodium beschichteten Keramikkanäle wandeln Kohlenmonoxid, Stickoxide und unverbrannte Kohlenwasserstoffe bei Betriebstemperatur fast vollständig in unschädlichere Gase um.</p></div></div>
+    </div>
+  </section>
+  <section class="section" id="auspuff" aria-labelledby="auspuff-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="auspuff-h">Wasser aus dem Auspuff und CO2 pro Liter Benzin</h2><p>Ein Liter Super E5 wiegt rund 737 Gramm. Nach der Verbrennung wiegen Wasser und Kohlendioxid zusammen über 3,1 Kilogramm.</p></div>
+      <div class="grid grid--top">
+        <div class="span-5 text"><p>Die Masse verschwindet im Motor nicht, sie nimmt sogar stark zu, weil sich Kohlenstoff und Wasserstoff aus dem Benzin mit rund 2,44 Kilogramm Sauerstoff aus der Luft verbinden. Aus einem Liter Benzin entstehen knapp 0,9 Liter Wasser und etwa 2,28 bis 2,37 Kilogramm CO2.</p><p>Solange der Auspuff nach dem Kaltstart kalt ist, kondensiert dieser Wasserdampf an den Blechen zu flüssigem Wasser und tropft hinten heraus. Ist die Anlage warm, entweicht er unsichtbar als Dampf. Woher das Benzin vor dem Tanken kam, zeigt Folge 1.</p><table class="zahlen"><caption class="sr-only">Stoffbilanz für einen Liter Super E5</caption><thead><tr><th scope="col">Stoff</th><th scope="col" class="zahl">Menge je Liter Benzin</th></tr></thead><tbody><tr><th scope="row">Benzin (Super E5)</th><td class="zahl">0,74 kg</td></tr><tr><th scope="row">Sauerstoff aus der Luft</th><td class="zahl">2,44 kg (aus ca. 8.760 l Luft)</td></tr><tr><th scope="row">Entstehendes CO2</th><td class="zahl">2,28 bis 2,37 kg</td></tr><tr><th scope="row">Entstehendes Wasser</th><td class="zahl">0,89 kg (knapp 0,9 Liter)</td></tr></tbody></table><p class="weiter-link"><a class="link" href="woher-kommt-benzin.html">Zurück zu Folge 1: Woher dein Benzin kommt</a></p></div>
+        <figure class="bildtafel span-6 start-7"><img class="frame__img" src="img/f4-auspuff-1280.webp" sizes="(min-width: 1024px) 628px, 92vw" alt="Klarer Wassertropfen hängt am verchromten Endrohr eines kalten Autoauspuffs" width="1280" height="720" loading="lazy" data-source="client" data-subject="f4-auspuff"></figure>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="quellen" aria-labelledby="quellen-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="quellen-h">Quellen und Stand der Zahlen</h2><p>Stand: 28.12.2026. Alle Fakten sind unabhängig gegen die genannten Quellen geprüft.</p></div>
+      <ul class="quellen"><li><a class="link" href="https://www.boschaftermarket.com/xrm/media/images/country_specific/de/services_6/news_downloads/xx_pdf_11/bosch_benzindirekteinspritzung_broschuere.pdf" target="_blank" rel="noopener">Bosch, Broschüre Benzindirekteinspritzung</a><br>Niederdruck 6 bar, Hochdruck bis 200 bar, Zerstäubung</li><li><a class="link" href="https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/28_2022_cc.pdf" target="_blank" rel="noopener">Umweltbundesamt, CO2-Emissionsfaktoren (Climate Change 28/2022)</a><br>Zusammensetzung Super E5/E10/Plus, CO2 und Heizwert</li><li><a class="link" href="https://www.helmholtz.de/newsroom/artikel/wie-viel-co2-steckt-in-einem-liter-benzin/" target="_blank" rel="noopener">Helmholtz-Gemeinschaft, Wie viel CO2 steckt in einem Liter Benzin?</a><br>CO2-Masse aus Benzin und Luftsauerstoff</li><li><a class="link" href="https://www.bundesumweltministerium.de/themen/luft-laerm-mobilitaet/verkehr/elektromobilitaet/effizienz-und-kosten" target="_blank" rel="noopener">Bundesumweltministerium, Effizienz und Kosten</a><br>Wirkungsgrad Benzinmotor gut 20 Prozent</li><li><a class="link" href="https://www.tuev-nord.de/de/privatkunden/verkehr/auto-motorrad-caravan/elektromobilitaet/wirkungsgrad/" target="_blank" rel="noopener">TÜV Nord, Wirkungsgrad</a><br>Optimaler Wirkungsgrad und Teillast</li><li><a class="link" href="https://www.adac.de/verkehr/tanken-kraftstoff-antrieb/benzin-und-diesel/premiumkraftstoffe/" target="_blank" rel="noopener">ADAC, Premiumkraftstoffe im Test</a><br>Oktanzahl 95 vs. 98, Wirkung von Premiumsprit</li><li><a class="link" href="https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT5160_VW_Golf_Sportsvan_1_4_TSI_BMT_Highline/VW_Golf_Sportsvan_1_4_TSI_BMT_Highline.pdf" target="_blank" rel="noopener">ADAC Autotest VW Golf Sportsvan 1.4 TSI</a><br>Verbrauchswerte EcoTest, Drehzahl bei Tempo 130</li><li><a class="link" href="https://www.lfv-bayern.de/media/filer_public/d4/66/d4663b7e-e63c-4a59-9a52-e199599d5605/merkblatt_brennen-und-loeschen.pdf" target="_blank" rel="noopener">Landesfeuerwehrverband Bayern, Merkblatt Brennen und Löschen</a><br>Brennbarer Benzindampf statt Flüssigkeit</li><li><a class="link" href="https://de.wikipedia.org/wiki/Klopfen_(Verbrennungsmotor)" target="_blank" rel="noopener">Wikipedia, Ottomotor und Klopfen</a><br>Verdichtung, Selbstzündung, Klopfsensor</li><li><a class="link" href="https://web.mit.edu/2.61/www/Lecture%20notes/Lec.%2009%20SI%20engine%20combustion%20I.pdf" target="_blank" rel="noopener">MIT Lecture Notes, SI Engine Combustion</a><br>Flammenausbreitung und Brenndauer im Zylinder</li><li><a class="link" href="https://www.eurotransport.de/fahrzeuge/lkw/profiwissen-motorkolben-so-funktionieren-kolben-und-konsorten/" target="_blank" rel="noopener">eurotransport.de, Profiwissen Motorkolben</a><br>40 bis 70 Prozent Wärmeabfuhr über Kolbenringe</li><li><a class="link" href="https://www.umweltbundesamt.de/service/uba-fragen/wieso-emittieren-fahrzeuge-ottomotor-wenig" target="_blank" rel="noopener">Umweltbundesamt, Drei-Wege-Katalysator und Lambdasonde</a><br>Luftverhältnis und Schadstoffumwandlung</li><li><a class="link" href="https://www.adac.de/news/katalysator-diebstahl/" target="_blank" rel="noopener">ADAC, Katalysatoren-Diebstähle</a><br>Bis zu 5 Gramm Platin, Palladium und Rhodium</li><li><a class="link" href="https://www.auto-motor-und-sport.de/tech-zukunft/schwarzer-blauer-oder-weisser-rauch-aus-dem-auspuff-das-bedeuten-die-farben/" target="_blank" rel="noopener">auto motor und sport, Weißer Rauch aus dem Auspuff</a><br>Kondenswasser nach Kaltstart vs. Kühlwasser</li></ul>
+    </div>
+  </section>
+</main>
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Folge 4: Benzinmotor: Vom Tank zum Auspuff</h2><p class="t-lead">Die komplette 3D-Folge ist fertig gerendert und erscheint bald kostenlos auf YouTube.</p></div>
+        <a class="btn btn--primary" href="https://www.youtube.com/@DasInnereDerDinge" target="_blank" rel="noopener">YouTube-Kanal öffnen<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">Das Innere der Dinge</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4"><p class="footer__lede">Eine deutsche 3D-Wissensserie von Ronald Markworth auf <a class="link" href="https://www.youtube.com/@DasInnereDerDinge" target="_blank" rel="noopener">YouTube (@DasInnereDerDinge)</a>.</p></div>
+        <div class="span-3 footer__col"><h3>Folgen</h3><ul><li><a href="woher-kommt-benzin.html">Benzin</a></li><li><a href="warum-wird-die-heizung-warm.html">Heizung</a></li><li><a href="woher-kommt-das-leitungswasser.html">Leitungswasser</a></li><li><a href="wie-funktioniert-ein-benzinmotor.html">Benzinmotor</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Rechtliches</h3><ul><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul></div>
+      </div>
+      <div class="footer__legal"><span>&copy; 2026 Ronald Markworth</span><span>Bilder in 3D gebaut, Stimme digital erzeugt</span></div>
+    </div>
+  </div>
+</footer>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script src="mail.js"></script>
+</body>
+</html>

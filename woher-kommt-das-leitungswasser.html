@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Woher kommt das Leitungswasser? Der Weg vom Regen bis zum Hahn</title>
-<meta name="description" content="Woher kommt unser Leitungswasser? Vom Regen über Brunnen und Wasserwerk bis zum Wasserhahn, einfach erklärt am Beispiel Hamburg, mit Zahlen und Quellen.">
+<title>Woher kommt das Leitungswasser? Weg vom Grundwasser über Wasserwerk bis zum Hahn</title>
+<meta name="description" content="Woher kommt unser Trinkwasser? Grundwasser, 429 Meter tiefe Brunnen, Wasserwerk mit Sandfilter, Chlor, Wasserdruck in Bar und Halbzeit-Verbrauch einfach erklärt.">
 <meta name="site-kind" content="other"><meta name="page-type" content="product">
 <meta property="og:type" content="article"><meta property="og:locale" content="de_DE">
-<meta property="og:title" content="Woher kommt das Leitungswasser? Der Weg vom Regen bis zum Hahn">
-<meta property="og:description" content="Woher kommt unser Leitungswasser? Vom Regen über Brunnen und Wasserwerk bis zum Wasserhahn, einfach erklärt am Beispiel Hamburg, mit Zahlen und Quellen.">
-<meta property="og:image" content="https://dasinnerederdinge.de/share.jpg">
+<meta property="og:title" content="Woher kommt das Leitungswasser? Weg vom Grundwasser über Wasserwerk bis zum Hahn">
+<meta property="og:description" content="Woher kommt unser Trinkwasser? Grundwasser, 429 Meter tiefe Brunnen, Wasserwerk mit Sandfilter, Chlor, Wasserdruck in Bar und Halbzeit-Verbrauch einfach erklärt.">
+<meta property="og:image" content="https://dasinnerederdinge.de/img/f3-hero-share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f1efe6">
 <link rel="canonical" href="https://dasinnerederdinge.de/woher-kommt-das-leitungswasser.html">
@@ -30,58 +30,156 @@
   --font-display: "Archivo", "Franklin Gothic Medium", Arial, sans-serif; --font-text: "Archivo", Arial, sans-serif;
   --display-weight: 700; --display-tracking: -0.022em; --display-tracking-xl: -0.03em; --ly-scale: .86;
 }
-/* Seiten-CSS: Signalgelb für den Hauptknopf überall, das Signet, Bildgrößen, Name über die ganze Breite */
+/* Seiten-CSS: Signalgelb für Hauptknopf, Signet, Bildgrößen, 320px-Sicherheit */
 .btn--primary { --action: #fdc73b; --action-ink: #15252a; }
 .btn--primary:focus-visible { outline: 2px solid #15252a !important; outline-offset: 2px !important; box-shadow: 0 0 0 2px #ffffff !important; }
-.nav__logo img { width: 36px; height: 36px; }
-.tile__media { --tile-ratio: 4 / 5; }
-.tile__media > img { object-position: 45% 50%; }
-.statement .mo-wh__text { font-size: clamp(34px, 5.4vw, 78px); line-height: 1.12; max-width: none; }
-@media (max-width: 1023px) { .hero--photo[data-box="none"][data-tone="dark"] { --ink: var(--p-ink); --muted: var(--p-muted); --line-strong: color-mix(in oklab, var(--p-ink) 30%, transparent); color: var(--p-ink); } .hero--photo .btn--secondary { color: var(--p-ink) !important; } }
-@media (max-width: 639px) { .nav:not(.is-open) .nav__actions { display: none; } .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: auto; } }
-@media (max-width: 1023px) { .tile__media { --tile-ratio: 4 / 3; } .statement .mo-wh__text { font-size: clamp(34px, 6.2vw, 78px); } }
-@media (min-width: 640px) and (max-width: 1023px) { .hero--photo { --photo: 54svh; } .footer .closing__links .footer__col { grid-column: auto / span 6; } }
-@media (max-width: 639px) { main > .section > .wrap > .grid.fill { flex: 1 0 auto; } main .grid.fill > .frame--fill { flex: 0 0 auto; height: 200px; min-height: 0; } main #innenleben .grid.fill > .frame--fill { height: 285px; } }
-/* fünf Folgen: am Rechner nebeneinander, darunter als Liste mit Bild links */
-.folgenreihe { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gutter); }
-.folge__text { display: grid; gap: var(--s-2); margin-top: var(--s-3); } .folge__text > * { margin: 0; }
-@media (max-width: 1023px) { .folgenreihe { grid-template-columns: 1fr; gap: var(--s-4); } .folgenreihe .tile { display: grid; grid-template-columns: minmax(112px, 28%) 1fr; column-gap: var(--s-5); align-items: center; } .folge__text { margin: 0; } }
-@media (max-width: 639px) { .folgenreihe { gap: var(--s-3); } .folge__text { gap: var(--s-1); } }
-.gitterbild { margin-top: var(--s-6); min-height: 200px !important; } .schritte { row-gap: var(--s-5); } .schritte h3 { margin-bottom: var(--s-2); }
+.nav__logo img { width: 36px; height: 36px; flex: none; }
+.nav__logo { white-space: nowrap; }
+@media (max-width: 380px) {
+  .nav__logo { font-size: 16px; gap: 8px; }
+  .nav__logo img { width: 28px; height: 28px; }
+}
+.tile__media { --tile-ratio: 1 / 1; }
+.tile__media > img { object-position: 50% 50%; }
+.statement .mo-wh__text { font-size: clamp(32px, 5.1vw, 74px); line-height: 1.12; max-width: none; }
+@media (max-width: 1023px) {
+  .hero--photo[data-box="none"][data-tone="dark"] { --ink: var(--p-ink); --muted: var(--p-muted); --line-strong: color-mix(in oklab, var(--p-ink) 30%, transparent); color: var(--p-ink); }
+  .hero--photo .btn--secondary { color: var(--p-ink) !important; }
+  .tile__media { --tile-ratio: 16 / 10; }
+  .statement .mo-wh__text { font-size: clamp(30px, 6vw, 72px); }
+}
+@media (max-width: 639px) {
+  .nav:not(.is-open) .nav__actions { display: none; }
+  .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: auto; }
+  main > .section > .wrap > .grid.fill { flex: 1 0 auto; }
+  main .grid.fill > .frame--fill { flex: 0 0 auto; height: 210px; min-height: 0; }
+  main #innenleben .grid.fill > .frame--fill { height: 270px; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .hero--photo { --photo: 48svh; }
+  .footer .closing__links .footer__col { grid-column: auto / span 6; }
+}
+/* vier fertige Folgen auf der Startseite */
+.folgengrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+.folge__karte { display: flex; flex-direction: column; text-decoration: none; color: inherit; }
+.folge__text { display: grid; gap: var(--s-2); margin-top: var(--s-3); }
+.folge__text > * { margin: 0; }
+.folge__meta { font-size: var(--t-small); color: var(--muted); }
+@media (max-width: 1023px) {
+  .folgengrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); }
+}
+@media (max-width: 639px) {
+  .folgengrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+  .folge__text { margin-top: var(--s-2); gap: 4px; }
+  .folge__text h3 { font-size: 16px; line-height: 1.25; }
+  .folge__meta { font-size: 13px; }
+  .folge__text p:not(.folge__meta) { display: none; }
+}
+.paar-bilder { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); align-self: start; }
+.paar-bilder > .frame { aspect-ratio: 3 / 4; height: auto; min-height: 0; }
+@media (max-width: 639px) { .paar-bilder > .frame { aspect-ratio: 4 / 3; height: auto; } }
+.gitterbild { margin-top: var(--s-6); min-height: 200px !important; }
+.schritte { row-gap: var(--s-5); }
+.schritte h3 { margin-bottom: var(--s-2); }
 @media (min-width: 1024px) and (max-width: 1279px) { .closing .close__word { font-size: 9.2vw; } }
 main .stack-4 > ul.rows { margin-top: var(--s-5); }
 .close__word { font-size: clamp(28px, 9.7vw, 140px); white-space: nowrap; line-height: 1.15; }
-.recht { max-width: 720px; } .recht h1 { font-size: var(--t-h2); line-height: 1.1; margin: 0 0 var(--s-6); hyphens: manual; } .recht h2 { font-size: 20px; line-height: 1.3; margin: var(--s-6) 0 var(--s-2); } .recht p { margin: 0 0 var(--s-3); line-height: 1.6; overflow-wrap: anywhere; }
+.recht { max-width: 720px; }
+.recht h1 { font-size: var(--t-h2); line-height: 1.1; margin: 0 0 var(--s-6); hyphens: manual; }
+.recht h2 { font-size: 20px; line-height: 1.3; margin: var(--s-6) 0 var(--s-2); }
+.recht p { margin: 0 0 var(--s-3); line-height: 1.6; overflow-wrap: anywhere; }
 main > section.rechtstext { height: auto; min-height: 100svh; }
 
-.hero--film h1 { font-size: clamp(32px, 3.5vw, 50px); max-width: none; }
-@media (min-width: 1024px) { #fragen .faq { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gutter); } #fragen .faq__item { padding: var(--s-4) 0; border-bottom: 0; } #fragen .faq__item:nth-child(-n+2) { padding-top: 0; } }
-.hero--film .hero__media > img { object-position: 50% 50%; }
-@media (max-width: 1023px) { .hero--film .hero__media > img, .hero--film .hero__media > picture > img { object-position: 50% 0; } }
-@media (min-width: 1024px) { .zahlen--zwei tbody th { width: 50%; } }
-@media (max-width: 479px) { #herkunft .zahlen :is(th, td):nth-child(2) { display: none; } .zahlen th, .zahlen td { padding-right: var(--s-3); } #herkunft td.zahl { white-space: normal; } }
-.hero--text h1 { font-size: clamp(40px, 8vw, 128px); hyphens: auto; }
-.balken { display: block; height: 14px; border-radius: 3px; background: var(--p-accent); }
-.hero--film .hero__media > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; z-index: 3; }
-.zahlen { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.zahlen th, .zahlen td { text-align: left; vertical-align: top; padding: var(--s-3) var(--s-4) var(--s-3) 0; border-bottom: 1px solid var(--line); line-height: 1.45; }
-.zahlen thead th { font-size: var(--t-small); font-weight: 500; color: var(--muted); } .zahlen tbody th { font-weight: 500; }
-.zahlen .zahl { text-align: right; padding-right: 0; white-space: nowrap; } .zahlen .zahl + .zahl { padding-left: var(--s-4); }
-.text > * { margin: 0; } .text { display: grid; gap: var(--s-4); align-content: start; } .text p, .text li { line-height: 1.55; }
-.folgeschritte { list-style: decimal inside; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
-.zahlen thead .zahl { white-space: normal; }
-img[data-subject="saeule-offen"] { object-position: 50% 100%; } img[data-subject="erdschichten"] { object-position: 12% 50%; }
-.quellen { columns: 2; column-gap: var(--gutter); padding: 0; margin: 0; list-style: none; } .quellen li { break-inside: avoid; padding: 0 0 var(--s-3); line-height: 1.45; }
-@media (min-width: 1024px) { .quellen--viele { columns: 3; font-size: var(--t-small); } .quellen--viele li { padding-bottom: var(--s-2); line-height: 1.35; } }
-@media (max-width: 1023px) { .quellen { columns: 1; } }
-@media (max-width: 479px) { .zahlen th, .zahlen td { padding-right: var(--s-3); hyphens: auto; overflow-wrap: anywhere; } .zahlen .zahl { white-space: normal; } }
-@media (max-width: 639px) { .quellen a { display: inline-block; padding-block: 10px; } .quellen li { padding-bottom: var(--s-1); } }
+.hero--photo:not([data-box="none"]) .hero__text { max-width: 628px; }
+.hero--photo h1 { font-size: clamp(32px, 4.4vw, 60px); max-width: 16ch; }
+.hero__kicker { font-weight: 500; }
+.section-head h2 { overflow-wrap: break-word; hyphens: auto; }
+.grid > * { min-width: 0; }
+.zahlen { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: var(--t-small); }
+.zahlen th, .zahlen td { text-align: left; vertical-align: top; padding: var(--s-2) var(--s-3) var(--s-2) 0; border-bottom: 1px solid var(--line); line-height: 1.4; }
+.zahlen thead th { font-size: 13px; font-weight: 500; color: var(--muted); }
+.zahlen tbody th { font-weight: 500; }
+.zahlen .zahl { text-align: right; padding-right: 0; white-space: nowrap; }
+.zahlen .zahl + .zahl { padding-left: var(--s-3); }
+.text > * { margin: 0; }
+.text { display: grid; gap: var(--s-4); align-content: start; }
+.text p, .text li { line-height: 1.5; }
+.folgeschritte { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
+.folgeschritte li { display: grid; grid-template-columns: 24px 1fr; column-gap: var(--s-2); align-items: baseline; }
+.folgeschritte__nr { font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+.folge-werte { margin: 0; }
+.folge-werte li { padding-block: var(--s-2); gap: var(--s-3); }
+.folge-werte .rows__name { font-size: 15px; }
+.folge-werte .rows__value { font-size: 15px; text-align: right; }
+.weiter-link { margin-top: var(--s-2); }
+/* Vier unterschiedliche Bildcontainer, jeweils hoechstens 2x pro Seite */
+.szenen-bild { min-height: 280px; }
+.bildbox { position: relative; overflow: hidden; border-radius: var(--r-lg); background: var(--surface); aspect-ratio: 16 / 9; }
+.bildbox > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bildkarte { display: block; overflow: hidden; border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--surface); aspect-ratio: 4 / 3; }
+.bildkarte > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bildtafel { position: relative; overflow: hidden; border-radius: var(--r-md); background: var(--p-inv-surface); aspect-ratio: 16 / 10; }
+.bildtafel > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.quellen { columns: 2; column-gap: var(--gutter); padding: 0; margin: 0; list-style: none; font-size: 15px; }
+.quellen li { break-inside: avoid; padding: 0 0 var(--s-4); line-height: 1.48; }
+@media (min-width: 640px) {
+  #fragen .faq { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gutter); row-gap: var(--s-3); }
+  #fragen .faq__item { padding: var(--s-2) 0; border-bottom: 0; }
+  #fragen .faq__item h3 { font-size: 17px; margin-bottom: var(--s-1); }
+  #fragen .faq__item p { font-size: 15px; line-height: 1.45; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  main > .section { --padt: 96px; --padb: 48px; }
+  main > .section .section-head { margin-bottom: var(--s-4); }
+  .section-head h2 { font-size: clamp(28px, 3vw, 38px); }
+  .section-head p { font-size: 15px; }
+  .text { gap: var(--s-2); font-size: 14.5px; }
+  .text p, .text li { line-height: 1.42; }
+  .folgeschritte { gap: var(--s-2); }
+  .folge-werte li { padding-block: 4px; }
+  .folge-werte .rows__name, .folge-werte .rows__value { font-size: 14px; }
+  .zahlen { font-size: 13px; }
+  .zahlen th, .zahlen td { padding: 4px 8px 4px 0; }
+  #fragen .faq { row-gap: var(--s-2); }
+  #fragen .faq__item { padding: 2px 0; }
+  #fragen .faq__item h3 { font-size: 15px; margin-bottom: 2px; }
+  #fragen .faq__item p { font-size: 13.5px; line-height: 1.38; }
+  .quellen { font-size: 13px; }
+  .quellen li { padding-bottom: 4px; line-height: 1.32; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .szenen-bild { min-height: 240px; }
+  #fragen .faq__item h3 { font-size: 16px; }
+  #fragen .faq__item p { font-size: 14.5px; line-height: 1.4; }
+  .quellen { font-size: 15px; }
+  .quellen li { padding-bottom: 14px; line-height: 1.5; }
+}
+@media (max-width: 639px) {
+  .hero--photo { --photo: 36svh; --hgap: 20px; }
+  .hero--photo .hero__text > * + * { margin-top: var(--s-3); }
+  .hero--photo .hero__text > .btn-row { margin-top: var(--s-4); }
+  .hero--photo .hero__lead { font-size: 16px; line-height: 1.42; }
+  #fragen .faq__item { padding: 8px 0; }
+  #fragen .faq__item h3 { font-size: 16px; margin-bottom: 4px; }
+  #fragen .faq__item p { font-size: 14.5px; line-height: 1.42; }
+  .quellen { columns: 1; font-size: 14.5px; }
+  .quellen a { display: inline-block; padding-block: 6px; }
+  .quellen li { padding-bottom: 8px; line-height: 1.42; }
+  .zahlen { font-size: 13px; }
+  .zahlen th, .zahlen td { padding: 7px 8px 7px 0; overflow-wrap: anywhere; hyphens: auto; }
+  .zahlen .zahl { white-space: normal; }
+  .folge-werte li { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .folge-werte .rows__value { text-align: left; color: var(--muted); }
+  .szenen-bild { height: 220px; min-height: 220px; }
+}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Woher kommt das Leitungswasser? Der Weg vom Regen bis zum Hahn", "description": "Woher kommt unser Leitungswasser? Vom Regen über Brunnen und Wasserwerk bis zum Wasserhahn, einfach erklärt am Beispiel Hamburg, mit Zahlen und Quellen.", "inLanguage": "de", "mainEntityOfPage": "https://dasinnerederdinge.de/woher-kommt-das-leitungswasser.html", "dateModified": "2026-12-22", "author": {"@type": "Person", "name": "Ronald Markworth"}, "publisher": {"@type": "Organization", "name": "Das Innere der Dinge", "url": "https://dasinnerederdinge.de/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Das Innere der Dinge", "item": "https://dasinnerederdinge.de/"}, {"@type": "ListItem", "position": 2, "name": "Woher dein Leitungswasser kommt", "item": "https://dasinnerederdinge.de/woher-kommt-das-leitungswasser.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Woher kommt das Leitungswasser in Deutschland?", "acceptedAnswer": {"@type": "Answer", "text": "Gut sechs von zehn Litern kommen aus dem Grundwasser. Der Rest stammt vor allem aus Seen, Talsperren und Quellen und aus Brunnen in Flussnähe. Die Zahlen gelten für 2022."}}, {"@type": "Question", "name": "Woher kommt das Trinkwasser in Hamburg?", "acceptedAnswer": {"@type": "Answer", "text": "Komplett aus dem Grundwasser. Rund 480 Brunnen fördern es, 17 Wasserwerke bereiten es auf. Der tiefste Brunnen reicht 429 Meter hinunter."}}, {"@type": "Question", "name": "Wie funktioniert ein Wasserwerk?", "acceptedAnswer": {"@type": "Answer", "text": "In Hamburg wird das Brunnenwasser belüftet, bis Eisen und Mangan ausflocken. Ein Sandfilter hält die Flocken zurück. Danach kommt das Trinkwasser in einen Behälter, und Pumpen drücken es ins Netz."}}, {"@type": "Question", "name": "Wird Leitungswasser gechlort?", "acceptedAnswer": {"@type": "Answer", "text": "Das ist je nach Wasserwerk verschieden. In den meisten Hamburger Werken ist Chlor nicht nötig, in einzelnen wird etwas zugesetzt. Ob es bei dir so ist, weiß dein Wasserversorger."}}, {"@type": "Question", "name": "Wie viel Druck ist auf der Wasserleitung?", "acceptedAnswer": {"@type": "Answer", "text": "Im Hamburger Netz sind es zwischen 2 und 7 Bar. Wie viel es bei dir sind, hängt von der Lage des Hauses und vom Stockwerk ab."}}, {"@type": "Question", "name": "Warum ist Brunnenwasser braun?", "acceptedAnswer": {"@type": "Answer", "text": "Das kann am Eisen liegen. In der Tiefe fehlt Sauerstoff, dort ist es gelöst und unsichtbar. An der Luft bilden sich rotbraune Flocken."}}, {"@type": "Question", "name": "Wie alt ist Grundwasser?", "acceptedAnswer": {"@type": "Answer", "text": "In Norddeutschland ist es in rund 40 Metern Tiefe oft etwa 40 Jahre alt, ein Teil davon viel älter. Bis Wasser in Hamburgs tiefste Schichten gelangt, können laut der Stadt bis zu 10.000 Jahre vergehen."}}, {"@type": "Question", "name": "Warum steigt der Wasserverbrauch in der Halbzeit?", "acceptedAnswer": {"@type": "Answer", "text": "Weil sehr viele Menschen gleichzeitig aufs Klo gehen. Beim WM-Spiel gegen Curaçao stieg der Verbrauch in Hamburg innerhalb weniger Minuten um etwa die Hälfte gegenüber den Minuten davor."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Woher kommt das Leitungswasser? Weg vom Grundwasser über Wasserwerk bis zum Hahn", "description": "Woher kommt unser Trinkwasser? Grundwasser, 429 Meter tiefe Brunnen, Wasserwerk mit Sandfilter, Chlor, Wasserdruck in Bar und Halbzeit-Verbrauch einfach erklärt.", "inLanguage": "de", "mainEntityOfPage": "https://dasinnerederdinge.de/woher-kommt-das-leitungswasser.html", "image": "https://dasinnerederdinge.de/img/f3-hero-1920.webp", "dateModified": "2026-12-28", "author": {"@type": "Person", "name": "Ronald Markworth"}, "publisher": {"@type": "Organization", "name": "Das Innere der Dinge", "url": "https://dasinnerederdinge.de/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Das Innere der Dinge", "item": "https://dasinnerederdinge.de/"}, {"@type": "ListItem", "position": 2, "name": "Woher dein Leitungswasser kommt", "item": "https://dasinnerederdinge.de/woher-kommt-das-leitungswasser.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Woher kommt das Leitungswasser in Deutschland?", "acceptedAnswer": {"@type": "Answer", "text": "Gut 62 Prozent stammen aus Grundwasser. Der Rest kommt aus Seen, Talsperren, Quellen und aus Brunnen in Flussnähe (Uferfiltrat)."}}, {"@type": "Question", "name": "Woher kommt das Trinkwasser in Hamburg?", "acceptedAnswer": {"@type": "Answer", "text": "Vollständig aus dem Grundwasser. Rund 480 Brunnen fördern es aus 12 bis 429 Metern Tiefe, 17 Wasserwerke bereiten es auf."}}, {"@type": "Question", "name": "Wie funktioniert ein Wasserwerk?", "acceptedAnswer": {"@type": "Answer", "text": "Brunnenwasser wird belüftet, damit gelöstes Eisen und Mangan zu Flocken werden. Ein Sandfilter hält die Flocken zurück. Danach geht das klare Trinkwasser in Reinwasserbehälter und per Pumpen ins Netz."}}, {"@type": "Question", "name": "Wird Leitungswasser in Deutschland gechlort?", "acceptedAnswer": {"@type": "Answer", "text": "Meist nicht. Viele Wasserwerke kommen ohne Chlor aus. Einzelne Anlagen mit großen Vorratsbehältern oder nach Arbeiten am Netz setzen vorsorglich kleine Mengen Chlor zu."}}, {"@type": "Question", "name": "Wie viel Druck ist auf der Wasserleitung?", "acceptedAnswer": {"@type": "Answer", "text": "Im Hamburger Trinkwassernetz liegen zwischen 2 und 7 Bar an. Wie hoch der Druck am eigenen Hahn ist, hängt von Lage und Stockwerk ab."}}, {"@type": "Question", "name": "Warum verfärbt sich Brunnenwasser an der Luft braun?", "acceptedAnswer": {"@type": "Answer", "text": "Tief im Boden fehlt Sauerstoff, dort ist Eisen klar gelöst. Trifft das Wasser auf Luft, oxidiert das Eisen zu rotbraunen Rostflocken."}}, {"@type": "Question", "name": "Wie alt ist Grundwasser aus dem Wasserhahn?", "acceptedAnswer": {"@type": "Answer", "text": "In rund 40 Metern Tiefe in Norddeutschland ist es oft 40 Jahre oder älter. Für tiefste Hamburger Schichten nennt die Umweltbehörde bis zu 10.000 Jahre."}}, {"@type": "Question", "name": "Warum schießt der Wasserverbrauch in der Fußball-Halbzeit hoch?", "acceptedAnswer": {"@type": "Answer", "text": "Weil Millionen Zuschauer in derselben Minute auf die Toilette gehen. Beim WM-Spiel gegen Curaçao stieg der Verbrauch in Hamburg innerhalb weniger Minuten um rund die Hälfte."}}]}]}</script>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js"><link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
 </head>
 <body>
+<!-- type: product, kind other | Folge 3: Leitungswasser | YouTube: vorbereitet (@DasInnereDerDinge) -->
 <header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Zum Inhalt</a>
@@ -89,88 +187,116 @@ img[data-subject="saeule-offen"] { object-position: 50% 100%; } img[data-subject
     <nav class="nav__links" aria-label="Hauptmenü">
       <div class="nav__item"><a class="nav__link" href="./#folgen">Folgen <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="nav__menu"><div class="wrap grid">
-          <a class="menu-card span-4" href="./#weitere"><span class="panel"><img class="frame__img" src="img/heizung-1200.webp" srcset="img/heizung-640.webp 640w, img/heizung-1200.webp 1200w" sizes="410px" alt="" width="1200" height="900" loading="lazy" data-source="client" data-subject="heizung"></span><span class="t-card">Heizung</span><span class="t-small muted">Warum wird die Heizung warm?</span></a>
-          <a class="menu-card span-4" href="./#weitere"><span class="panel"><img class="frame__img" src="img/leitungswasser-1200.webp" srcset="img/leitungswasser-640.webp 640w, img/leitungswasser-1200.webp 1200w" sizes="410px" alt="" width="1200" height="900" loading="lazy" data-source="client" data-subject="leitungswasser"></span><span class="t-card">Leitungswasser</span><span class="t-small muted">Woher kommt dein Leitungswasser?</span></a>
-          <a class="menu-card span-4" href="./#weitere"><span class="panel"><img class="frame__img" src="img/motor-1200.webp" srcset="img/motor-640.webp 640w, img/motor-1200.webp 1200w" sizes="410px" alt="" width="1200" height="900" loading="lazy" data-source="client" data-subject="motor"></span><span class="t-card">Motor</span><span class="t-small muted">Was macht der Sprit im Motor?</span></a>
+          <a class="menu-card span-3" href="woher-kommt-benzin.html"><span class="panel"><img class="frame__img" src="img/pumpe-1500.webp" srcset="img/pumpe-800.webp 800w, img/pumpe-1500.webp 1500w" sizes="300px" alt="" width="1500" height="1200" loading="lazy" data-source="client" data-subject="pumpe"></span><span class="t-card">Benzin</span><span class="t-small muted">Woher kommt dein Benzin?</span></a><a class="menu-card span-3" href="warum-wird-die-heizung-warm.html"><span class="panel"><img class="frame__img" src="img/heizung-1200.webp" sizes="300px" alt="" width="1200" height="900" loading="lazy" data-source="client" data-subject="heizung"></span><span class="t-card">Heizung</span><span class="t-small muted">Warum wird die Heizung warm?</span></a><a class="menu-card span-3" href="woher-kommt-das-leitungswasser.html" aria-current="page"><span class="panel"><img class="frame__img" src="img/leitungswasser-1200.webp" sizes="300px" alt="" width="1200" height="900" loading="lazy" data-source="client" data-subject="leitungswasser"></span><span class="t-card">Leitungswasser</span><span class="t-small muted">Woher kommt dein Leitungswasser?</span></a><a class="menu-card span-3" href="wie-funktioniert-ein-benzinmotor.html"><span class="panel"><img class="frame__img" src="img/motor-1200.webp" sizes="300px" alt="" width="1200" height="900" loading="lazy" data-source="client" data-subject="motor"></span><span class="t-card">Benzinmotor</span><span class="t-small muted">Benzinmotor: Vom Tank zum Auspuff</span></a>
         </div></div></div>
-      <div class="nav__item"><a class="nav__link" href="./#innenleben">Innenleben</a></div>
-      <div class="nav__item"><a class="nav__link" href="./#entstehung">Entstehung</a></div>
+      <div class="nav__item"><a class="nav__link" href="#weg">Stationen</a></div>
+      <div class="nav__item"><a class="nav__link" href="#fragen">Fragen</a></div>
+      <div class="nav__item"><a class="nav__link" href="#quellen">Quellen</a></div>
     </nav>
-    <div class="nav__actions"><a class="btn btn--primary" href="./#folgen">Folgenplan ansehen</a></div>
+    <div class="nav__actions"><a class="btn btn--primary" href="https://www.youtube.com/@DasInnereDerDinge" target="_blank" rel="noopener">YouTube-Kanal öffnen</a></div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menü"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
 </header>
 <main id="top">
-  <section class="hero hero--editorial hero--text" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text hero__in">
-      <h1 id="hero-h">Woher dein Leitungswasser kommt</h1>
-      <div class="grid hero__foot">
-        <p class="hero__lead span-6">In Deutschland kommt es zum größten Teil aus dem Grundwasser, und das war einmal Regen. Wie daraus Trinkwasser wird, steht hier Station für Station. Als Beispiel dient Hamburg.</p>
-        <div class="btn-row span-4 start-9"><a class="btn btn--primary" href="#weg">Zum Weg des Wassers<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+  <section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
+    <img class="hero__bg" src="img/f3-hero-1920.webp" sizes="100vw" alt="Unterirdischer Reinwasserbehälter mit Betonsäulen und leuchtendem Tropfen auf der Wasserfläche" width="1920" height="1080" style="--ly-pos: 52% 55%; --ly-pos-phone: 50% 50%" fetchpriority="high" data-source="client" data-subject="f3-hero">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Folge 3 · 11 Minuten · bald auf YouTube</p>
+        <h1 id="hero-h">Woher dein Leitungswasser kommt</h1>
+        <p class="hero__lead">Mehr als sechs von zehn Litern Trinkwasser in Deutschland stammen aus dem Grundwasser, in Hamburg sogar das gesamte Netz. Wie aus Winterregen über Tiefbrunnen und Wasserwerk Leitungswasser unter Druck wird.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="https://www.youtube.com/@DasInnereDerDinge" target="_blank" rel="noopener">YouTube-Kanal öffnen<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="#weg">Weg des Trinkwassers lesen</a>
+        </div>
       </div>
     </div></div>
   </section>
   <section class="section" id="weg" aria-labelledby="weg-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="weg-h">Der Weg vom Regen bis zum Wasserhahn</h2><p>Acht Stationen, am Beispiel Hamburg. Dort kommt das Trinkwasser komplett aus dem Grundwasser.</p></div>
-      <div class="grid grid--top"><div class="span-12"><table class="zahlen zahlen--zwei"><caption class="sr-only">Stationen vom Regen bis zum Wasserhahn</caption><thead><tr><th scope="col">Station</th><th scope="col">Was dort passiert</th></tr></thead><tbody><tr><th scope="row">Wiesen und Wälder</th><td>Regen versickert. Bis ins Grundwasser schafft es vor allem der Regen aus dem Winter.</td></tr><tr><th scope="row">Sand und Kies</th><td>Das Wasser sinkt langsam tiefer. Der Boden hält dabei Schmutz und Schwebstoffe zurück.</td></tr><tr><th scope="row">Brunnen</th><td>Eine Pumpe hängt im Brunnenrohr unter Wasser und drückt es nach oben.</td></tr><tr><th scope="row">Wasserwerk</th><td>Luft kommt hinein, Eisen und Mangan flocken aus. Ein Filter aus Sand hält die Flocken fest.</td></tr><tr><th scope="row">Reinwasserbehälter</th><td>Das fertige Trinkwasser wartet in geschlossenen Kammern auf seinen Einsatz.</td></tr><tr><th scope="row">Pumpen</th><td>Elektrische Pumpen drücken das Wasser ins Rohrnetz.</td></tr><tr><th scope="row">Rohrnetz</th><td>Mehr als 5.000 Kilometer Rohre, immer voll und immer unter Druck.</td></tr><tr><th scope="row">Wasserhahn</th><td>Du machst nur den Weg frei. Den Rest erledigt der Druck.</td></tr></tbody></table></div></div>
+      <div class="section-head"><h2 id="weg-h">Der Weg vom Regen bis zum Wasserhahn</h2><p>Acht Stationen der Trinkwasserversorgung in Hamburg, wo das gesamte Leitungswasser aus Grundwasser gewonnen wird.</p></div>
+      <div class="grid grid--top fill">
+        <div class="span-5 text"><ul class="rows rows--spec folge-werte"><li><span class="rows__name">1. Wiesen und Wälder</span><span class="rows__value">Vor allem Winterregen versickert bis in die Tiefe.</span></li><li><span class="rows__name">2. Sand und Kies</span><span class="rows__value">Der Boden filtert Schmutz und Schwebstoffe heraus.</span></li><li><span class="rows__name">3. Tiefbrunnen</span><span class="rows__value">Tauchpumpen fördern Grundwasser nach oben.</span></li><li><span class="rows__name">4. Wasserwerk</span><span class="rows__value">Luft und Sandfilter entfernen Eisen und Mangan.</span></li><li><span class="rows__name">5. Reinwasserbehälter</span><span class="rows__value">Fertiges Trinkwasser wartet als Vorrat auf Spitzen.</span></li><li><span class="rows__name">6. Kreiselpumpen</span><span class="rows__value">Elektrische Pumpen bauen den Netzdruck auf.</span></li><li><span class="rows__name">7. Rohrnetz</span><span class="rows__value">Über 5.000 Kilometer Rohre stehen dauerhaft unter Druck.</span></li><li><span class="rows__name">8. Wasserhahn</span><span class="rows__value">Aufdrehen öffnet den Weg, der Druck liefert sofort.</span></li></ul></div>
+        <div class="frame frame--photo frame--fill span-6 start-7 szenen-bild"><img class="frame__img" src="img/f3-weg-1280.webp" sizes="(min-width: 1024px) 628px, 92vw" alt="Stadtansicht von oben mit blau leuchtendem Trinkwasser-Rohrnetz unter den Straßen" width="1280" height="720" loading="lazy" data-source="client" data-subject="f3-weg"></div>
+      </div>
     </div>
   </section>
   <section class="section" id="halbzeit" aria-labelledby="halbzeit-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="halbzeit-h">Warum in der Halbzeit nicht das Wasser ausgeht</h2><p>Spielt die Nationalmannschaft, gehen in der Pause sehr viele Menschen gleichzeitig aufs Klo. In Hamburg sieht man das am Wasserverbrauch.</p></div>
-      <div class="grid grid--top"><div class="span-6 text"><p>Am 14. Juni 2026 spielte Deutschland bei der WM gegen Curaçao. Nach dem Anpfiff sank der Verbrauch erst einmal. In der Halbzeit stieg er dann innerhalb weniger Minuten um etwa die Hälfte gegenüber den Minuten davor. Sogar die beiden kurzen Trinkpausen lassen sich an der Verbrauchskurve ablesen.</p><p>Knapp wird es trotzdem nicht, denn das Wasser für die Pause ist längst fertig. Es liegt in großen Behältern auf Vorrat. Verbraucht die Stadt wenig, füllen sie sich. Zapfen alle auf einmal, leeren sie sich ein Stück.</p><p>Bei Länderspielen behält die Leitwarte den Wasserdruck im Auge. Kurz vor der Pause schaltet sie den Autopiloten ab, hat ein Sprecher 2019 erzählt. Sonst könnte die Automatik den plötzlichen Verbrauch für einen Rohrbruch halten.</p></div><ul class="rows rows--spec span-6"><li><span class="rows__name">Vor dem Anpfiff</span><span class="rows__value">rund 17.500 Kubikmeter pro Stunde</span></li><li><span class="rows__name">Kurz vor der Pause</span><span class="rows__value">rund 13.000 Kubikmeter pro Stunde</span></li><li><span class="rows__name">Spitze in der Halbzeit</span><span class="rows__value">rund 20.000 Kubikmeter pro Stunde</span></li><li><span class="rows__name">Das sind umgerechnet</span><span class="rows__value">mehr als 5.000 Liter pro Sekunde</span></li></ul></div>
+      <div class="section-head"><h2 id="halbzeit-h">Wasserverbrauch in der Fußball-Halbzeit</h2><p>Gehen bei einem Länderspiel Millionen Menschen in der Pause gleichzeitig auf die Toilette, steigt die Kurve in der Leitwarte sprunghaft an.</p></div>
+      <div class="grid grid--top">
+        <div class="span-5 text"><p>Beim WM-Spiel Deutschland gegen Curaçao am 14. Juni 2026 sank der Hamburger Wasserverbrauch nach dem Anpfiff erst ab und schoss in der Halbzeit binnen Minuten um rund die Hälfte nach oben. Sogar die kurzen Trinkpausen zeichneten sich ab.</p><p>Die Leitwarte schaltet vor solchen Pausen die Automatik ab, damit die Technik den starken Druckabfall für keinen Rohrbruch hält. Große Reinwasserbehälter fangen die Spitze problemlos auf.</p><ul class="rows rows--spec folge-werte"><li><span class="rows__name">Vor dem Anpfiff</span><span class="rows__value">rund 17.500 m³ pro Stunde</span></li><li><span class="rows__name">Kurz vor der Pause</span><span class="rows__value">rund 13.000 m³ pro Stunde</span></li><li><span class="rows__name">Spitze in der Halbzeit</span><span class="rows__value">rund 20.000 m³ pro Stunde</span></li><li><span class="rows__name">Umgerechnet</span><span class="rows__value">über 5.000 Liter pro Sekunde</span></li></ul></div>
+        <figure class="bildbox span-6 start-7"><img class="frame__img" src="img/f3-leitwarte-1280.webp" sizes="(min-width: 1024px) 628px, 92vw" alt="Leitwarte eines Wasserversorgers mit Bildschirmen und Verbrauchskurven" width="1280" height="720" loading="lazy" data-source="client" data-subject="f3-leitwarte"></figure>
+      </div>
     </div>
   </section>
   <section class="section" id="wasserdruck" aria-labelledby="wasserdruck-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="wasserdruck-h">Warum das Wasser sofort kommt, wenn du den Hahn aufdrehst</h2><p>Beim Aufdrehen springt keine Pumpe an. Das Rohr hinter dem Hahn ist voll und steht Tag und Nacht unter Druck.</p></div>
-      <div class="grid grid--top"><div class="span-6 text"><p>Den Druck machen in Hamburg elektrische Kreiselpumpen. In so einer Pumpe dreht sich ein Rad mit gebogenen Schaufeln und schleudert das Wasser nach außen, ungefähr so, wie Tropfen von einem gedrehten Regenschirm fliegen. Das Gehäuse fängt das Wasser auf, und dabei entsteht der Druck.</p><p>Wie viel davon bei dir ankommt, hängt davon ab, wo dein Haus steht und in welchem Stock du wohnst. Zwei Bar können Wasser rein rechnerisch bis zu 20 Meter hochdrücken.</p><p>Alle Rohre hängen zusammen. Bricht eins, werden vor und hinter der Stelle Schieber zugedreht. Dann ist nur dieses Stück vom Netz getrennt.</p></div><ul class="rows rows--spec span-6"><li><span class="rows__name">Druck im Hamburger Netz</span><span class="rows__value">2 bis 7 Bar</span></li><li><span class="rows__name">Länge des Rohrnetzes</span><span class="rows__value">mehr als 5.000 Kilometer</span></li><li><span class="rows__name">Zum Vergleich</span><span class="rows__value">weiter als bis Madrid und zurück</span></li><li><span class="rows__name">Dickste Rohre</span><span class="rows__value">bis zu 1 Meter Durchmesser</span></li><li><span class="rows__name">Rohrbrüche</span><span class="rows__value">rund 400 im Jahr</span></li></ul></div>
+      <div class="section-head"><h2 id="wasserdruck-h">Wasserdruck im Rohrnetz und Kreiselpumpen</h2><p>Beim Aufdrehen des Hahns startet keine Pumpe neu. Alle Wasserleitungen stehen Tag und Nacht voll unter 2 bis 7 Bar Druck.</p></div>
+      <div class="grid grid--top">
+        <div class="span-5 text"><p>Den Druck erzeugen elektrische Kreiselpumpen. Ein schnell drehendes Schaufelrad schleudert das Wasser nach außen gegen das Gehäuse, ähnlich wie Tropfen von einem gedrehten Regenschirm fliegen. Zwei Bar heben Wasser rechnerisch bis zu 20 Meter hoch.</p><p>Alle Leitungen sind vermascht verbunden. Bei einem Rohrbruch schließen Mitarbeiter die Schieber vor und hinter dem Schaden, sodass nur ein kurzes Stück abgesperrt wird.</p><ul class="rows rows--spec folge-werte"><li><span class="rows__name">Druck im Hamburger Netz</span><span class="rows__value">2 bis 7 Bar</span></li><li><span class="rows__name">Länge des Rohrnetzes</span><span class="rows__value">mehr als 5.000 Kilometer</span></li><li><span class="rows__name">Größter Rohrdurchmesser</span><span class="rows__value">bis zu 1 Meter</span></li><li><span class="rows__name">Rohrbrüche pro Jahr</span><span class="rows__value">rund 400</span></li></ul></div>
+        <figure class="bildkarte span-6 start-7"><img class="frame__img" src="img/f3-pumpe-1280.webp" sizes="(min-width: 1024px) 628px, 92vw" alt="Aufgeschnittene blaue Kreiselpumpe im Wasserwerk mit goldenem Laufrad und Dichtung" width="1280" height="720" loading="lazy" data-source="client" data-subject="f3-pumpe"></figure>
+      </div>
     </div>
   </section>
-  <section class="section" id="wasserwerk" aria-labelledby="wasserwerk-h">
+  <section class="section statement" id="merksatz" data-moment="word-highlight" aria-label="Kernaussage der Folge">
+    <div class="wrap"><p class="mo-wh__text">Was in Hamburg aus dem Hahn läuft, ist vor allem <strong>Regen aus längst vergangenen Wintern</strong>.</p></div>
+  </section>
+  <section class="section ground-inverse" id="wasserwerk" aria-labelledby="wasserwerk-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="wasserwerk-h">Im Wasserwerk wird klares Wasser erst mal braun</h2><p>Hamburg und das Umland haben 17 Wasserwerke. Sie holen vor allem Eisen und Mangan aus dem Wasser, und dafür brauchen sie Luft und Sand. Bliebe das Eisen drin, gäbe es Rostflecken in der Wäsche und Ablagerungen in den Rohren.</p></div>
-      <div class="grid grid--top"><div class="span-6 text"><ol class="folgeschritte"><li>Das Wasser aus dem Brunnen ist klar. Das Eisen darin ist aufgelöst, deshalb sieht man es nicht.</li><li>Im Werk kommt Luft dazu. Der Sauerstoff macht aus dem Eisen eine Art Rost, und rotbraune Flocken treiben im Wasser. Mangan wird schwarz.</li><li>Das trübe Wasser sickert durch eine Schicht aus Sand. Die Flocken bleiben hängen, unten kommt es wieder klar heraus.</li><li>Mit der Zeit setzt sich der Sand zu. Darum wird der Filter regelmäßig gespült.</li></ol></div><div class="span-6 text"><h3 class="t-card">Wird Leitungswasser gechlort?</h3><p>Chlor ist in den meisten Hamburger Wasserwerken nicht nötig. Es gibt aber Ausnahmen, zum Beispiel das Hauptpumpwerk in Rothenburgsort. Dort liegt viel Wasser auf Vorrat, und deshalb kommt vorsorglich etwas Chlor dazu. So hat es ein Sprecher 2019 erklärt.</p></div></div>
+      <div class="section-head"><h2 id="wasserwerk-h">Aufbereitung im Wasserwerk mit Luft und Sandfilter</h2><p>Hamburg und das Umland betreiben 17 Wasserwerke. Sie entfernen vor allem gelöstes Eisen und Mangan ohne große Chemie.</p></div>
+      <div class="grid grid--top">
+        <div class="span-5 text"><ol class="folgeschritte"><li><span class="folgeschritte__nr">1.</span><span>Das Grundwasser kommt glasklar aus dem Brunnen, weil Eisen und Mangan ohne Sauerstoff unsichtbar gelöst sind.</span></li><li><span class="folgeschritte__nr">2.</span><span>Im Wasserwerk strömt Luft hinein. Durch den Sauerstoff verwandelt sich das Eisen in rotbraune Flocken, Mangan in schwarze Teilchen.</span></li><li><span class="folgeschritte__nr">3.</span><span>Das trübe Wasser sickert durch eine dicke Schicht Quarzsand, in der die Flocken hängen bleiben. Unten läuft es klar wieder ab.</span></li><li><span class="folgeschritte__nr">4.</span><span>Ist der Sand zugesetzt, wird der Filter regelmäßig mit Wasser und Luft rückgespült.</span></li></ol><p>Chlor ist in den meisten Hamburger Wasserwerken unnötig. Nur an einzelnen Knoten mit viel Vorratswasser wie dem Hauptpumpwerk Rothenburgsort wird vorsorglich eine kleine Menge zugesetzt.</p></div>
+        <figure class="bildbox span-6 start-7"><img class="frame__img" src="img/f3-sandfilter-1280.webp" sizes="(min-width: 1024px) 628px, 92vw" alt="Querschnitt durch einen Sandfilter im Wasserwerk mit rotbraunen Eisenflocken über der Sandschicht" width="1280" height="720" loading="lazy" data-source="client" data-subject="f3-sandfilter"></figure>
+      </div>
     </div>
   </section>
   <section class="section" id="brunnen" aria-labelledby="brunnen-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="brunnen-h">Trinkwasser aus dem Brunnen: bis zu 429 Meter tief</h2><p>Durch Hamburg fließt die Elbe, getrunken wird aber Grundwasser. Der größere Teil kommt aus mehr als 100 Metern Tiefe.</p></div>
-      <div class="grid grid--top"><div class="span-6 text"><p>Unten im Brunnen steckt das Wasser in den Lücken zwischen Sand und Kies und sickert von dort ins Rohr. Über den tiefen Schichten liegt dicker Ton. Da kommt Wasser nur sehr langsam durch, und vom Wetter oben merkt man unten kaum etwas.</p><p>Sauerstoff gibt es so tief kaum noch. Deshalb bleibt das Eisen gelöst, bis im Wasserwerk Luft dazukommt.</p><p>In ganz Deutschland ist die Mischung bunter. Gut sechs von zehn Litern stammen aus dem Grundwasser. Dazu kommt Wasser aus Seen, Talsperren und Quellen und aus Brunnen in der Nähe von Flüssen.</p></div><ul class="rows rows--spec span-6"><li><span class="rows__name">Brunnen für Hamburg und Umland</span><span class="rows__value">rund 480</span></li><li><span class="rows__name">Die flachsten</span><span class="rows__value">ab 12 Meter tief, laut der Stadt</span></li><li><span class="rows__name">Der tiefste</span><span class="rows__value">429 Meter tief</span></li><li><span class="rows__name">Hamburger Fernsehturm</span><span class="rows__value">276,5 Meter hoch</span></li><li><span class="rows__name">Grundwasser, bundesweit 2022</span><span class="rows__value">gut 62 Prozent</span></li><li><span class="rows__name">Seen und Talsperren</span><span class="rows__value">rund 12 Prozent</span></li><li><span class="rows__name">Quellen</span><span class="rows__value">rund 8 Prozent</span></li></ul></div>
+      <div class="section-head"><h2 id="brunnen-h">Grundwasser aus Brunnen bis 429 Meter Tiefe</h2><p>Durch Hamburg fließt die Elbe, doch getrunken wird reines Grundwasser aus sandigen und kiesigen Schichten tief unter der Stadt.</p></div>
+      <div class="grid grid--top">
+        <div class="span-5 text"><p>Über den tiefen Grundwasserleitern liegen dicke Tonschichten, die Verunreinigungen von der Oberfläche fernhalten. Bundesweit stammen gut 62 Prozent des Trinkwassers aus Grundwasser, der Rest kommt aus Seen, Talsperren, Quellen und Uferfiltrat.</p><ul class="rows rows--spec folge-werte"><li><span class="rows__name">Brunnen in Hamburg und Umland</span><span class="rows__value">rund 480</span></li><li><span class="rows__name">Flachste Brunnen</span><span class="rows__value">ab 12 Meter Tiefe</span></li><li><span class="rows__name">Tiefster Brunnen</span><span class="rows__value">429 Meter tief</span></li><li><span class="rows__name">Vergleich: Fernsehturm Hamburg</span><span class="rows__value">276,5 Meter hoch</span></li><li><span class="rows__name">Grundwasser bundesweit (2022)</span><span class="rows__value">gut 62 Prozent</span></li><li><span class="rows__name">Seen und Talsperren</span><span class="rows__value">rund 12 Prozent</span></li><li><span class="rows__name">Quellen</span><span class="rows__value">rund 8 Prozent</span></li></ul></div>
+        <figure class="bildtafel span-6 start-7"><img class="frame__img" src="img/f3-brunnen-1280.webp" sizes="(min-width: 1024px) 628px, 92vw" alt="Querschnitt eines Tiefbrunnens mit Filterrohr und blauem Grundwasser im Kies" width="1280" height="720" loading="lazy" data-source="client" data-subject="f3-brunnen"></figure>
+      </div>
     </div>
   </section>
   <section class="section" id="winterregen" aria-labelledby="winterregen-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="winterregen-h">Grundwasser entsteht vor allem im Winter</h2><p>Im Juli 2025 regnete es in Hamburg fast doppelt so viel wie sonst in diesem Monat. Unten kommt von solchem Sommerregen trotzdem nur sehr wenig an.</p></div>
-      <div class="grid grid--top"><div class="span-6 text"><h3 class="t-card">Im Sommer trinken die Pflanzen mit</h3><p>Zwischen April und Oktober holen sich Bäume, Gras und Felder das Wasser, bevor es tief genug versickern kann. Was sie übrig lassen, verdunstet fast ganz.</p></div><div class="span-6 text"><h3 class="t-card">Im Winter füllt sich der Vorrat</h3><p>Dann brauchen die Pflanzen wenig, und es verdunstet kaum etwas. Viel mehr Regen sickert bis hinunter ins Grundwasser. Was in Hamburg im Sommer aus dem Hahn kommt, hat sich also vor allem in Wintern gesammelt. Auch in Niedersachsen und Bayern entsteht Grundwasser vor allem in der kalten Jahreshälfte.</p></div></div>
+      <div class="section-head"><h2 id="winterregen-h">Warum Grundwasser vor allem im Winter entsteht</h2><p>Selbst ein verregneter Juli füllt das Grundwasser kaum auf. Den Vorrat bringen vor allem Herbst und Winter.</p></div>
+      <div class="grid grid--top fill">
+        <div class="span-5 text"><p>Zwischen April und Oktober ziehen Bäume, Wiesen und Felder den Großteil des Regens über ihre Wurzeln aus dem Boden. Der Rest verdunstet in der warmen Luft fast vollständig.</p><p>Im Winter ruhen die Pflanzen, und es verdunstet kaum Wasser. Deshalb sickert ein großer Teil des Winterregens tief in den Untergrund. Auch in Niedersachsen und Bayern bildet sich Grundwasser ganz überwiegend im kalten Halbjahr neu.</p></div>
+        <div class="frame frame--photo frame--fill span-6 start-7 szenen-bild"><img class="frame__img" src="img/f3-winter-1280.webp" sizes="(min-width: 1024px) 628px, 92vw" alt="Kahle Winterbäume über verschneitem Boden mit Regenwasser, das tief ins Grundwasser sickert" width="1280" height="720" loading="lazy" data-source="client" data-subject="f3-winter"></div>
+      </div>
     </div>
   </section>
   <section class="section" id="alter" aria-labelledby="alter-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="alter-h">Wie alt ist das Wasser aus dem Hahn?</h2><p>Regen vom letzten Winter steckt kaum darin. Grundwasser ist langsam, und je tiefer es liegt, desto länger war es unterwegs.</p></div>
-      <div class="grid grid--top"><div class="span-6"><table class="zahlen"><caption class="sr-only">Alter des Grundwassers nach Tiefe</caption><thead><tr><th scope="col">Tiefe</th><th scope="col">Alter</th><th scope="col">Gilt für</th></tr></thead><tbody><tr><th scope="row">Rund 40 Meter</th><td>oft rund 40 Jahre, ein Teil viel älter</td><td>Norddeutschland</td></tr><tr><th scope="row">Tiefste Schichten, Brunnen bis 429 Meter</th><td>bis zu 10.000 Jahre, laut der Stadt</td><td>Hamburg</td></tr></tbody></table></div><div class="span-6 text"><p>Die 40 Jahre haben Forscher an fast 900 Messstellen in der Norddeutschen Tiefebene ermittelt. Die 10.000 Jahre sind eine Obergrenze, die Hamburgs Umweltbehörde nennt. Eine Messreihe dazu haben wir nicht gefunden.</p><p>Weil flache und tiefe Brunnen zusammen eine Stadt versorgen, mischt sich im Glas Regen aus vielen Wintern. Mancher fiel vor ein paar Jahren, anderer vor Jahrzehnten.</p></div></div>
+      <div class="section-head"><h2 id="alter-h">Wie alt das Wasser aus dem Hahn ist</h2><p>Grundwasser bewegt sich langsam durch Sand und Kies. Je tiefer der Brunnen reicht, desto länger war das Wasser unterwegs.</p></div>
+      <div class="grid grid--top">
+        <div class="span-5 text"><table class="zahlen"><caption class="sr-only">Alter des Grundwassers nach Tiefe</caption><thead><tr><th scope="col">Tiefe der Schicht</th><th scope="col">Typisches Alter</th><th scope="col">Region</th></tr></thead><tbody><tr><th scope="row">Rund 40 Meter</th><td>oft 40 Jahre oder älter</td><td>Norddeutschland</td></tr><tr><th scope="row">Bis 429 Meter</th><td>bis zu 10.000 Jahre (laut Stadt)</td><td>Hamburg</td></tr></tbody></table><p>Den Wert von rund 40 Jahren ermittelten Forscher an knapp 900 Messstellen in der Norddeutschen Tiefebene. Weil eine Stadt flache und tiefe Brunnen mischt, steckt in jedem Glas Regen aus verschiedenen Jahrzehnten.</p></div>
+        <figure class="bildkarte span-6 start-7"><img class="frame__img" src="img/f3-glas-1280.webp" sizes="(min-width: 1024px) 628px, 92vw" alt="Wasserglas im Querschnitt mit blauen Strömungswirbeln aus altem und jungem Grundwasser" width="1280" height="720" loading="lazy" data-source="client" data-subject="f3-glas"></figure>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="fragen" aria-labelledby="fragen-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="fragen-h">Häufige Fragen zu Leitungswasser</h2></div>
+      <div class="faq"><div class="faq__item"><h3>Woher kommt das Leitungswasser in Deutschland?</h3><p>Gut 62 Prozent stammen aus Grundwasser. Der Rest kommt aus Seen, Talsperren, Quellen und aus Brunnen in Flussnähe (Uferfiltrat).</p></div><div class="faq__item"><h3>Woher kommt das Trinkwasser in Hamburg?</h3><p>Vollständig aus dem Grundwasser. Rund 480 Brunnen fördern es aus 12 bis 429 Metern Tiefe, 17 Wasserwerke bereiten es auf.</p></div><div class="faq__item"><h3>Wie funktioniert ein Wasserwerk?</h3><p>Brunnenwasser wird belüftet, damit gelöstes Eisen und Mangan zu Flocken werden. Ein Sandfilter hält die Flocken zurück. Danach geht das klare Trinkwasser in Reinwasserbehälter und per Pumpen ins Netz.</p></div><div class="faq__item"><h3>Wird Leitungswasser in Deutschland gechlort?</h3><p>Meist nicht. Viele Wasserwerke kommen ohne Chlor aus. Einzelne Anlagen mit großen Vorratsbehältern oder nach Arbeiten am Netz setzen vorsorglich kleine Mengen Chlor zu.</p></div><div class="faq__item"><h3>Wie viel Druck ist auf der Wasserleitung?</h3><p>Im Hamburger Trinkwassernetz liegen zwischen 2 und 7 Bar an. Wie hoch der Druck am eigenen Hahn ist, hängt von Lage und Stockwerk ab.</p></div><div class="faq__item"><h3>Warum verfärbt sich Brunnenwasser an der Luft braun?</h3><p>Tief im Boden fehlt Sauerstoff, dort ist Eisen klar gelöst. Trifft das Wasser auf Luft, oxidiert das Eisen zu rotbraunen Rostflocken.</p></div><div class="faq__item"><h3>Wie alt ist Grundwasser aus dem Wasserhahn?</h3><p>In rund 40 Metern Tiefe in Norddeutschland ist es oft 40 Jahre oder älter. Für tiefste Hamburger Schichten nennt die Umweltbehörde bis zu 10.000 Jahre.</p></div><div class="faq__item"><h3>Warum schießt der Wasserverbrauch in der Fußball-Halbzeit hoch?</h3><p>Weil Millionen Zuschauer in derselben Minute auf die Toilette gehen. Beim WM-Spiel gegen Curaçao stieg der Verbrauch in Hamburg innerhalb weniger Minuten um rund die Hälfte.</p></div></div>
     </div>
   </section>
   <section class="section" id="toilette" aria-labelledby="toilette-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="toilette-h">Mehr als ein Viertel vom Trinkwasser zu Hause geht ins Klo</h2><p>Dafür nehmen wir Wasser, das man trinken könnte. In Hamburg wird gerade etwas anderes ausprobiert.</p></div>
-      <div class="grid grid--top"><div class="span-12 text"><p>Das passiert im Viertel Jenfelder Au. Dort wird gebrauchtes Wasser aus der Dusche gereinigt, und in einem Gewerbepark spült es danach die Toiletten.</p><p>Das gereinigte Wasser braucht allerdings eine eigene Leitung, also ein zweites Rohr in der Wand.</p></div></div>
-    </div>
-  </section>
-  <section class="section statement" id="merksatz" data-moment="word-highlight" aria-label="Das Wichtigste in einem Satz">
-    <div class="wrap"><p class="mo-wh__text">Was in Hamburg aus dem Hahn läuft, ist vor allem <strong>Regen aus längst vergangenen Wintern</strong>.</p></div>
-  </section>
-  <section class="section" id="fragen" aria-labelledby="fragen-h">
-    <div class="wrap">
-      <div class="section-head"><h2 id="fragen-h">Häufige Fragen</h2></div>
-      <div class="faq"><div class="faq__item"><h3>Woher kommt das Leitungswasser in Deutschland?</h3><p>Gut sechs von zehn Litern kommen aus dem Grundwasser. Der Rest stammt vor allem aus Seen, Talsperren und Quellen und aus Brunnen in Flussnähe. Die Zahlen gelten für 2022.</p></div><div class="faq__item"><h3>Woher kommt das Trinkwasser in Hamburg?</h3><p>Komplett aus dem Grundwasser. Rund 480 Brunnen fördern es, 17 Wasserwerke bereiten es auf. Der tiefste Brunnen reicht 429 Meter hinunter.</p></div><div class="faq__item"><h3>Wie funktioniert ein Wasserwerk?</h3><p>In Hamburg wird das Brunnenwasser belüftet, bis Eisen und Mangan ausflocken. Ein Sandfilter hält die Flocken zurück. Danach kommt das Trinkwasser in einen Behälter, und Pumpen drücken es ins Netz.</p></div><div class="faq__item"><h3>Wird Leitungswasser gechlort?</h3><p>Das ist je nach Wasserwerk verschieden. In den meisten Hamburger Werken ist Chlor nicht nötig, in einzelnen wird etwas zugesetzt. Ob es bei dir so ist, weiß dein Wasserversorger.</p></div><div class="faq__item"><h3>Wie viel Druck ist auf der Wasserleitung?</h3><p>Im Hamburger Netz sind es zwischen 2 und 7 Bar. Wie viel es bei dir sind, hängt von der Lage des Hauses und vom Stockwerk ab.</p></div><div class="faq__item"><h3>Warum ist Brunnenwasser braun?</h3><p>Das kann am Eisen liegen. In der Tiefe fehlt Sauerstoff, dort ist es gelöst und unsichtbar. An der Luft bilden sich rotbraune Flocken.</p></div><div class="faq__item"><h3>Wie alt ist Grundwasser?</h3><p>In Norddeutschland ist es in rund 40 Metern Tiefe oft etwa 40 Jahre alt, ein Teil davon viel älter. Bis Wasser in Hamburgs tiefste Schichten gelangt, können laut der Stadt bis zu 10.000 Jahre vergehen.</p></div><div class="faq__item"><h3>Warum steigt der Wasserverbrauch in der Halbzeit?</h3><p>Weil sehr viele Menschen gleichzeitig aufs Klo gehen. Beim WM-Spiel gegen Curaçao stieg der Verbrauch in Hamburg innerhalb weniger Minuten um etwa die Hälfte gegenüber den Minuten davor.</p></div></div>
+      <div class="section-head"><h2 id="toilette-h">Trinkwasser für die Toilettenspülung und Grauwasser</h2><p>Mehr als ein Viertel des Trinkwassers im Haushalt fließt durch die Toilette. Ein Stadtviertel in Hamburg testet dafür eine zweite Leitung.</p></div>
+      <div class="grid grid--top">
+        <div class="span-5 text"><p>Im Quartier Jenfelder Au wird leicht verschmutztes Duschwasser gesammelt, aufbereitet und in einem Gewerbepark zum Spülen der Toiletten genutzt. Solche Grauwasser-Systeme brauchen allerdings ein zweites, getrenntes Leitungsnetz im Gebäude.</p><p>Wie das Wasser in deinen Heizkörpern im geschlossenen Kreis Wärme durch das ganze Haus trägt, erklärt Folge 2.</p><p class="weiter-link"><a class="link" href="warum-wird-die-heizung-warm.html">Weiter zu Folge 2: Warum die Heizung warm wird</a></p></div>
+        <figure class="bildtafel span-6 start-7"><img class="frame__img" src="img/f3-grauwasser-1280.webp" sizes="(min-width: 1024px) 628px, 92vw" alt="Haus im Schnitt mit Dusche, Grauwasser-Aufbereitung und getrennter Leitung zur Toilettenspülung" width="1280" height="720" loading="lazy" data-source="client" data-subject="f3-grauwasser"></figure>
+      </div>
     </div>
   </section>
   <section class="section" id="quellen" aria-labelledby="quellen-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="quellen-h">Quellen und Stand der Zahlen</h2><p>Stand: 22.12.2026.</p></div>
-      <ul class="quellen quellen--viele"><li><a class="link" href="https://www.hamburgwasser.de/magazin/neue-hydration-break-pinkelpause">HAMBURG WASSER, Pinkelpause bei der WM 2026</a><br>Verbrauch in der Halbzeit (Werte aus der Grafik abgelesen), Leitwarte</li><li><a class="link" href="https://datencenter.dfb.de/datencenter/weltmeisterschaft/2026-in-usa-mexiko-kanada/gruppe-e/deutschland-curacao-2413157">DFB, Deutschland gegen Curaçao</a><br>Datum des Spiels</li><li><a class="link" href="https://fink.hamburg/2019/07/woher-kommt-das-wasser-aus-unserer-leitung/">fink.hamburg, Woher kommt das Wasser aus unserer Leitung?</a><br>Autopilot, Chlor am Hauptpumpwerk, Stand 2019</li><li><a class="link" href="https://www.hamburgwasser.de/wasser/wasserwerk">HAMBURG WASSER, Wasserwerk</a><br>Aufbereitung, Behälter, Brunnen</li><li><a class="link" href="https://www.hamburgwasser.de/wasser/weg-des-wassers/trinkwassernetz">HAMBURG WASSER, Trinkwassernetz</a><br>Wasserdruck und Pumpen</li><li><a class="link" href="https://www.hamburgwasser.de/magazin/wie-steht-es-um-hamburgs-trinkwassernetz">HAMBURG WASSER, Fragen und Antworten zum Trinkwassernetz</a><br>Länge und Durchmesser der Rohre, Rohrbrüche</li><li><a class="link" href="https://www.hamburgwasser.de/fileadmin/Redakteur/Bilder/Wasserreport/HAMBURG-WASSER-Wasserreport-2025.pdf">HAMBURG WASSER, Wasserreport 2025</a><br>Zahl und Tiefe der Brunnen, Winterregen, Jenfelder Au</li><li><a class="link" href="https://www.hamburgwasser.de/fileadmin/Redakteur/Presse/Pressemitteilungen/2023/20220918_Hintergrundinfo-HAMBURG_WASSER_zu_Duerre_und_Trockenheit.pdf">HAMBURG WASSER, Hintergrund zu Dürre und Trockenheit</a><br>Regen zwischen April und Oktober</li><li><a class="link" href="https://www.hamburg.de/politik-und-verwaltung/behoerden/bukea/themen/wasser/grundwasser/wassersparen/weg-des-wassers-176412">Stadt Hamburg, Wasser so alt wie Störtebeker</a><br>Tiefe Schichten, Ton, flachste Brunnen, bis zu 10.000 Jahre</li><li><a class="link" href="https://www.hamburg.de/politik-und-verwaltung/behoerden/bukea/themen/wasser/grundwasser/wassersparen/trinkwasserverbrauch-176404">Stadt Hamburg, Trinkwasserverbrauch</a><br>Anteil der Toilettenspülung</li><li><a class="link" href="https://www.hamburg.de/politik-und-verwaltung/behoerden/bjv/themen/verbraucherschutz/gesundheit-umwelt/trinkwasser/hamburger-wasser-88402">Stadt Hamburg, Hamburger Wasser</a><br>Chlor in den Wasserwerken</li><li><a class="link" href="https://www.lfu.bayern.de/wasser/trinkwasser_quelle_verbraucher/trinkwasserspeicherung/aufgaben_trinkwasserbehaelter/index.htm">Bayerisches Landesamt für Umwelt, Trinkwasserbehälter</a><br>Behälter als Puffer, Druck und Höhe</li><li><a class="link" href="https://www.land-oberoesterreich.gv.at/Mediendateien/Formulare/Dokumente%20UWD%20Abt_WW/TWA%20Infoblatt_Eisen_und_Mangan.pdf">Land Oberösterreich, Eisen und Mangan im Trinkwasser</a><br>Flocken, Rostflecken, Ablagerungen</li><li><a class="link" href="https://www.evangelisch.de/inhalte/232615/08-08-2024/grundwasser-ist-wichtigste-quelle-fuer-trinkwasser">evangelisch.de mit Zahlen des Statistischen Bundesamts</a><br>Herkunft des Trinkwassers in Deutschland 2022</li><li><a class="link" href="https://www.umweltbundesamt.de/daten/wasser/wasserwirtschaft/oeffentliche-wasserversorgung">Umweltbundesamt, Öffentliche Wasserversorgung</a><br>Woher der Rest kommt, Brunnen an Flüssen</li><li><a class="link" href="https://www.lbeg.niedersachsen.de/download/156125/Faktenblatt_Grundwasser.pdf">Land Niedersachsen, Faktenblatt Grundwasserneubildung</a><br>Neubildung im Winter</li><li><a class="link" href="https://www.lfu.bayern.de/wasser/klimawandel_wasserhaushalt/auswirkung_auf_wasserhaushalt/grund_bodenwasser/index.htm">Bayerisches Landesamt für Umwelt, Grund- und Bodenwasser</a><br>Neubildung im Winter in Bayern</li><li><a class="link" href="https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/monthly/kl/historical/">Deutscher Wetterdienst, Monatswerte Hamburg-Fuhlsbüttel</a><br>Regen im Juli 2025</li><li><a class="link" href="https://link.springer.com/article/10.1007/s10040-023-02600-1">Desens und andere, Hydrogeology Journal 2023</a><br>Alter des Grundwassers in Norddeutschland</li><li><a class="link" href="https://de.wikipedia.org/wiki/Kreiselpumpe">Wikipedia, Kreiselpumpe</a><br>Wie die Pumpe Druck erzeugt</li><li><a class="link" href="https://de.wikipedia.org/wiki/Heinrich-Hertz-Turm">Wikipedia, Heinrich-Hertz-Turm</a><br>Höhe des Fernsehturms</li></ul>
+      <div class="section-head"><h2 id="quellen-h">Quellen und Stand der Zahlen</h2><p>Stand: 28.12.2026. Alle Fakten sind unabhängig gegen die genannten Quellen geprüft.</p></div>
+      <ul class="quellen"><li><a class="link" href="https://www.hamburgwasser.de/magazin/neue-hydration-break-pinkelpause" target="_blank" rel="noopener">HAMBURG WASSER, Pinkelpause bei der WM 2026</a><br>Verbrauchsspitze in der Halbzeit, Leitwarte</li><li><a class="link" href="https://datencenter.dfb.de/datencenter/weltmeisterschaft/2026-in-usa-mexiko-kanada/gruppe-e/deutschland-curacao-2413157" target="_blank" rel="noopener">DFB, Deutschland gegen Curaçao</a><br>Spieldatum 14. Juni 2026</li><li><a class="link" href="https://fink.hamburg/2019/07/woher-kommt-das-wasser-aus-unserer-leitung/" target="_blank" rel="noopener">fink.hamburg, Woher kommt das Wasser aus unserer Leitung?</a><br>Leitwarte bei Länderspielen, Chlor am Hauptpumpwerk</li><li><a class="link" href="https://www.hamburgwasser.de/wasser/wasserwerk" target="_blank" rel="noopener">HAMBURG WASSER, Wasserwerk und Trinkwassernetz</a><br>Aufbereitung, Reinwasserbehälter, Druck 2 bis 7 Bar</li><li><a class="link" href="https://www.hamburgwasser.de/magazin/wie-steht-es-um-hamburgs-trinkwassernetz" target="_blank" rel="noopener">HAMBURG WASSER, Fragen zum Trinkwassernetz</a><br>Über 5.000 km Rohre, Durchmesser, rund 400 Rohrbrüche</li><li><a class="link" href="https://www.hamburgwasser.de/fileadmin/Redakteur/Bilder/Wasserreport/HAMBURG-WASSER-Wasserreport-2025.pdf" target="_blank" rel="noopener">HAMBURG WASSER, Wasserreport 2025</a><br>Rund 480 Brunnen, 429 m Tiefe, Winterregen, Jenfelder Au</li><li><a class="link" href="https://www.hamburg.de/politik-und-verwaltung/behoerden/bukea/themen/wasser/grundwasser/wassersparen/weg-des-wassers-176412" target="_blank" rel="noopener">Stadt Hamburg, Weg des Wassers</a><br>Tonschichten, flachste Brunnen, bis zu 10.000 Jahre</li><li><a class="link" href="https://www.hamburg.de/politik-und-verwaltung/behoerden/bukea/themen/wasser/grundwasser/wassersparen/trinkwasserverbrauch-176404" target="_blank" rel="noopener">Stadt Hamburg, Trinkwasserverbrauch</a><br>Anteil der Toilettenspülung</li><li><a class="link" href="https://www.umweltbundesamt.de/daten/wasser/wasserwirtschaft/oeffentliche-wasserversorgung" target="_blank" rel="noopener">Umweltbundesamt, Öffentliche Wasserversorgung</a><br>Herkunft des Trinkwassers in Deutschland</li><li><a class="link" href="https://www.lbeg.niedersachsen.de/download/156125/Faktenblatt_Grundwasser.pdf" target="_blank" rel="noopener">Land Niedersachsen, Faktenblatt Grundwasserneubildung</a><br>Grundwasserneubildung im Winter</li><li><a class="link" href="https://www.land-oberoesterreich.gv.at/Mediendateien/Formulare/Dokumente%20UWD%20Abt_WW/TWA%20Infoblatt_Eisen_und_Mangan.pdf" target="_blank" rel="noopener">Land Oberösterreich, Eisen und Mangan im Trinkwasser</a><br>Ausflockung von Eisen und Mangan</li><li><a class="link" href="https://link.springer.com/article/10.1007/s10040-023-02600-1" target="_blank" rel="noopener">Desens u. a., Hydrogeology Journal 2023</a><br>Grundwasseralter an knapp 900 Messstellen in Norddeutschland</li><li><a class="link" href="https://de.wikipedia.org/wiki/Kreiselpumpe" target="_blank" rel="noopener">Wikipedia, Kreiselpumpe</a><br>Druckaufbau durch das Laufrad</li><li><a class="link" href="https://de.wikipedia.org/wiki/Heinrich-Hertz-Turm" target="_blank" rel="noopener">Wikipedia, Heinrich-Hertz-Turm</a><br>Höhe 276,5 Meter als Tiefenvergleich</li></ul>
     </div>
   </section>
 </main>
@@ -178,16 +304,16 @@ img[data-subject="saeule-offen"] { object-position: 50% 100%; } img[data-subject
   <div class="wrap">
     <div class="closing__cta close--word">
       <div class="section-head--split">
-        <div><h2 id="close-h">Sechs Folgen über Alltagstechnik</h2><p class="t-lead">Die erste handelt vom Sprit und ist in Arbeit.</p></div>
-        <a class="btn btn--primary" href="./#folgen">Folgenplan ansehen<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        <div><h2 id="close-h">Folge 3: Woher kommt dein Leitungswasser?</h2><p class="t-lead">Die komplette 3D-Folge ist fertig gerendert und erscheint bald kostenlos auf YouTube.</p></div>
+        <a class="btn btn--primary" href="https://www.youtube.com/@DasInnereDerDinge" target="_blank" rel="noopener">YouTube-Kanal öffnen<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
       <p class="close__word" aria-hidden="true">Das Innere der Dinge</p>
     </div>
     <div class="closing__links">
       <div class="grid">
-        <div class="span-6 stack-4"><p class="footer__lede">Eine deutsche 3D-Serie von Ronald Markworth.</p></div>
-        <div class="span-3 footer__col"><h3>Seite</h3><ul><li><a href="./#folgen">Folgen</a></li><li><a href="./#innenleben">Innenleben</a></li><li><a href="./#entstehung">Entstehung</a></li></ul></div>
-        <div class="span-3 footer__col"><h3>Kontakt</h3><ul><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul></div>
+        <div class="span-6 stack-4"><p class="footer__lede">Eine deutsche 3D-Wissensserie von Ronald Markworth auf <a class="link" href="https://www.youtube.com/@DasInnereDerDinge" target="_blank" rel="noopener">YouTube (@DasInnereDerDinge)</a>.</p></div>
+        <div class="span-3 footer__col"><h3>Folgen</h3><ul><li><a href="woher-kommt-benzin.html">Benzin</a></li><li><a href="warum-wird-die-heizung-warm.html">Heizung</a></li><li><a href="woher-kommt-das-leitungswasser.html">Leitungswasser</a></li><li><a href="wie-funktioniert-ein-benzinmotor.html">Benzinmotor</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Rechtliches</h3><ul><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul></div>
       </div>
       <div class="footer__legal"><span>&copy; 2026 Ronald Markworth</span><span>Bilder in 3D gebaut, Stimme digital erzeugt</span></div>
     </div>

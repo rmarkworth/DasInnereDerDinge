@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Das Innere der Dinge: 3D-Videos über Alltagstechnik einfach erklärt</title>
-<meta name="description" content="Woher kommt Benzin, warum wird die Heizung warm, woher kommt Leitungswasser und wie funktioniert ein Benzinmotor? Vier 3D-Folgen mit allen Fakten und Quellen.">
+<title>Das Innere der Dinge: 3D-Videos zu Wärmepumpe, Heizung, Motor und Wasser</title>
+<meta name="description" content="Wie funktioniert eine Wärmepumpe, warum wird die Heizung warm, wie arbeitet ein Benzinmotor und woher kommen Benzin und Leitungswasser? 3D-Folgen mit Fakten und Quellen.">
 <meta name="site-kind" content="other"><meta name="page-type" content="product">
 <meta property="og:type" content="website"><meta property="og:locale" content="de_DE">
-<meta property="og:title" content="Das Innere der Dinge: 3D-Videos über Alltagstechnik einfach erklärt">
-<meta property="og:description" content="Woher kommt Benzin, warum wird die Heizung warm, woher kommt Leitungswasser und wie funktioniert ein Benzinmotor? Vier 3D-Folgen mit allen Fakten und Quellen.">
+<meta property="og:title" content="Das Innere der Dinge: 3D-Videos zu Wärmepumpe, Heizung, Motor und Wasser">
+<meta property="og:description" content="Wie funktioniert eine Wärmepumpe, warum wird die Heizung warm, wie arbeitet ein Benzinmotor und woher kommen Benzin und Leitungswasser? 3D-Folgen mit Fakten und Quellen.">
 <meta property="og:image" content="https://dasinnerederdinge.de/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f1efe6">
@@ -76,9 +76,13 @@
   .folge__text p:not(.folge__meta) { display: none; }
 }
 .paar-bilder { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); align-self: start; }
-.paar-bilder > .frame { aspect-ratio: 3 / 4; height: auto; min-height: 0; }
-@media (max-width: 639px) { .paar-bilder > .frame { aspect-ratio: 4 / 3; height: auto; } }
-.gitterbild { margin-top: var(--s-6); min-height: 200px !important; }
+.paar-bilder > .frame { aspect-ratio: 4 / 3; height: auto; min-height: 0; }
+.szenen-streifen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); margin-top: var(--s-6); }
+.szenen-streifen > .frame { aspect-ratio: 16 / 10; height: auto; min-height: 0; }
+@media (max-width: 1023px) { .szenen-streifen { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); } }
+.wp-hinweis { margin-top: var(--s-6); padding: var(--s-4) var(--s-5); border-radius: var(--r-lg); background: var(--p-inv-bg); color: var(--p-inv-ink); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-4); }
+.wp-hinweis p { margin: 0; max-width: 56ch; color: var(--p-inv-muted); }
+.wp-hinweis strong { color: var(--p-inv-ink); display: block; font-size: 18px; margin-bottom: 4px; }
 .schritte { row-gap: var(--s-5); }
 .schritte h3 { margin-bottom: var(--s-2); }
 @media (min-width: 1024px) and (max-width: 1279px) { .closing .close__word { font-size: 9.2vw; } }
@@ -90,7 +94,7 @@ main .stack-4 > ul.rows { margin-top: var(--s-5); }
 .recht p { margin: 0 0 var(--s-3); line-height: 1.6; overflow-wrap: anywhere; }
 main > section.rechtstext { height: auto; min-height: 100svh; }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Das Innere der Dinge", "url": "https://dasinnerederdinge.de/", "inLanguage": "de", "description": "Deutsche 3D-Wissensserie über Alltagstechnik: Benzin, Heizung, Wärmepumpe, Leitungswasser und Benzinmotor einfach erklärt mit Fakten und Quellen."}, {"@type": "Organization", "name": "Das Innere der Dinge", "url": "https://dasinnerederdinge.de/", "logo": "https://dasinnerederdinge.de/img/signet-96.png", "sameAs": ["https://www.youtube.com/@DasInnereDerDinge"]}, {"@type": "ItemList", "name": "Fertige Folgen von Das Innere der Dinge", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Woher kommt Benzin? Weg vom Ölfeld über Raffinerie bis zur Zapfsäule", "url": "https://dasinnerederdinge.de/woher-kommt-benzin.html"}, {"@type": "ListItem", "position": 2, "name": "Warum wird die Heizung warm? Thermostat, Heizkörper und Wärmepumpe erklärt", "url": "https://dasinnerederdinge.de/warum-wird-die-heizung-warm.html"}, {"@type": "ListItem", "position": 3, "name": "Woher kommt das Leitungswasser? Weg vom Grundwasser über Wasserwerk bis zum Hahn", "url": "https://dasinnerederdinge.de/woher-kommt-das-leitungswasser.html"}, {"@type": "ListItem", "position": 4, "name": "Wie funktioniert ein Benzinmotor? Viertaktmotor, Zündung, Katalysator und Auspuff", "url": "https://dasinnerederdinge.de/wie-funktioniert-ein-benzinmotor.html"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Das Innere der Dinge", "url": "https://dasinnerederdinge.de/", "inLanguage": "de", "description": "Deutsche 3D-Wissensserie über Alltagstechnik: Benzin, Heizung, Wärmepumpe, Leitungswasser und Benzinmotor einfach erklärt mit Fakten und Quellen."}, {"@type": "Organization", "name": "Das Innere der Dinge", "url": "https://dasinnerederdinge.de/", "logo": "https://dasinnerederdinge.de/img/signet-96.png", "sameAs": ["https://www.youtube.com/@DasInnereDerDinge"]}, {"@type": "ItemList", "name": "Folgen und Themen von Das Innere der Dinge", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Woher kommt Benzin? Weg vom Ölfeld über Raffinerie bis zur Zapfsäule", "url": "https://dasinnerederdinge.de/woher-kommt-benzin.html"}, {"@type": "ListItem", "position": 2, "name": "Warum wird die Heizung warm? Thermostat, Heizkörper und Wärmepumpe erklärt", "url": "https://dasinnerederdinge.de/warum-wird-die-heizung-warm.html"}, {"@type": "ListItem", "position": 3, "name": "Woher kommt das Leitungswasser? Weg vom Grundwasser über Wasserwerk bis zum Hahn", "url": "https://dasinnerederdinge.de/woher-kommt-das-leitungswasser.html"}, {"@type": "ListItem", "position": 4, "name": "Wie funktioniert ein Benzinmotor? Viertaktmotor, Zündung, Katalysator und Auspuff", "url": "https://dasinnerederdinge.de/wie-funktioniert-ein-benzinmotor.html"}, {"@type": "ListItem", "position": 5, "name": "Wie funktioniert eine Wärmepumpe? Kältekreis, Frost und Stromverbrauch", "url": "https://dasinnerederdinge.de/wie-funktioniert-eine-waermepumpe.html"}]}]}</script>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js"><link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
@@ -107,7 +111,7 @@ main > section.rechtstext { height: auto; min-height: 100svh; }
     <nav class="nav__links" aria-label="Hauptmenü">
       <div class="nav__item"><a class="nav__link" href="#folgen">Folgen <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="nav__menu"><div class="wrap grid">
-          <a class="menu-card span-3" href="woher-kommt-benzin.html"><span class="panel"><img class="frame__img" src="img/pumpe-1500.webp" srcset="img/pumpe-800.webp 800w, img/pumpe-1500.webp 1500w" sizes="300px" alt="" width="1500" height="1200" loading="lazy" data-source="client" data-subject="pumpe"></span><span class="t-card">Benzin</span><span class="t-small muted">Woher kommt dein Benzin?</span></a><a class="menu-card span-3" href="warum-wird-die-heizung-warm.html"><span class="panel"><img class="frame__img" src="img/heizung-1200.webp" sizes="300px" alt="" width="1200" height="900" loading="lazy" data-source="client" data-subject="heizung"></span><span class="t-card">Heizung</span><span class="t-small muted">Warum wird die Heizung warm?</span></a><a class="menu-card span-3" href="woher-kommt-das-leitungswasser.html"><span class="panel"><img class="frame__img" src="img/leitungswasser-1200.webp" sizes="300px" alt="" width="1200" height="900" loading="lazy" data-source="client" data-subject="leitungswasser"></span><span class="t-card">Leitungswasser</span><span class="t-small muted">Woher kommt dein Leitungswasser?</span></a><a class="menu-card span-3" href="wie-funktioniert-ein-benzinmotor.html"><span class="panel"><img class="frame__img" src="img/motor-1200.webp" sizes="300px" alt="" width="1200" height="900" loading="lazy" data-source="client" data-subject="motor"></span><span class="t-card">Benzinmotor</span><span class="t-small muted">Benzinmotor: Vom Tank zum Auspuff</span></a>
+          <a class="menu-card span-3" href="woher-kommt-benzin.html"><span class="panel"><img class="frame__img" src="img/f1-raffinerie-1280.webp" sizes="300px" alt="" width="1280" height="720" loading="lazy" data-source="client" data-subject="f1-raffinerie"></span><span class="t-card">Benzin</span><span class="t-small muted">Woher kommt dein Benzin?</span></a><a class="menu-card span-3" href="warum-wird-die-heizung-warm.html"><span class="panel"><img class="frame__img" src="img/f2-waermepumpe-1280.webp" sizes="300px" alt="" width="1280" height="720" loading="lazy" data-source="client" data-subject="f2-waermepumpe"></span><span class="t-card">Heizung</span><span class="t-small muted">Warum wird die Heizung warm?</span></a><a class="menu-card span-3" href="woher-kommt-das-leitungswasser.html"><span class="panel"><img class="frame__img" src="img/f3-pumpe-1280.webp" sizes="300px" alt="" width="1280" height="720" loading="lazy" data-source="client" data-subject="f3-pumpe"></span><span class="t-card">Leitungswasser</span><span class="t-small muted">Woher kommt dein Leitungswasser?</span></a><a class="menu-card span-3" href="wie-funktioniert-ein-benzinmotor.html"><span class="panel"><img class="frame__img" src="img/f4-block-1280.webp" sizes="300px" alt="" width="1280" height="720" loading="lazy" data-source="client" data-subject="f4-block"></span><span class="t-card">Benzinmotor</span><span class="t-small muted">Benzinmotor: Vom Tank zum Auspuff</span></a>
         </div></div></div>
       <div class="nav__item"><a class="nav__link" href="#weitere">Geplant</a></div>
       <div class="nav__item"><a class="nav__link" href="#innenleben">Innenleben</a></div>
@@ -119,12 +123,12 @@ main > section.rechtstext { height: auto; min-height: 100svh; }
 </header>
 <main id="top">
   <section class="hero hero--photo" data-enter data-calm="left" data-box="none" data-tone="dark" aria-labelledby="hero-h">
-    <img class="hero__bg" src="img/held-2560.webp" srcset="img/held-1440.webp 1440w, img/held-2560.webp 2560w" sizes="(max-width: 1023px) 190vw, 100vw" alt="Eine Zapfsäule ohne Verkleidung: Motor, Pumpe und Messwerk liegen offen" width="2560" height="1600" style="--ly-pos: 60% 50%; --ly-pos-phone: 78% 40%" fetchpriority="high" data-source="client" data-subject="held">
+    <img class="hero__bg" src="img/held-2560.webp" srcset="img/held-1440.webp 1440w, img/held-2560.webp 2560w" sizes="(max-width: 1023px) 190vw, 100vw" alt="Drei aufgeschnittene 3D-Szenen nebeneinander: Benzinmotor-Kolben mit Zündung, Luft-Wärmepumpe mit Kältekreis und Raffinerie-Turm" width="2560" height="1440" style="--ly-pos: 65% 50%; --ly-pos-phone: 82% 50%" fetchpriority="high" data-source="client" data-subject="held">
     <div class="wrap"><div class="hero-text">
       <div class="hero__text">
-        <h1 id="hero-h">3D-Videos über Alltagstechnik</h1>
-        <p class="hero__lead">Vier Folgen zu Benzin, Heizung, Leitungswasser und Benzinmotor sind fertig gerendert und erscheinen bald auf YouTube. Jede Folge geht 11 bis 13 Minuten lang bis ans Ende der Kette.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="#folgen">Folgen ansehen<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="https://www.youtube.com/@DasInnereDerDinge" target="_blank" rel="noopener">YouTube-Kanal öffnen</a></div>
+        <h1 id="hero-h">Alltagstechnik in 3D, von innen</h1>
+        <p class="hero__lead">Vier Folgen zu Benzin, Heizung mit Wärmepumpe, Leitungswasser und Benzinmotor sind fertig gerendert. Jede Folge zeigt den kompletten Weg durch alle Stationen.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#folgen">Folgen ansehen<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="wie-funktioniert-eine-waermepumpe.html">Wärmepumpe erklärt</a></div>
       </div>
     </div></div>
   </section>
@@ -135,24 +139,29 @@ main > section.rechtstext { height: auto; min-height: 100svh; }
       <div class="folgengrid">
         <a class="tile folge__karte" href="woher-kommt-benzin.html"><div class="tile__media"><img class="frame__img" src="img/f1-herkunft-1920.webp" sizes="(min-width: 1024px) 302px, (min-width: 640px) 44vw, 130px" alt="Bohrplattform in der Nordsee zur Folge über Benzin und Rohöl" width="1920" height="1080" loading="lazy" data-source="client" data-subject="f1-herkunft"></div><div class="folge__text"><span class="folge__meta">Folge 1 · 13 Minuten · Bereit für YouTube</span><h3 class="t-card">Woher kommt dein Benzin?</h3><p>Von der Zapfpistole über Raffinerie und Pipeline bis ins Ölfeld unter der Nordsee.</p></div></a><a class="tile folge__karte" href="warum-wird-die-heizung-warm.html"><div class="tile__media"><img class="frame__img" src="img/f2-hero-1920.webp" sizes="(min-width: 1024px) 302px, (min-width: 640px) 44vw, 130px" alt="Luft-Wärmepumpe vor einem Klinkerhaus zur Heizungsfolge" width="1920" height="1080" loading="lazy" data-source="client" data-subject="f2-hero"></div><div class="folge__text"><span class="folge__meta">Folge 2 · 12 Minuten · Bereit für YouTube</span><h3 class="t-card">Warum wird die Heizung warm?</h3><p>Von Thermostat und Heizkörper über Pumpe und Ausdehnungsgefäß bis zur Wärmepumpe.</p></div></a><a class="tile folge__karte" href="woher-kommt-das-leitungswasser.html"><div class="tile__media"><img class="frame__img" src="img/f3-pumpe-1280.webp" sizes="(min-width: 1024px) 302px, (min-width: 640px) 44vw, 130px" alt="Aufgeschnittene Kreiselpumpe im Wasserwerk zur Folge über Leitungswasser" width="1280" height="720" loading="lazy" data-source="client" data-subject="f3-pumpe"></div><div class="folge__text"><span class="folge__meta">Folge 3 · 11 Minuten · Bereit für YouTube</span><h3 class="t-card">Woher kommt dein Leitungswasser?</h3><p>Vom Wasserhahn über Rohrnetz, Wasserwerk und Tiefbrunnen zurück bis zum Winterregen.</p></div></a><a class="tile folge__karte" href="wie-funktioniert-ein-benzinmotor.html"><div class="tile__media"><img class="frame__img" src="img/f4-hero-1920.webp" sizes="(min-width: 1024px) 302px, (min-width: 640px) 44vw, 130px" alt="Zylinder mit Kolben und blauer Flammenfront zur Motorfolge" width="1920" height="1080" loading="lazy" data-source="client" data-subject="f4-hero"></div><div class="folge__text"><span class="folge__meta">Folge 4 · 11 Minuten · Bereit für YouTube</span><h3 class="t-card">Benzinmotor: Vom Tank zum Auspuff</h3><p>Vom Tank über Direkteinspritzung, Zündkerze, Turbo und Katalysator bis zum Auspuff.</p></div></a>
       </div>
+      <div class="wp-hinweis">
+        <div><strong>Schwerpunkt Wärmepumpe: Kältekreis, Frost und Stromverbrauch</strong><p>Wie eine Luft-Wasser-Wärmepumpe bei Minusgraden heizt, was die Jahresarbeitszahl im Altbau bedeutet und warum das Gerät im Winter abtauen muss.</p></div>
+        <a class="btn btn--primary" href="wie-funktioniert-eine-waermepumpe.html">Wie funktioniert eine Wärmepumpe?<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
     </div>
   </section>
 
   <section class="section" id="weitere" aria-labelledby="weitere-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="weitere-h">Weitere geplante Folgen der Serie</h2><p>Die nächsten Alltagsfragen stehen schon im Plan: Solaranlage, Toilettenspülung und Stromnetz.</p></div>
+      <div class="section-head"><h2 id="weitere-h">Nächste Folgen in Arbeit</h2><p>Abwasser und Klärwerk sind bereits in Animation, die Skripte zu Stromnetz und E-Auto sind fertig.</p></div>
       <div class="grid grid--top fill">
         <div class="span-5 stack-4">
-          <p class="t-lead">Nach dem Motor folgt die Photovoltaikanlage mit Balkonkraftwerk und Speicher. Danach kommen Abwasser und Strom.</p>
+          <p class="t-lead">Jede neue Folge entsteht nach echten Vorbildern und technischen Quellen, von der einzelnen Schraube bis zur kompletten Anlage.</p>
           <ul class="rows">
-            <li><span class="rows__name">Solaranlage und Balkonkraftwerk</span><span class="rows__value">Skript fertig</span></li>
-            <li><span class="rows__name">Toilettenspülung und Klärwerk</span><span class="rows__value">In Planung</span></li>
-            <li><span class="rows__name">Lichtschalter bis Kraftwerk</span><span class="rows__value">In Planung</span></li>
+            <li><span class="rows__name">Toilettenspülung und Klärwerk</span><span class="rows__value">In Animation</span></li>
+            <li><span class="rows__name">Lichtschalter bis Kraftwerk</span><span class="rows__value">Skript fertig</span></li>
+            <li><span class="rows__name">E-Auto und Lithium-Akku</span><span class="rows__value">Skript fertig</span></li>
+            <li><span class="rows__name">Solaranlage und Balkonkraftwerk</span><span class="rows__value">In Planung</span></li>
           </ul>
         </div>
         <div class="paar-bilder span-6 start-7">
-          <div class="frame frame--photo"><img class="frame__img" src="img/toilette-1200.webp" sizes="(min-width: 1024px) 302px, 45vw" alt="Toilette mit offenem Spülkasten und blau leuchtendem Wasser" width="1200" height="900" loading="lazy" data-source="client" data-subject="toilette"></div>
-          <div class="frame frame--photo"><img class="frame__img" src="img/zaehler-1200.webp" sizes="(min-width: 1024px) 302px, 45vw" alt="Offener Zählerschrank mit Stromzähler, Sicherungen und Leitungen" width="1200" height="900" loading="lazy" data-source="client" data-subject="zaehler"></div>
+          <div class="frame frame--photo"><img class="frame__img" src="img/f4-kat-1280.webp" sizes="(min-width: 1024px) 302px, 45vw" alt="Aufgeschnittener Katalysator mit leuchtenden Abgasmolekülen im Rohr" width="1280" height="720" loading="lazy" data-source="client" data-subject="f4-kat"></div>
+          <div class="frame frame--photo"><img class="frame__img" src="img/f3-brunnen-1280.webp" sizes="(min-width: 1024px) 302px, 45vw" alt="Tiefbrunnen im Grundwasserleiter mit Filterrohr und blauen Strömungslinien" width="1280" height="720" loading="lazy" data-source="client" data-subject="f3-brunnen"></div>
         </div>
       </div>
     </div>
@@ -164,15 +173,19 @@ main > section.rechtstext { height: auto; min-height: 100svh; }
 
   <section class="section ground-inverse" id="innenleben" aria-labelledby="innen-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="innen-h">Zapfsäule: Gehäuse und Pumpe im Schnitt</h2><p>In den Videos gleitet die Verkleidung weg, und die Maschine läuft offen weiter.</p></div>
+      <div class="section-head"><h2 id="innen-h">Blick ins Innere: Vier Maschinen im Schnitt</h2><p>In den Videos gleitet die Verkleidung weg, und die Anlage läuft offen weiter. Klicke eine Station an.</p></div>
       <div class="grid grid--top fill" data-peek>
         <ul class="rows span-5">
-          <li data-peek-to="zu" tabindex="0"><span class="rows__name">Geschlossen</span><p>So steht die Zapfsäule an der Tankstelle: Anzeige, Tastenfeld und Zapfpistole.</p></li>
-          <li data-peek-to="auf" tabindex="0"><span class="rows__name">Geöffnet</span><p>Ohne Tür liegen Pumpe, Motor, Messwerk und Kraftstoffleitung frei.</p></li>
+          <li data-peek-to="wp" tabindex="0"><span class="rows__name">Luft-Wärmepumpe</span><p>Propan-Kältekreis, Verdichter und Lamellen bei Minusgraden.</p></li>
+          <li data-peek-to="motor" tabindex="0"><span class="rows__name">4-Zylinder-Motor</span><p>Durchsichtiger Motorblock mit Nockenwelle, Kolben und Zündung.</p></li>
+          <li data-peek-to="wasser" tabindex="0"><span class="rows__name">Reinwasserbehälter</span><p>Unterirdischer Trinkwasserspeicher vor dem Drucknetz der Stadt.</p></li>
+          <li data-peek-to="raffinerie" tabindex="0"><span class="rows__name">Raffinerie-Turm</span><p>Destillation von Rohöl in Benzin, Diesel und Kerosin.</p></li>
         </ul>
         <div class="frame frame--photo frame--fill span-6 start-7">
-          <img class="frame__img" src="img/zu-1400.webp" sizes="(min-width: 1024px) 628px, 90vw" alt="Die geschlossene Zapfsäule mit weißer Tür" width="1400" height="1400" data-peek-for="zu" data-source="client" data-subject="zu">
-          <img class="frame__img" src="img/auf-1400.webp" sizes="(min-width: 1024px) 628px, 90vw" alt="Dieselbe Zapfsäule ohne Tür, innen Pumpe, Motor und Rohre" width="1400" height="1400" data-peek-for="auf" hidden data-source="client" data-subject="auf">
+          <img class="frame__img" src="img/f2-waermepumpe-1280.webp" sizes="(min-width: 1024px) 628px, 90vw" alt="Aufgeschnittene Luft-Wärmepumpe mit Verdichter und leuchtendem Kältekreis" width="1280" height="720" data-peek-for="wp" data-source="client" data-subject="f2-waermepumpe">
+          <img class="frame__img" src="img/f4-block-1280.webp" sizes="(min-width: 1024px) 628px, 90vw" alt="Durchsichtiger Vierzylinder-Benzinmotor mit Kolben, Kurbelwelle und glühendem Brennraum" width="1280" height="720" data-peek-for="motor" hidden data-source="client" data-subject="f4-block">
+          <img class="frame__img" src="img/f3-hero-1920.webp" sizes="(min-width: 1024px) 628px, 90vw" alt="Unterirdischer Reinwasserbehälter im Wasserwerk mit leuchtendem Tropfen" width="1920" height="1080" data-peek-for="wasser" hidden data-source="client" data-subject="f3-hero">
+          <img class="frame__img" src="img/f1-raffinerie-1280.webp" sizes="(min-width: 1024px) 628px, 90vw" alt="Aufgeschnittener Destillationsturm einer Raffinerie mit leuchtendem Rohöl" width="1280" height="720" data-peek-for="raffinerie" hidden data-source="client" data-subject="f1-raffinerie">
         </div>
       </div>
     </div>
@@ -183,10 +196,15 @@ main > section.rechtstext { height: auto; min-height: 100svh; }
       <div class="section-head"><h2 id="ent-h">So entsteht eine 3D-Folge</h2></div>
       <div class="grid schritte">
         <div class="span-4"><h3 class="t-card">Recherche und Quellen</h3><p>Jede Zahl hat mindestens eine belegte Quelle und wird unabhängig gegen das fertige Skript geprüft.</p></div>
-        <div class="span-4"><h3 class="t-card">3D-Modelle in Blender</h3><p>Alle Geräte entstehen nach echten Vorbildern als vollständige 3D-Modelle mit Innenleben.</p></div>
-        <div class="span-4"><h3 class="t-card">Stimme und YouTube-Kanal</h3><p>Eine digital erzeugte Stimme spricht den Text. Alle vier Folgen erscheinen bald auf YouTube.</p></div>
+        <div class="span-4"><h3 class="t-card">3D-Modelle mit Raytracing</h3><p>Alle Geräte entstehen in Blender nach echten Vorbildern als vollständige 3D-Modelle mit Innenleben.</p></div>
+        <div class="span-4"><h3 class="t-card">Stimme und YouTube-Kanal</h3><p>Eine digital erzeugte Stimme führt durch die Stationen. Alle Folgen erscheinen kostenlos auf YouTube.</p></div>
       </div>
-      <div class="frame frame--photo fill gitterbild"><img class="frame__img" src="img/gitterreihe-2560.webp" srcset="img/gitterreihe-1280.webp 1280w, img/gitterreihe-2560.webp 2560w" sizes="(min-width: 1024px) 100vw, 190vw" alt="Drahtgitter von Heizkörper, Zählerschrank, Toilette, Zapfsäule und Motor" width="2560" height="960" loading="lazy" style="object-position: 72% 60%" data-source="client" data-subject="gitterreihe"></div>
+      <div class="szenen-streifen">
+        <div class="frame frame--photo"><img class="frame__img" src="img/f1-venturi-1280.webp" sizes="(min-width: 1024px) 300px, 46vw" alt="Röntgenblick in eine Zapfpistole mit Venturi-Düse und Kraftstofftropfen" width="1280" height="720" loading="lazy" data-source="client" data-subject="f1-venturi"></div>
+        <div class="frame frame--photo"><img class="frame__img" src="img/f2-eis-1280.webp" sizes="(min-width: 1024px) 300px, 46vw" alt="Feine Eiskristalle an den Metalllamellen einer Luft-Wärmepumpe" width="1280" height="720" loading="lazy" data-source="client" data-subject="f2-eis"></div>
+        <div class="frame frame--photo"><img class="frame__img" src="img/f3-sandfilter-1280.webp" sizes="(min-width: 1024px) 300px, 46vw" alt="Aufgeschnittener Quarzsandfilter im Wasserwerk mit Eisenflocken" width="1280" height="720" loading="lazy" data-source="client" data-subject="f3-sandfilter"></div>
+        <div class="frame frame--photo"><img class="frame__img" src="img/f4-zuendung-1280.webp" sizes="(min-width: 1024px) 300px, 46vw" alt="Zündung im Zylinder mit Kolben, Kraftstoffmolekülen und blauer Flamme" width="1280" height="720" loading="lazy" data-source="client" data-subject="f4-zuendung"></div>
+      </div>
     </div>
   </section>
 </main>
@@ -202,7 +220,7 @@ main > section.rechtstext { height: auto; min-height: 100svh; }
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4"><p class="footer__lede">Eine deutsche 3D-Wissensserie von Ronald Markworth auf <a class="link" href="https://www.youtube.com/@DasInnereDerDinge" target="_blank" rel="noopener">YouTube (@DasInnereDerDinge)</a>.</p></div>
-        <div class="span-3 footer__col"><h3>Folgen</h3><ul><li><a href="woher-kommt-benzin.html">Benzin</a></li><li><a href="warum-wird-die-heizung-warm.html">Heizung</a></li><li><a href="woher-kommt-das-leitungswasser.html">Leitungswasser</a></li><li><a href="wie-funktioniert-ein-benzinmotor.html">Benzinmotor</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Folgen</h3><ul><li><a href="woher-kommt-benzin.html">Benzin</a></li><li><a href="warum-wird-die-heizung-warm.html">Heizung</a></li><li><a href="woher-kommt-das-leitungswasser.html">Leitungswasser</a></li><li><a href="wie-funktioniert-ein-benzinmotor.html">Benzinmotor</a></li><li><a href="wie-funktioniert-eine-waermepumpe.html">Wärmepumpe</a></li></ul></div>
         <div class="span-3 footer__col"><h3>Rechtliches</h3><ul><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul></div>
       </div>
       <div class="footer__legal"><span>&copy; 2026 Ronald Markworth</span><span>Bilder in 3D gebaut, Stimme digital erzeugt</span></div>

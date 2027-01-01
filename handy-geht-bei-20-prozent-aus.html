@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="de" data-type="product" data-radius="soft" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Handy geht bei 20 Prozent aus? So altert ein Akku</title>
+<meta name="description" content="Warum geht das Handy bei Kälte oder 20 Prozent aus? Lithium-Ionen-Akku einfach erklärt: Aufbau, Laden bis 80 Prozent, Alterung und aufgeblähter Akku.">
+<meta name="site-kind" content="other"><meta name="page-type" content="product">
+<meta property="og:type" content="article"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="Das Innere der Dinge">
+<meta property="og:url" content="https://dasinnerederdinge.de/handy-geht-bei-20-prozent-aus.html">
+<meta property="og:title" content="Handy geht bei 20 Prozent aus? So altert ein Akku">
+<meta property="og:description" content="Warum geht das Handy bei Kälte oder 20 Prozent aus? Lithium-Ionen-Akku einfach erklärt: Aufbau, Laden bis 80 Prozent, Alterung und aufgeblähter Akku.">
+<meta property="og:image" content="https://dasinnerederdinge.de/img/f11-hero-share.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#023f4a">
+<link rel="canonical" href="https://dasinnerederdinge.de/handy-geht-bei-20-prozent-aus.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+@font-face { font-family: "Archivo"; src: url("fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --p-bg: #f1efe6; --p-surface: #e4e2d8; --p-ink: #15252a; --p-muted: #4c5b60;
+  --p-accent: #035a67; --p-accent-ink: #ffffff; --p-action: #035a67; --p-action-ink: #ffffff;
+  --p-inv-bg: #023f4a; --p-inv-surface: #0b4d59; --p-inv-ink: #f1efe6; --p-inv-muted: #b9cbcc;
+  --p-inv-accent: #fdc73b; --p-inv-accent-ink: #15252a; --p-inv-action: #fdc73b; --p-inv-action-ink: #15252a;
+  --font-display: "Archivo", "Franklin Gothic Medium", Arial, sans-serif; --font-text: "Archivo", Arial, sans-serif;
+  --display-weight: 700; --display-tracking: -0.022em; --display-tracking-xl: -0.03em; --ly-scale: .86;
+}
+/* Seiten-CSS: Signalgelb für Hauptknopf, Signet, Bildgrößen, 320px-Sicherheit */
+.btn--primary { --action: #fdc73b; --action-ink: #15252a; }
+.btn--primary:focus-visible { outline: 2px solid #15252a !important; outline-offset: 2px !important; box-shadow: 0 0 0 2px #ffffff !important; }
+.nav__logo img { width: 36px; height: 36px; flex: none; }
+.nav__logo { white-space: nowrap; }
+@media (max-width: 380px) {
+  .nav__logo { font-size: 16px; gap: 8px; }
+  .nav__logo img { width: 28px; height: 28px; }
+}
+.tile__media { --tile-ratio: 16 / 10; }
+.tile__media > img { object-position: 50% 50%; }
+.statement .mo-wh__text { font-size: clamp(32px, 5.1vw, 74px); line-height: 1.12; max-width: none; }
+@media (max-width: 1023px) {
+  .hero--photo[data-box="none"][data-tone="dark"] { --ink: var(--p-ink); --muted: var(--p-muted); --line-strong: color-mix(in oklab, var(--p-ink) 30%, transparent); color: var(--p-ink); }
+  .hero--photo .btn--secondary { color: var(--p-ink) !important; }
+  .tile__media { --tile-ratio: 16 / 10; }
+  .statement .mo-wh__text { font-size: clamp(30px, 6vw, 72px); }
+}
+@media (max-width: 639px) {
+  .nav:not(.is-open) .nav__actions { display: none; }
+  .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: auto; }
+  main > .section > .wrap > .grid.fill { flex: 1 0 auto; }
+  main .grid.fill > .frame--fill { flex: 0 0 auto; height: 210px; min-height: 0; }
+  main #innenleben .grid.fill > .frame--fill { height: 270px; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .hero--photo { --photo: 48svh; }
+  .footer .closing__links .footer__col { grid-column: auto / span 6; }
+}
+/* Folgenkarten */
+.folgengrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-6) var(--gutter); }
+.folgengrid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.folgengrid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 1024px) { .folgengrid--start { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.folge__karte { display: flex; flex-direction: column; text-decoration: none; color: inherit; }
+.folge__text { display: grid; gap: var(--s-2); margin-top: var(--s-3); }
+.folge__text > * { margin: 0; }
+.folge__meta { font-size: var(--t-small); color: var(--muted); }
+@media (max-width: 1023px) {
+  .folgengrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); }
+}
+@media (max-width: 639px) {
+  .folgengrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+  .folge__text { margin-top: var(--s-2); gap: 4px; }
+  .folge__text h3 { font-size: 16px; line-height: 1.25; }
+  .folge__meta { font-size: 13px; }
+  .folge__text p:not(.folge__meta) { display: none; }
+}
+.paar-bilder { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); align-self: start; }
+.paar-bilder > .frame { aspect-ratio: 4 / 3; height: auto; min-height: 0; }
+.szenen-streifen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); margin-top: var(--s-6); }
+.szenen-streifen > .frame { aspect-ratio: 16 / 10; height: auto; min-height: 0; }
+@media (max-width: 1023px) { .szenen-streifen { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); } }
+.schritte { row-gap: var(--s-5); }
+.schritte h3 { margin-bottom: var(--s-2); }
+@media (min-width: 1024px) and (max-width: 1279px) { .closing .close__word { font-size: 9.2vw; } }
+main .stack-4 > ul.rows { margin-top: var(--s-5); }
+.close__word { font-size: clamp(28px, 9.7vw, 140px); white-space: nowrap; line-height: 1.15; }
+.footer__lede a.link { display: inline; }
+.footer__lede a.link::after { content: none; }
+.recht { max-width: 720px; }
+.recht h1 { font-size: var(--t-h2); line-height: 1.1; margin: 0 0 var(--s-6); hyphens: manual; }
+.recht h2 { font-size: 20px; line-height: 1.3; margin: var(--s-6) 0 var(--s-2); }
+.recht p { margin: 0 0 var(--s-3); line-height: 1.6; overflow-wrap: anywhere; }
+main > section.rechtstext { height: auto; min-height: 100svh; }
+/* Abschnitte, deren Inhalt die Höhe bestimmt (Karten in zwei Reihen) */
+main > section.frei { height: auto; min-height: 100svh; }
+@media (min-width: 1024px) { main > section.frei.zwei { min-height: 200svh; } }
+/* Videobild mit Abspielknopf */
+.videobild { position: relative; display: block; overflow: hidden; border-radius: var(--r-lg); aspect-ratio: 16 / 9; background: var(--surface); }
+.videobild__img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform var(--dur) var(--ease); }
+.videobild:hover .videobild__img, .videobild:focus-visible .videobild__img { transform: scale(1.02); }
+.play { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: #fdc73b; display: grid; place-items: center; }
+.play svg { width: 34px; height: 34px; fill: #15252a; margin-left: 4px; }
+/* Krümelpfad */
+.krumen ol { display: flex; flex-wrap: wrap; gap: 0 var(--s-2); list-style: none; margin: 0; padding: 0; font-size: var(--t-small); }
+.krumen li { display: flex; align-items: center; gap: var(--s-2); min-height: 44px; }
+.krumen li + li::before { content: ">"; color: var(--muted); }
+.krumen a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; }
+.krumen [aria-current] { color: var(--muted); }
+.hero__text > .krumen + * { margin-top: 0; }
+.footer .footer__col h3 { display: flex; align-items: center; min-height: 44px; margin-top: 0; }
+@media (max-width: 1023px) { .folgengrid--start > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
+/* Startbild: auf schmalen Querformaten mehr dunkle Fläche links, damit der Text nicht ins Bild läuft */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .hero__bg[src*="held"] { --ly-pos: 12% 50% !important; }
+  .hero__bg[src*="held"] ~ .wrap .hero__text { max-width: 320px; }
+  .hero__bg[src*="held"] ~ .wrap h1 { font-size: 38px; }
+}
+@media (min-width: 1280px) and (max-width: 1439px) { .hero__bg[src*="held"] ~ .wrap .hero__text { max-width: 390px; } }
+.statement > .wrap { display: flex; flex-direction: column; justify-content: center; }
+.footer .footer__col h3 a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (min-width: 640px) and (max-width: 1023px) { .footer .closing__links .grid > .span-3:first-child { grid-column: 1 / -1; } .footer .closing__links .footer__col { grid-column: auto / span 6; } }
+@media (max-width: 1023px) {
+  .folgengrid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer .footer__col li a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+@media (max-width: 639px) { .folgengrid--2, .folgengrid--3 { grid-template-columns: 1fr; } .folgengrid--3 .folge__text p, .folgengrid--2 .folge__text p { display: block; } }
+
+.hero--photo:not([data-box="none"]) .hero__text { max-width: 628px; }
+.hero--photo h1 { font-size: clamp(30px, 3.7vw, 54px); max-width: 16ch; }
+.hero__kicker { font-weight: 500; }
+.section-head h2 { overflow-wrap: break-word; hyphens: auto; }
+.section-head, .section-head > * { min-width: 0; max-width: 100%; }
+.blockkarten > div { min-width: 0; }
+@media (max-width: 359px) { .section-head h2 { font-size: 26px; } .blockkarten .zahlen th, .blockkarten .zahlen td { overflow-wrap: anywhere; font-size: 11px; } }
+.grid > * { min-width: 0; }
+.zahlen { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: var(--t-small); }
+.zahlen th, .zahlen td { text-align: left; vertical-align: top; padding: var(--s-2) var(--s-3) var(--s-2) 0; border-bottom: 1px solid var(--line); line-height: 1.4; }
+.zahlen thead th { font-size: 13px; font-weight: 500; color: var(--muted); }
+.zahlen tbody th { font-weight: 500; }
+.zahlen .zahl { text-align: right; padding-right: 0; white-space: nowrap; }
+.zahlen .zahl + .zahl { padding-left: var(--s-3); }
+.text > * { margin: 0; }
+.text { display: grid; gap: var(--s-4); align-content: start; }
+.text p, .text li { line-height: 1.5; }
+.folgeschritte { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
+.folgeschritte li { display: grid; grid-template-columns: 24px 1fr; column-gap: var(--s-2); align-items: baseline; }
+.folgeschritte__nr { font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+.folge-werte { margin: 0; }
+.folge-werte li { padding-block: var(--s-2); gap: var(--s-3); }
+.folge-werte .rows__name { font-size: 15px; }
+.folge-werte .rows__value { font-size: 15px; text-align: right; white-space: normal; min-width: 0; }
+.weiter-link { margin-top: var(--s-2); }
+/* Videoabschnitt mit Kapiteln */
+.kapitel { list-style: none; margin: 0; padding: 0; }
+.kapitel li { border-bottom: 1px solid var(--line); }
+.kapitel a { display: grid; grid-template-columns: 52px 1fr; gap: var(--s-2); align-items: center; min-height: 44px; padding-block: 4px; font-size: 15px; line-height: 1.35; }
+.kapitel a:hover span:last-child { text-decoration: underline; text-underline-offset: 3px; }
+.kapitel__zeit { color: var(--muted); font-variant-numeric: tabular-nums; }
+.video-knopf { margin-top: var(--s-4); }
+/* Abschnitte ohne Bild: die Blöcke als Karten über die volle Breite */
+main > section.ohne-bild { height: auto; min-height: 100svh; }
+main > section.ohne-bild > .wrap > .grid.blockkarten { flex: 0 0 auto; }
+.blockkarten > div { display: flex; flex-direction: column; gap: var(--s-5); background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); padding: clamp(20px, 2.4vw, 40px); }
+.blockkarten .text, .blockkarten { font-size: var(--t-lead); }
+.blockkarten p { margin: 0; line-height: 1.55; }
+.blockkarten .folgeschritte, .blockkarten .folge-werte { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-4); }
+.blockkarten .folge-werte .rows__name, .blockkarten .folge-werte .rows__value { font-size: 17px; }
+.blockkarten .folge-werte li { border-bottom: 1px solid var(--line); }
+.blockkarten .zahlen { font-size: 16px; height: 100%; }
+.blockkarten .folgeschritte li { grid-template-columns: 40px 1fr; position: relative; flex: 1 0 auto; align-content: start; }
+.blockkarten .folgeschritte__nr { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 14px; }
+.blockkarten .folgeschritte li:not(:last-child)::after { content: ""; position: absolute; left: 15px; top: 36px; bottom: -12px; width: 2px; background: var(--line-strong); }
+.blockkarten + .weiter-link { margin-top: var(--s-5); }
+@media (max-width: 1023px) { .blockkarten > div { grid-column: 1 / -1; } }
+@media (max-width: 639px) {
+  .blockkarten, .blockkarten .text { font-size: 16px; }
+  .blockkarten .zahlen { font-size: 14px; }
+  .blockkarten .folge-werte .rows__name, .blockkarten .folge-werte .rows__value { font-size: 15px; }
+}
+.weiter-link a { display: inline-flex; align-items: center; min-height: 44px; }
+/* Vier unterschiedliche Bildcontainer, jeweils hoechstens 2x pro Seite */
+.szenen-bild { min-height: 280px; }
+.bildbox { position: relative; overflow: hidden; border-radius: var(--r-lg); background: var(--surface); aspect-ratio: 16 / 9; }
+.bildbox > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bildkarte { display: block; overflow: hidden; border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--surface); aspect-ratio: 4 / 3; }
+.bildkarte > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bildtafel { position: relative; overflow: hidden; border-radius: var(--r-md); background: var(--p-inv-surface); aspect-ratio: 16 / 10; }
+.bildtafel > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.quellen { columns: 2; column-gap: var(--gutter); padding: 0; margin: 0; list-style: none; font-size: 15px; }
+.quellen li { break-inside: avoid; padding: 0 0 var(--s-4); line-height: 1.48; }
+@media (min-width: 640px) {
+  #fragen .faq { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gutter); row-gap: var(--s-3); }
+  #fragen .faq__item { padding: var(--s-2) 0; border-bottom: 0; }
+  #fragen .faq__item h3 { font-size: 17px; margin-bottom: var(--s-1); }
+  #fragen .faq__item p { font-size: 15px; line-height: 1.45; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  main > .section { --padt: 96px; --padb: 48px; }
+  main > .section .section-head { margin-bottom: var(--s-4); }
+  .section-head h2 { font-size: clamp(28px, 3vw, 38px); }
+  .section-head p { font-size: 15px; }
+  .text { gap: var(--s-2); font-size: 14.5px; }
+  .text p, .text li { line-height: 1.42; }
+  .folgeschritte { gap: var(--s-2); }
+  .folge-werte li { padding-block: 4px; }
+  .folge-werte .rows__name, .folge-werte .rows__value { font-size: 14px; }
+  .zahlen { font-size: 13px; }
+  .zahlen th, .zahlen td { padding: 4px 8px 4px 0; }
+  #fragen .faq { row-gap: var(--s-2); }
+  #fragen .faq__item { padding: 2px 0; }
+  #fragen .faq__item h3 { font-size: 15px; margin-bottom: 2px; }
+  #fragen .faq__item p { font-size: 13.5px; line-height: 1.38; }
+  .quellen { font-size: 13px; }
+  .quellen li { padding-bottom: 4px; line-height: 1.32; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .szenen-bild { min-height: 240px; }
+  #fragen .faq__item h3 { font-size: 16px; }
+  #fragen .faq__item p { font-size: 14.5px; line-height: 1.4; }
+  .quellen { font-size: 15px; }
+  .quellen li { padding-bottom: 12px; line-height: 1.48; }
+}
+@media (max-width: 639px) {
+  .hero--photo { --photo: 36svh; --hgap: 20px; }
+  .hero--photo .hero__text > * + * { margin-top: var(--s-3); }
+  .hero--photo .hero__text > .btn-row { margin-top: var(--s-4); }
+  .hero--photo .hero__lead { font-size: 16px; line-height: 1.42; }
+  #fragen .faq__item { padding: 8px 0; }
+  #fragen .faq__item h3 { font-size: 16px; margin-bottom: 4px; }
+  #fragen .faq__item p { font-size: 14.5px; line-height: 1.42; }
+  .quellen { columns: 1; font-size: 14.5px; }
+  .quellen a { display: inline-block; padding-block: 6px; }
+  .quellen li { padding-bottom: 8px; line-height: 1.42; }
+  .zahlen { font-size: 13px; }
+  .zahlen th, .zahlen td { padding: 7px 8px 7px 0; overflow-wrap: break-word; hyphens: auto; font-size: 12px; }
+  .zahlen .zahl { white-space: normal; }
+  .folge-werte li { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+  .folge-werte .rows__value { text-align: left; color: var(--muted); max-width: none; }
+  .szenen-bild { height: 220px; min-height: 220px; }
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Handy geht bei 20 Prozent aus? So altert ein Akku", "description": "Warum geht das Handy bei Kälte oder 20 Prozent aus? Lithium-Ionen-Akku einfach erklärt: Aufbau, Laden bis 80 Prozent, Alterung und aufgeblähter Akku.", "inLanguage": "de", "mainEntityOfPage": "https://dasinnerederdinge.de/handy-geht-bei-20-prozent-aus.html", "image": "https://dasinnerederdinge.de/img/f11-hero-1920.webp", "dateModified": "2027-01-01", "author": {"@type": "Person", "name": "Ronald Markworth"}, "publisher": {"@type": "Organization", "name": "Das Innere der Dinge", "url": "https://dasinnerederdinge.de/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://dasinnerederdinge.de/"}, {"@type": "ListItem", "position": 2, "name": "Handy und KI", "item": "https://dasinnerederdinge.de/handy-und-ki.html"}, {"@type": "ListItem", "position": 3, "name": "Handy-Akku", "item": "https://dasinnerederdinge.de/handy-geht-bei-20-prozent-aus.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Warum geht mein Handy bei 20 Prozent einfach aus?", "acceptedAnswer": {"@type": "Answer", "text": "Meist ist der Akku gealtert oder kalt. Dann fällt die Spannung bei hoher Last zu stark ab, etwa beim Fotografieren mit Blitz. Das Handy schaltet ab, obwohl noch Ladung da ist."}}, {"@type": "Question", "name": "Warum ist der Handy-Akku bei Kälte schneller leer?", "acceptedAnswer": {"@type": "Answer", "text": "In der Kälte wandert das Lithium langsamer, und der Akku gibt weniger her. Nach dem Aufwärmen ist die restliche Ladung wieder nutzbar."}}, {"@type": "Question", "name": "Geht ein Handy-Akku durch Kälte kaputt?", "acceptedAnswer": {"@type": "Answer", "text": "Kurzes Benutzen bei normalem Winterfrost schadet ihm kaum. Starke Kälte unter -20 °C kann ihn dauerhaft schwächen. Schädlich ist auch das Laden unter 0 °C, weil sich dabei metallisches Lithium absetzt."}}, {"@type": "Question", "name": "Sollte man das Handy nur bis 80 Prozent laden?", "acceptedAnswer": {"@type": "Answer", "text": "Im Alltag hilft es, denn ein hoher Ladestand lässt den Akku schneller altern. Vor einem langen Tag kannst du ruhig ganz aufladen."}}, {"@type": "Question", "name": "Darf das Handy über Nacht am Ladekabel bleiben?", "acceptedAnswer": {"@type": "Answer", "text": "Dem Akku schadet es mit optimiertem Laden wenig. Das Handy wartet dann oft bei 80 Prozent und lädt den Rest später. Das Umweltbundesamt rät aber, nicht im Schlaf zu laden. Wenn du es doch tust, leg das Handy frei auf eine harte Fläche, nie ins Bett oder unter ein Kissen."}}, {"@type": "Question", "name": "Ist Schnellladen schlecht für den Akku?", "acceptedAnswer": {"@type": "Answer", "text": "Nicht grundsätzlich. Bei niedrigem Ladestand und angenehmer Temperatur verträgt er viel Strom. Schlecht ist es, wenn er dabei heiß wird."}}, {"@type": "Question", "name": "Was tun, wenn der Handy-Akku aufgebläht ist?", "acceptedAnswer": {"@type": "Answer", "text": "Schalte das Handy aus und benutze es nicht mehr. Nicht laden, nicht drücken, nicht öffnen. Halte es von Brennbarem fern und bring es umgehend zum Wertstoffhof oder in ein Fachgeschäft. Raucht oder zischt der Akku, geh weg und ruf die 112."}}, {"@type": "Question", "name": "Wie lange hält ein Handy-Akku?", "acceptedAnswer": {"@type": "Answer", "text": "Ältere iPhones sollen nach 500 Ladezyklen noch 80 Prozent schaffen, ab dem iPhone 15 nach 1.000. Das gilt laut Apple unter idealen Bedingungen. Wie viele Jahre das sind, hängt von der Nutzung ab."}}]}]}</script>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js"><link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+</head>
+<body>
+<!-- type: product, kind other | Folge 11: Handy-Akku | YouTube: noch nicht online -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Zum Inhalt</a>
+    <a class="nav__logo" href="./"><img src="img/signet-96.png" alt="" width="36" height="36">Das Innere der Dinge</a>
+    <nav class="nav__links" aria-label="Hauptmenü">
+      <div class="nav__item"><a class="nav__link" href="rund-ums-auto.html">Rund ums Auto <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu"><div class="wrap grid"><a class="menu-card span-3" href="woher-kommt-benzin.html"><span class="t-card">Benzin</span><span class="t-small muted">Wie entsteht Benzin?</span></a><a class="menu-card span-3" href="wie-funktioniert-ein-benzinmotor.html"><span class="t-card">Benzinmotor</span><span class="t-small muted">Wie funktioniert ein Benzinmotor?</span></a><a class="menu-card span-3" href="wie-funktioniert-ein-automatikgetriebe.html"><span class="t-card">Automatikgetriebe</span><span class="t-small muted">Wie funktioniert ein Automatikgetriebe?</span></a></div></div></div><div class="nav__item"><a class="nav__link" href="rund-ums-haus.html">Rund ums Haus <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu"><div class="wrap grid"><a class="menu-card span-3" href="warum-wird-die-heizung-warm.html"><span class="t-card">Heizung</span><span class="t-small muted">Warum wird die Heizung warm?</span></a><a class="menu-card span-3" href="wie-funktioniert-eine-waermepumpe.html"><span class="t-card">Wärmepumpe</span><span class="t-small muted">Wie funktioniert eine Wärmepumpe?</span></a><a class="menu-card span-3" href="woher-kommt-das-leitungswasser.html"><span class="t-card">Leitungswasser</span><span class="t-small muted">Woher kommt unser Trinkwasser?</span></a><a class="menu-card span-3" href="wie-funktioniert-eine-klaeranlage.html"><span class="t-card">Toilette und Kläranlage</span><span class="t-small muted">Was passiert nach der Toilettenspülung?</span></a></div></div></div><div class="nav__item"><a class="nav__link" href="handy-und-ki.html">Handy und KI <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu"><div class="wrap grid"><a class="menu-card span-3" href="wie-funktioniert-ein-ki-chip.html"><span class="t-card">KI-Chip</span><span class="t-small muted">Wie funktioniert ein KI-Chip?</span></a><a class="menu-card span-3" href="handy-geht-bei-20-prozent-aus.html" aria-current="page"><span class="t-card">Handy-Akku</span><span class="t-small muted">Warum geht das Handy bei 20 Prozent aus?</span></a></div></div></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="https://www.youtube.com/@DasInnereDerDinge" target="_blank" rel="noopener">Kanal öffnen</a></div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menü"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+<main id="top">
+  <section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
+    <img class="hero__bg" src="img/f11-hero-1920.webp" srcset="img/f11-hero-960.webp 960w, img/f11-hero-1920.webp 1920w" sizes="(max-width: 639px) 170vw, 100vw" alt="Smartphone auf einem hellen Holztisch im Tageslicht" width="1920" height="1080" style="--ly-pos: 50% 50%; --ly-pos-phone: 50% 50%" fetchpriority="high" data-source="client" data-subject="f11-hero">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <nav class="krumen" aria-label="Brotkrumen"><ol><li><a href="./">Start</a></li><li><a href="handy-und-ki.html">Handy und KI</a></li><li aria-current="page">Handy-Akku</li></ol></nav>
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Folge 11 · 12 Minuten · Video: Ende Januar 2027</p>
+        <h1 id="hero-h">Warum geht das Handy bei 20 Prozent aus?</h1>
+        <p class="hero__lead">Der Akku ist dann nicht leer, er ist zu langsam. Kälte und Alter bremsen das Lithium darin. Braucht das Handy plötzlich viel Strom, bricht die Spannung ein und es schaltet ab.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="https://www.youtube.com/@DasInnereDerDinge" target="_blank" rel="noopener">Kanal öffnen<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="#weg">Ursachen lesen</a>
+        </div>
+      </div>
+    </div></div>
+  </section>
+  <section class="section ohne-bild ground-base" id="weg" aria-labelledby="weg-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="weg-h">Was hilft, wenn das Handy zu früh ausgeht</h2><p>Drei Dinge machen es wahrscheinlicher: wenig Ladung, Kälte und ein alter Akku.</p></div>
+      <div class="grid blockkarten"><div class="span-6 text"><ol class="folgeschritte"><li><span class="folgeschritte__nr">1.</span><span>Wärme das Handy langsam auf, zum Beispiel in der Innentasche. Danach läuft es oft ganz normal weiter.</span></li><li><span class="folgeschritte__nr">2.</span><span>Lade es erst, wenn es wieder Zimmertemperatur hat.</span></li><li><span class="folgeschritte__nr">3.</span><span>Sieh in den Einstellungen nach dem Zustand des Akkus. Viele Handys zeigen ihn an.</span></li><li><span class="folgeschritte__nr">4.</span><span>Passiert es auch im Warmen immer wieder, ist meist ein neuer Akku fällig.</span></li></ol></div><div class="span-6 text"><table class="zahlen"><caption class="sr-only">Was den Akku bremst</caption><thead><tr><th scope="col">Ursache</th><th scope="col">Was passiert</th><th scope="col">Geht es wieder weg?</th></tr></thead><tbody><tr><th scope="row">Kälte</th><td>Das Lithium wandert langsamer</td><td>Ja, beim Aufwärmen</td></tr><tr><th scope="row">Niedriger Ladestand</th><td>Die Spannung ist ohnehin niedrig</td><td>Ja, beim Laden</td></tr><tr><th scope="row">Alter</th><td>Der innere Widerstand steigt</td><td>Nein</td></tr></tbody></table></div></div>
+      
+    </div>
+  </section>
+  <section class="section ohne-bild ground-surface" id="aufbau" aria-labelledby="aufbau-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="aufbau-h">Wie ein Lithium-Ionen-Akku aufgebaut ist</h2><p>Im Akku gibt es keinen Tank. Darin liegen dünne Folien, eng gestapelt oder gewickelt.</p></div>
+      <div class="grid blockkarten"><div class="span-6 text"><ul class="rows rows--spec folge-werte"><li><span class="rows__name">Minuspol</span><span class="rows__value">Kupferfolie mit Graphit</span></li><li><span class="rows__name">Trennfolie (Separator)</span><span class="rows__value">Dünner Kunststoff voller Poren</span></li><li><span class="rows__name">Pluspol</span><span class="rows__value">Aluminiumfolie mit einer Lithiumverbindung</span></li><li><span class="rows__name">Elektrolyt</span><span class="rows__value">Flüssigkeit, durch die das Lithium wandert</span></li></ul></div><div class="span-6 text"><p>In einem üblichen Handyakku steckt nur gut ein Gramm Lithium. Das ist weniger, als ein Centstück wiegt. Der Weg von einem Pol zum anderen ist kürzer, als eine Postkarte dick ist.</p><p>E-Autos und Stromspeicher im Haus arbeiten nach demselben Prinzip, nur mit größeren oder viel mehr Zellen.</p></div></div>
+      
+    </div>
+  </section>
+  <section class="section ohne-bild ground-inverse" id="laden" aria-labelledby="laden-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="laden-h">Was beim Laden im Akku passiert</h2><p>Lithium und Elektronen wollen beide auf die andere Seite. Sie nehmen aber verschiedene Wege.</p></div>
+      <div class="grid blockkarten"><div class="span-6 text"><ol class="folgeschritte"><li><span class="folgeschritte__nr">1.</span><span>Am Pluspol löst sich ein Lithiumteilchen und gibt ein Elektron ab. Es heißt jetzt Ion.</span></li><li><span class="folgeschritte__nr">2.</span><span>Das Ion wandert innen durch die Poren der Trennfolie.</span></li><li><span class="folgeschritte__nr">3.</span><span>Das Elektron läuft außen herum durch das Ladegerät.</span></li><li><span class="folgeschritte__nr">4.</span><span>Im Graphit treffen sie sich wieder: Li⁺ + e⁻ + 6 C → LiC₆.</span></li></ol></div><div class="span-6 text"><p>Beim Benutzen läuft alles rückwärts. Die Elektronen nehmen dann den Umweg durch dein Handy und lassen den Bildschirm leuchten.</p><p>Beide Wege hängen zusammen. Stockt es innen, kommt auch außen kein Strom an.</p></div></div>
+      
+    </div>
+  </section>
+  <section class="section statement" id="merksatz" data-moment="word-highlight" aria-label="Kernaussage der Folge">
+    <div class="wrap"><p class="mo-wh__text">Dein Akku war nicht leer. Er war nur <strong>zu langsam</strong>.</p></div>
+  </section>
+  <section class="section ohne-bild ground-surface" id="achtzig" aria-labelledby="achtzig-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="achtzig-h">Warum man den Akku nur bis 80 Prozent laden soll</h2><p>Ein voller Akku altert schneller. Das letzte Stück dauert außerdem am längsten.</p></div>
+      <div class="grid blockkarten"><div class="span-6 text"><p>Am Anfang findet das Lithium im Graphit leicht einen Platz. Je voller es wird, desto länger sucht es, wie die letzten Fahrgäste im Bus. Das Ladegerät hält dann die Spannung fest, und der Strom wird immer kleiner.</p><p>Viele Handys können beim Laden über Nacht bei 80 Prozent warten und den Rest erst kurz vor dem Aufstehen laden. Das schont den Akku. Sicherer ist es trotzdem, tagsüber zu laden, wenn jemand in der Nähe ist.</p></div><div class="span-6 text"><p>Schnellladen ist in Ordnung, solange der Akku ziemlich leer und nicht kalt ist. Ungünstig wird es, wenn das Handy dabei heiß wird. Hitze lässt jeden Akku schneller altern.</p><p>Brauchst du unterwegs die volle Ladung, lade ruhig bis 100 Prozent. Es geht darum, den Akku nicht ständig voll und warm liegen zu lassen.</p></div></div>
+      
+    </div>
+  </section>
+  <section class="section ohne-bild ground-base" id="kaelte" aria-labelledby="kaelte-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="kaelte-h">Handy-Akku bei Kälte: Benutzen ja, laden nein</h2><p>Bei Frost gibt ein Akku weniger her. Bei normalem Winterfrost ist das nicht weiter schlimm. Laden solltest du ihn aber erst im Warmen.</p></div>
+      <div class="grid blockkarten"><div class="span-6 text"><p>Kälte macht das Lithium träge. Wird der Akku wieder warm, ist auch die restliche Ladung wieder nutzbar.</p><p>Beim Laden unter 0 °C kommt das Lithium nicht schnell genug in den Graphit hinein. Es setzt sich davor als Metall ab, und ein Teil davon ist für immer verloren.</p></div><div class="span-6 text"><p>Im schlimmsten Fall wachsen daraus feine Nadeln durch die Trennfolie, und es gibt einen Kurzschluss. Deshalb verweigern viele Handys bei Frost das Laden.</p><p>Trage das Handy im Winter nah am Körper. In der Außentasche kühlt es viel schneller aus.</p></div></div>
+      
+    </div>
+  </section>
+  <section class="section ohne-bild ground-surface" id="alterung" aria-labelledby="alterung-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="alterung-h">Warum ein Akku mit der Zeit schwächer wird</h2><p>Das Lithium verschwindet nicht. Ein Teil davon sitzt nur fest und wandert nicht mehr mit.</p></div>
+      <div class="grid blockkarten"><div class="span-6 text"><p>Auf dem Graphit liegt eine Schutzschicht, viel dünner als ein Haar. Sie entsteht schon beim ersten Laden in der Fabrik und bindet dabei rund ein Zehntel des Lithiums.</p><p>Bei jedem Laden dehnt sich der Graphit etwas aus. Die Schicht bekommt Risse, und dort wächst sie nach. Mit den Jahren kommt das Lithium schwerer hindurch. Auch der Pluspol altert.</p></div><div class="span-6 text"><ul class="rows rows--spec folge-werte"><li><span class="rows__name">iPhone bis Modell 14, Auslegung</span><span class="rows__value">80 Prozent nach 500 Ladezyklen</span></li><li><span class="rows__name">iPhone ab Modell 15, Auslegung</span><span class="rows__value">80 Prozent nach 1.000 Ladezyklen</span></li><li><span class="rows__name">Was schneller altern lässt</span><span class="rows__value">Hitze und dauerhaft voller Ladestand</span></li><li><span class="rows__name">Was die Schicht nützt</span><span class="rows__value">Sie bremst den weiteren Zerfall im Akku</span></li></ul></div></div>
+      
+    </div>
+  </section>
+  <section class="section ohne-bild ground-base" id="anzeige" aria-labelledby="anzeige-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="anzeige-h">Warum die Prozentanzeige nicht schuld ist</h2><p>Das Handy kann nicht in den Akku hineinsehen. Es führt Buch.</p></div>
+      <div class="grid blockkarten"><div class="span-6 text"><p>Ein kleiner Chip misst, wie viel Strom hinein- und herausfließt. In ruhigen Momenten vergleicht er das mit der Spannung.</p><p>100 Prozent heißt: so viel, wie dieser Akku heute noch schafft. Bei einem alten Akku ist das weniger als am ersten Tag.</p></div><div class="span-6 text"><p>Und 0 Prozent heißt nicht ganz leer. Das Handy behält eine Reserve, damit es ordentlich herunterfahren kann.</p><p>Neben der Ladung braucht es aber auch genug Spannung. Fällt sie unter eine Grenze, geht das Handy aus, egal welche Zahl gerade dasteht.</p></div></div>
+      
+    </div>
+  </section>
+  <section class="section ohne-bild ground-surface" id="entsorgen" aria-labelledby="entsorgen-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="entsorgen-h">Aufgeblähter Akku und alte Handys: Was tun?</h2><p>Ein dicker Akku gehört nicht mehr ans Ladekabel. In seinem Inneren ist ein Teil der Flüssigkeit zu Gas geworden.</p></div>
+      <div class="grid blockkarten"><div class="span-6 text"><ol class="folgeschritte"><li><span class="folgeschritte__nr">1.</span><span>Handy ausschalten, nicht mehr benutzen und nicht mehr laden. Nicht daraufdrücken.</span></li><li><span class="folgeschritte__nr">2.</span><span>Den Akku nie selbst öffnen. Ein beschädigter Akku kann in Brand geraten.</span></li><li><span class="folgeschritte__nr">3.</span><span>Bis dahin weit weg von allem aufbewahren, was brennen kann. Dann umgehend zum Wertstoffhof oder in ein Fachgeschäft bringen und dort sagen, dass der Akku aufgebläht ist. Nie in den Hausmüll werfen.</span></li></ol></div><div class="span-6 text"><p>In deutschen Haushalten liegen rund 167 Millionen ungenutzte Handys. Im Recycling werden Akkus entladen und zerkleinert. Säure löst Kobalt, Nickel und Lithium heraus.</p><p>Bis Ende 2031 müssen Betriebe in der EU mindestens 80 Prozent des Lithiums zurückgewinnen, das bei ihnen ankommt.</p></div></div>
+      <p class="weiter-link"><a class="link" href="wie-funktioniert-ein-ki-chip.html">Mehr aus dem Handy: Wie funktioniert ein KI-Chip?</a></p>
+    </div>
+  </section>
+  <section class="section" id="fragen" aria-labelledby="fragen-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="fragen-h">Häufige Fragen: Handy-Akku</h2></div>
+      <div class="faq"><div class="faq__item"><h3>Warum geht mein Handy bei 20 Prozent einfach aus?</h3><p>Meist ist der Akku gealtert oder kalt. Dann fällt die Spannung bei hoher Last zu stark ab, etwa beim Fotografieren mit Blitz. Das Handy schaltet ab, obwohl noch Ladung da ist.</p></div><div class="faq__item"><h3>Warum ist der Handy-Akku bei Kälte schneller leer?</h3><p>In der Kälte wandert das Lithium langsamer, und der Akku gibt weniger her. Nach dem Aufwärmen ist die restliche Ladung wieder nutzbar.</p></div><div class="faq__item"><h3>Geht ein Handy-Akku durch Kälte kaputt?</h3><p>Kurzes Benutzen bei normalem Winterfrost schadet ihm kaum. Starke Kälte unter -20 °C kann ihn dauerhaft schwächen. Schädlich ist auch das Laden unter 0 °C, weil sich dabei metallisches Lithium absetzt.</p></div><div class="faq__item"><h3>Sollte man das Handy nur bis 80 Prozent laden?</h3><p>Im Alltag hilft es, denn ein hoher Ladestand lässt den Akku schneller altern. Vor einem langen Tag kannst du ruhig ganz aufladen.</p></div><div class="faq__item"><h3>Darf das Handy über Nacht am Ladekabel bleiben?</h3><p>Dem Akku schadet es mit optimiertem Laden wenig. Das Handy wartet dann oft bei 80 Prozent und lädt den Rest später. Das Umweltbundesamt rät aber, nicht im Schlaf zu laden. Wenn du es doch tust, leg das Handy frei auf eine harte Fläche, nie ins Bett oder unter ein Kissen.</p></div><div class="faq__item"><h3>Ist Schnellladen schlecht für den Akku?</h3><p>Nicht grundsätzlich. Bei niedrigem Ladestand und angenehmer Temperatur verträgt er viel Strom. Schlecht ist es, wenn er dabei heiß wird.</p></div><div class="faq__item"><h3>Was tun, wenn der Handy-Akku aufgebläht ist?</h3><p>Schalte das Handy aus und benutze es nicht mehr. Nicht laden, nicht drücken, nicht öffnen. Halte es von Brennbarem fern und bring es umgehend zum Wertstoffhof oder in ein Fachgeschäft. Raucht oder zischt der Akku, geh weg und ruf die 112.</p></div><div class="faq__item"><h3>Wie lange hält ein Handy-Akku?</h3><p>Ältere iPhones sollen nach 500 Ladezyklen noch 80 Prozent schaffen, ab dem iPhone 15 nach 1.000. Das gilt laut Apple unter idealen Bedingungen. Wie viele Jahre das sind, hängt von der Nutzung ab.</p></div></div>
+    </div>
+  </section>
+  <section class="section frei" id="quellen" aria-labelledby="quellen-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="quellen-h">Quellen und Stand der Zahlen</h2><p>Stand: 01.01.2027. Alle Fakten sind unabhängig gegen die genannten Quellen geprüft.</p></div>
+      <ul class="quellen"><li><a class="link" href="https://support.apple.com/en-us/101575" target="_blank" rel="noopener">Apple, Akku und Leistung des iPhone</a><br>Abschalten, Ladezyklen</li><li><a class="link" href="https://support.apple.com/en-us/118431" target="_blank" rel="noopener">Apple, iPhone bei Kälte und Wärme</a><br>Verhalten bei Kälte</li><li><a class="link" href="https://support.apple.com/en-us/108055" target="_blank" rel="noopener">Apple, Optimiertes Laden</a><br>Pause bei 80 Prozent</li><li><a class="link" href="https://www.batteryuniversity.com/article/bu-205-types-of-lithium-ion/" target="_blank" rel="noopener">Battery University, BU-205</a><br>Aufbau der Akkus</li><li><a class="link" href="https://www.batteryuniversity.com/article/bu-409-charging-lithium-ion/" target="_blank" rel="noopener">Battery University, BU-409</a><br>Ablauf beim Laden</li><li><a class="link" href="https://www.batteryuniversity.com/article/bu-410-charging-at-high-and-low-temperatures/" target="_blank" rel="noopener">Battery University, BU-410</a><br>Laden bei Frost</li><li><a class="link" href="https://www.batteryuniversity.com/article/bu-808-how-to-prolong-lithium-based-batteries/" target="_blank" rel="noopener">Battery University, BU-808</a><br>Hitze und hoher Ladestand</li><li><a class="link" href="https://www.energy.gov/science/doe-explainsbatteries" target="_blank" rel="noopener">US-Energieministerium, Batteries</a><br>Wege von Ionen und Elektronen</li><li><a class="link" href="https://www6.slac.stanford.edu/news/2024-08-29-researchers-discover-surprising-way-jump-start-battery-performance" target="_blank" rel="noopener">SLAC und Stanford, 2024</a><br>Erstes Laden in der Fabrik</li><li><a class="link" href="https://iopscience.iop.org/article/10.1149/2.1691712jes" target="_blank" rel="noopener">Louli u. a., Journal of The Electrochemical Society 2017</a><br>Graphit dehnt sich aus</li><li><a class="link" href="https://www.ti.com/document-viewer/lit/html/SLUAAR3/GUID-A2925D16-0D74-4A83-84C4-15BB9D365F4D" target="_blank" rel="noopener">Texas Instruments, Ladezustand messen</a><br>Prozentanzeige</li><li><a class="link" href="https://www.osti.gov/pages/servlets/purl/1370834" target="_blank" rel="noopener">Teng u. a. 2015</a><br>Gas im Akku</li><li><a class="link" href="https://www.isi.fraunhofer.de/de/blog/themen/batterie-update/recycling-lithium-ionen-batterien-europa-kapazitaeten-bedarf-akteure-markt-analyse.html" target="_blank" rel="noopener">Fraunhofer ISI, Recycling</a><br>Ablauf des Recyclings</li><li><a class="link" href="https://faolex.fao.org/docs/pdf/eur223915.pdf" target="_blank" rel="noopener">Verordnung (EU) 2023/1542</a><br>80 Prozent Lithium bis Ende 2031</li><li><a class="link" href="https://www.bitkom.org/Presse/Presseinformation/Deutsche-horten-167-Millionen-Alt-Handys" target="_blank" rel="noopener">Bitkom, 15. April 2026</a><br>Ungenutzte Handys</li><li><a class="link" href="https://www.umweltbundesamt.de/umwelttipps-fuer-den-alltag/elektrogeraete/lithium-batterien-akkus" target="_blank" rel="noopener">Umweltbundesamt, Lithium-Batterien und Akkus</a><br>Sicher laden, aufgeblähter Akku, Kälte</li><li><a class="link" href="https://qnovo.com/inner-sanctum-of-a-battery-fast-charging/" target="_blank" rel="noopener">Qnovo, Inner sanctum of a battery</a><br>Kupfer- und Aluminiumfolie</li></ul>
+    </div>
+  </section>
+  <section class="section frei ground-surface" id="mehr" aria-labelledby="mehr-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="mehr-h">Weitere Folgen</h2><p><a class="link" href="handy-und-ki.html">Handy und KI einfach erklärt</a></p></div>
+      <div class="folgengrid folgengrid--2"><a class="tile folge__karte " href="wie-funktioniert-ein-ki-chip.html"><div class="tile__media"><img class="frame__img" src="img/f9-hero-1920.webp" srcset="img/f9-hero-960.webp 960w, img/f9-hero-1920.webp 1920w" sizes="(min-width: 1024px) 720px, 92vw" alt="Geöffneter KI-Chip auf seiner Platine mit hellgrün leuchtenden und einigen dunklen Rechenblöcken" width="1920" height="1080" loading="lazy" data-source="client" data-subject="f9-hero"></div><div class="folge__text"><span class="folge__meta">Folge 9 · 14 Minuten · Video: 8. Januar 2027</span><h3 class="t-card">Wie funktioniert ein KI-Chip?</h3><p>80 Milliarden Schalter auf einer Briefmarke, gebaut aus Quarz, Licht und Spiegeln.</p></div></a><a class="tile folge__karte " href="woher-kommt-benzin.html"><div class="tile__media"><img class="frame__img" src="img/f1-tanklager-1280.webp" srcset="img/f1-tanklager-640.webp 640w, img/f1-tanklager-1280.webp 1280w" sizes="(min-width: 1024px) 720px, 92vw" alt="Beladearme mit orangem Kraftstoff in einem Tanklager vor einem Tanklaster" width="1280" height="720" loading="lazy" data-source="client" data-subject="f1-tanklager"></div><div class="folge__text"><span class="folge__meta">Folge 1 · 14 Minuten · jetzt auf YouTube</span><h3 class="t-card">Wie entsteht Benzin?</h3><p>Von der Zapfpistole über Raffinerie und Pipeline bis ins Ölfeld unter der Nordsee.</p></div></a></div>
+    </div>
+  </section>
+</main>
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Neue Folgen kostenlos auf YouTube</h2><p class="t-lead">Abonniere den Kanal, dann verpasst du keine.</p></div>
+        <a class="btn btn--primary" href="https://www.youtube.com/@DasInnereDerDinge" target="_blank" rel="noopener">Kanal öffnen<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">Das Innere der Dinge</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-3 stack-4"><p class="footer__lede">Eine deutsche 3D-Wissensserie von Ronald Markworth auf <a class="link" href="https://www.youtube.com/@DasInnereDerDinge" target="_blank" rel="noopener">YouTube (@DasInnereDerDinge)</a>.</p></div>
+        <div class="span-2 footer__col"><h3><a href="rund-ums-auto.html">Rund ums Auto</a></h3><ul><li><a href="woher-kommt-benzin.html">Benzin</a></li><li><a href="wie-funktioniert-ein-benzinmotor.html">Benzinmotor</a></li><li><a href="wie-funktioniert-ein-automatikgetriebe.html">Automatikgetriebe</a></li></ul></div><div class="span-2 footer__col"><h3><a href="rund-ums-haus.html">Rund ums Haus</a></h3><ul><li><a href="warum-wird-die-heizung-warm.html">Heizung</a></li><li><a href="wie-funktioniert-eine-waermepumpe.html">Wärmepumpe</a></li><li><a href="woher-kommt-das-leitungswasser.html">Leitungswasser</a></li><li><a href="wie-funktioniert-eine-klaeranlage.html">Toilette und Kläranlage</a></li></ul></div><div class="span-2 footer__col"><h3><a href="handy-und-ki.html">Handy und KI</a></h3><ul><li><a href="wie-funktioniert-ein-ki-chip.html">KI-Chip</a></li><li><a href="handy-geht-bei-20-prozent-aus.html">Handy-Akku</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Rechtliches</h3><ul><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul></div>
+      </div>
+      <div class="footer__legal"><span>&copy; 2027 Ronald Markworth</span><span>Bilder in 3D gebaut, Stimme digital erzeugt</span></div>
+    </div>
+  </div>
+</footer>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script src="mail.js"></script>
+</body>
+</html>

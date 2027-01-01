@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="de" data-type="product" data-radius="soft" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wie funktioniert ein KI-Chip? Aufbau und Herstellung in 3D</title>
+<meta name="description" content="Wie funktioniert ein KI-Chip und wie wird er hergestellt? Transistor, Nanometer, Reinstsilizium, EUV-Lithografie und Prüfung einfach erklärt, mit Quellen.">
+<meta name="site-kind" content="other"><meta name="page-type" content="product">
+<meta property="og:type" content="article"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="Das Innere der Dinge">
+<meta property="og:url" content="https://dasinnerederdinge.de/wie-funktioniert-ein-ki-chip.html">
+<meta property="og:title" content="Wie funktioniert ein KI-Chip? Aufbau und Herstellung in 3D">
+<meta property="og:description" content="Wie funktioniert ein KI-Chip und wie wird er hergestellt? Transistor, Nanometer, Reinstsilizium, EUV-Lithografie und Prüfung einfach erklärt, mit Quellen.">
+<meta property="og:image" content="https://dasinnerederdinge.de/img/f9-hero-share.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#023f4a">
+<link rel="canonical" href="https://dasinnerederdinge.de/wie-funktioniert-ein-ki-chip.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+@font-face { font-family: "Archivo"; src: url("fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --p-bg: #f1efe6; --p-surface: #e4e2d8; --p-ink: #15252a; --p-muted: #4c5b60;
+  --p-accent: #035a67; --p-accent-ink: #ffffff; --p-action: #035a67; --p-action-ink: #ffffff;
+  --p-inv-bg: #023f4a; --p-inv-surface: #0b4d59; --p-inv-ink: #f1efe6; --p-inv-muted: #b9cbcc;
+  --p-inv-accent: #fdc73b; --p-inv-accent-ink: #15252a; --p-inv-action: #fdc73b; --p-inv-action-ink: #15252a;
+  --font-display: "Archivo", "Franklin Gothic Medium", Arial, sans-serif; --font-text: "Archivo", Arial, sans-serif;
+  --display-weight: 700; --display-tracking: -0.022em; --display-tracking-xl: -0.03em; --ly-scale: .86;
+}
+/* Seiten-CSS: Signalgelb für Hauptknopf, Signet, Bildgrößen, 320px-Sicherheit */
+.btn--primary { --action: #fdc73b; --action-ink: #15252a; }
+.btn--primary:focus-visible { outline: 2px solid #15252a !important; outline-offset: 2px !important; box-shadow: 0 0 0 2px #ffffff !important; }
+.nav__logo img { width: 36px; height: 36px; flex: none; }
+.nav__logo { white-space: nowrap; }
+@media (max-width: 380px) {
+  .nav__logo { font-size: 16px; gap: 8px; }
+  .nav__logo img { width: 28px; height: 28px; }
+}
+.tile__media { --tile-ratio: 16 / 10; }
+.tile__media > img { object-position: 50% 50%; }
+.statement .mo-wh__text { font-size: clamp(32px, 5.1vw, 74px); line-height: 1.12; max-width: none; }
+@media (max-width: 1023px) {
+  .hero--photo[data-box="none"][data-tone="dark"] { --ink: var(--p-ink); --muted: var(--p-muted); --line-strong: color-mix(in oklab, var(--p-ink) 30%, transparent); color: var(--p-ink); }
+  .hero--photo .btn--secondary { color: var(--p-ink) !important; }
+  .tile__media { --tile-ratio: 16 / 10; }
+  .statement .mo-wh__text { font-size: clamp(30px, 6vw, 72px); }
+}
+@media (max-width: 639px) {
+  .nav:not(.is-open) .nav__actions { display: none; }
+  .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: auto; }
+  main > .section > .wrap > .grid.fill { flex: 1 0 auto; }
+  main .grid.fill > .frame--fill { flex: 0 0 auto; height: 210px; min-height: 0; }
+  main #innenleben .grid.fill > .frame--fill { height: 270px; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .hero--photo { --photo: 48svh; }
+  .footer .closing__links .footer__col { grid-column: auto / span 6; }
+}
+/* Folgenkarten */
+.folgengrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-6) var(--gutter); }
+.folgengrid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.folgengrid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 1024px) { .folgengrid--start { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.folge__karte { display: flex; flex-direction: column; text-decoration: none; color: inherit; }
+.folge__text { display: grid; gap: var(--s-2); margin-top: var(--s-3); }
+.folge__text > * { margin: 0; }
+.folge__meta { font-size: var(--t-small); color: var(--muted); }
+@media (max-width: 1023px) {
+  .folgengrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); }
+}
+@media (max-width: 639px) {
+  .folgengrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+  .folge__text { margin-top: var(--s-2); gap: 4px; }
+  .folge__text h3 { font-size: 16px; line-height: 1.25; }
+  .folge__meta { font-size: 13px; }
+  .folge__text p:not(.folge__meta) { display: none; }
+}
+.paar-bilder { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); align-self: start; }
+.paar-bilder > .frame { aspect-ratio: 4 / 3; height: auto; min-height: 0; }
+.szenen-streifen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); margin-top: var(--s-6); }
+.szenen-streifen > .frame { aspect-ratio: 16 / 10; height: auto; min-height: 0; }
+@media (max-width: 1023px) { .szenen-streifen { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); } }
+.schritte { row-gap: var(--s-5); }
+.schritte h3 { margin-bottom: var(--s-2); }
+@media (min-width: 1024px) and (max-width: 1279px) { .closing .close__word { font-size: 9.2vw; } }
+main .stack-4 > ul.rows { margin-top: var(--s-5); }
+.close__word { font-size: clamp(28px, 9.7vw, 140px); white-space: nowrap; line-height: 1.15; }
+.footer__lede a.link { display: inline; }
+.footer__lede a.link::after { content: none; }
+.recht { max-width: 720px; }
+.recht h1 { font-size: var(--t-h2); line-height: 1.1; margin: 0 0 var(--s-6); hyphens: manual; }
+.recht h2 { font-size: 20px; line-height: 1.3; margin: var(--s-6) 0 var(--s-2); }
+.recht p { margin: 0 0 var(--s-3); line-height: 1.6; overflow-wrap: anywhere; }
+main > section.rechtstext { height: auto; min-height: 100svh; }
+/* Abschnitte, deren Inhalt die Höhe bestimmt (Karten in zwei Reihen) */
+main > section.frei { height: auto; min-height: 100svh; }
+@media (min-width: 1024px) { main > section.frei.zwei { min-height: 200svh; } }
+/* Videobild mit Abspielknopf */
+.videobild { position: relative; display: block; overflow: hidden; border-radius: var(--r-lg); aspect-ratio: 16 / 9; background: var(--surface); }
+.videobild__img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform var(--dur) var(--ease); }
+.videobild:hover .videobild__img, .videobild:focus-visible .videobild__img { transform: scale(1.02); }
+.play { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: #fdc73b; display: grid; place-items: center; }
+.play svg { width: 34px; height: 34px; fill: #15252a; margin-left: 4px; }
+/* Krümelpfad */
+.krumen ol { display: flex; flex-wrap: wrap; gap: 0 var(--s-2); list-style: none; margin: 0; padding: 0; font-size: var(--t-small); }
+.krumen li { display: flex; align-items: center; gap: var(--s-2); min-height: 44px; }
+.krumen li + li::before { content: ">"; color: var(--muted); }
+.krumen a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; }
+.krumen [aria-current] { color: var(--muted); }
+.hero__text > .krumen + * { margin-top: 0; }
+.footer .footer__col h3 { display: flex; align-items: center; min-height: 44px; margin-top: 0; }
+@media (max-width: 1023px) { .folgengrid--start > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
+/* Startbild: auf schmalen Querformaten mehr dunkle Fläche links, damit der Text nicht ins Bild läuft */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .hero__bg[src*="held"] { --ly-pos: 12% 50% !important; }
+  .hero__bg[src*="held"] ~ .wrap .hero__text { max-width: 320px; }
+  .hero__bg[src*="held"] ~ .wrap h1 { font-size: 38px; }
+}
+@media (min-width: 1280px) and (max-width: 1439px) { .hero__bg[src*="held"] ~ .wrap .hero__text { max-width: 390px; } }
+.statement > .wrap { display: flex; flex-direction: column; justify-content: center; }
+.footer .footer__col h3 a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (min-width: 640px) and (max-width: 1023px) { .footer .closing__links .grid > .span-3:first-child { grid-column: 1 / -1; } .footer .closing__links .footer__col { grid-column: auto / span 6; } }
+@media (max-width: 1023px) {
+  .folgengrid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer .footer__col li a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+@media (max-width: 639px) { .folgengrid--2, .folgengrid--3 { grid-template-columns: 1fr; } .folgengrid--3 .folge__text p, .folgengrid--2 .folge__text p { display: block; } }
+
+.hero--photo:not([data-box="none"]) .hero__text { max-width: 628px; }
+.hero--photo h1 { font-size: clamp(30px, 3.7vw, 54px); max-width: 16ch; }
+.hero__kicker { font-weight: 500; }
+.section-head h2 { overflow-wrap: break-word; hyphens: auto; }
+.section-head, .section-head > * { min-width: 0; max-width: 100%; }
+.blockkarten > div { min-width: 0; }
+@media (max-width: 359px) { .section-head h2 { font-size: 26px; } .blockkarten .zahlen th, .blockkarten .zahlen td { overflow-wrap: anywhere; font-size: 11px; } }
+.grid > * { min-width: 0; }
+.zahlen { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: var(--t-small); }
+.zahlen th, .zahlen td { text-align: left; vertical-align: top; padding: var(--s-2) var(--s-3) var(--s-2) 0; border-bottom: 1px solid var(--line); line-height: 1.4; }
+.zahlen thead th { font-size: 13px; font-weight: 500; color: var(--muted); }
+.zahlen tbody th { font-weight: 500; }
+.zahlen .zahl { text-align: right; padding-right: 0; white-space: nowrap; }
+.zahlen .zahl + .zahl { padding-left: var(--s-3); }
+.text > * { margin: 0; }
+.text { display: grid; gap: var(--s-4); align-content: start; }
+.text p, .text li { line-height: 1.5; }
+.folgeschritte { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
+.folgeschritte li { display: grid; grid-template-columns: 24px 1fr; column-gap: var(--s-2); align-items: baseline; }
+.folgeschritte__nr { font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+.folge-werte { margin: 0; }
+.folge-werte li { padding-block: var(--s-2); gap: var(--s-3); }
+.folge-werte .rows__name { font-size: 15px; }
+.folge-werte .rows__value { font-size: 15px; text-align: right; white-space: normal; min-width: 0; }
+.weiter-link { margin-top: var(--s-2); }
+/* Videoabschnitt mit Kapiteln */
+.kapitel { list-style: none; margin: 0; padding: 0; }
+.kapitel li { border-bottom: 1px solid var(--line); }
+.kapitel a { display: grid; grid-template-columns: 52px 1fr; gap: var(--s-2); align-items: center; min-height: 44px; padding-block: 4px; font-size: 15px; line-height: 1.35; }
+.kapitel a:hover span:last-child { text-decoration: underline; text-underline-offset: 3px; }
+.kapitel__zeit { color: var(--muted); font-variant-numeric: tabular-nums; }
+.video-knopf { margin-top: var(--s-4); }
+/* Abschnitte ohne Bild: die Blöcke als Karten über die volle Breite */
+main > section.ohne-bild { height: auto; min-height: 100svh; }
+main > section.ohne-bild > .wrap > .grid.blockkarten { flex: 0 0 auto; }
+.blockkarten > div { display: flex; flex-direction: column; gap: var(--s-5); background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); padding: clamp(20px, 2.4vw, 40px); }
+.blockkarten .text, .blockkarten { font-size: var(--t-lead); }
+.blockkarten p { margin: 0; line-height: 1.55; }
+.blockkarten .folgeschritte, .blockkarten .folge-werte { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-4); }
+.blockkarten .folge-werte .rows__name, .blockkarten .folge-werte .rows__value { font-size: 17px; }
+.blockkarten .folge-werte li { border-bottom: 1px solid var(--line); }
+.blockkarten .zahlen { font-size: 16px; height: 100%; }
+.blockkarten .folgeschritte li { grid-template-columns: 40px 1fr; position: relative; flex: 1 0 auto; align-content: start; }
+.blockkarten .folgeschritte__nr { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 14px; }
+.blockkarten .folgeschritte li:not(:last-child)::after { content: ""; position: absolute; left: 15px; top: 36px; bottom: -12px; width: 2px; background: var(--line-strong); }
+.blockkarten + .weiter-link { margin-top: var(--s-5); }
+@media (max-width: 1023px) { .blockkarten > div { grid-column: 1 / -1; } }
+@media (max-width: 639px) {
+  .blockkarten, .blockkarten .text { font-size: 16px; }
+  .blockkarten .zahlen { font-size: 14px; }
+  .blockkarten .folge-werte .rows__name, .blockkarten .folge-werte .rows__value { font-size: 15px; }
+}
+.weiter-link a { display: inline-flex; align-items: center; min-height: 44px; }
+/* Vier unterschiedliche Bildcontainer, jeweils hoechstens 2x pro Seite */
+.szenen-bild { min-height: 280px; }
+.bildbox { position: relative; overflow: hidden; border-radius: var(--r-lg); background: var(--surface); aspect-ratio: 16 / 9; }
+.bildbox > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bildkarte { display: block; overflow: hidden; border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--surface); aspect-ratio: 4 / 3; }
+.bildkarte > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bildtafel { position: relative; overflow: hidden; border-radius: var(--r-md); background: var(--p-inv-surface); aspect-ratio: 16 / 10; }
+.bildtafel > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.quellen { columns: 2; column-gap: var(--gutter); padding: 0; margin: 0; list-style: none; font-size: 15px; }
+.quellen li { break-inside: avoid; padding: 0 0 var(--s-4); line-height: 1.48; }
+@media (min-width: 640px) {
+  #fragen .faq { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gutter); row-gap: var(--s-3); }
+  #fragen .faq__item { padding: var(--s-2) 0; border-bottom: 0; }
+  #fragen .faq__item h3 { font-size: 17px; margin-bottom: var(--s-1); }
+  #fragen .faq__item p { font-size: 15px; line-height: 1.45; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  main > .section { --padt: 96px; --padb: 48px; }
+  main > .section .section-head { margin-bottom: var(--s-4); }
+  .section-head h2 { font-size: clamp(28px, 3vw, 38px); }
+  .section-head p { font-size: 15px; }
+  .text { gap: var(--s-2); font-size: 14.5px; }
+  .text p, .text li { line-height: 1.42; }
+  .folgeschritte { gap: var(--s-2); }
+  .folge-werte li { padding-block: 4px; }
+  .folge-werte .rows__name, .folge-werte .rows__value { font-size: 14px; }
+  .zahlen { font-size: 13px; }
+  .zahlen th, .zahlen td { padding: 4px 8px 4px 0; }
+  #fragen .faq { row-gap: var(--s-2); }
+  #fragen .faq__item { padding: 2px 0; }
+  #fragen .faq__item h3 { font-size: 15px; margin-bottom: 2px; }
+  #fragen .faq__item p { font-size: 13.5px; line-height: 1.38; }
+  .quellen { font-size: 13px; }
+  .quellen li { padding-bottom: 4px; line-height: 1.32; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .szenen-bild { min-height: 240px; }
+  #fragen .faq__item h3 { font-size: 16px; }
+  #fragen .faq__item p { font-size: 14.5px; line-height: 1.4; }
+  .quellen { font-size: 15px; }
+  .quellen li { padding-bottom: 12px; line-height: 1.48; }
+}
+@media (max-width: 639px) {
+  .hero--photo { --photo: 36svh; --hgap: 20px; }
+  .hero--photo .hero__text > * + * { margin-top: var(--s-3); }
+  .hero--photo .hero__text > .btn-row { margin-top: var(--s-4); }
+  .hero--photo .hero__lead { font-size: 16px; line-height: 1.42; }
+  #fragen .faq__item { padding: 8px 0; }
+  #fragen .faq__item h3 { font-size: 16px; margin-bottom: 4px; }
+  #fragen .faq__item p { font-size: 14.5px; line-height: 1.42; }
+  .quellen { columns: 1; font-size: 14.5px; }
+  .quellen a { display: inline-block; padding-block: 6px; }
+  .quellen li { padding-bottom: 8px; line-height: 1.42; }
+  .zahlen { font-size: 13px; }
+  .zahlen th, .zahlen td { padding: 7px 8px 7px 0; overflow-wrap: break-word; hyphens: auto; font-size: 12px; }
+  .zahlen .zahl { white-space: normal; }
+  .folge-werte li { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+  .folge-werte .rows__value { text-align: left; color: var(--muted); max-width: none; }
+  .szenen-bild { height: 220px; min-height: 220px; }
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Wie funktioniert ein KI-Chip? Aufbau und Herstellung in 3D", "description": "Wie funktioniert ein KI-Chip und wie wird er hergestellt? Transistor, Nanometer, Reinstsilizium, EUV-Lithografie und Prüfung einfach erklärt, mit Quellen.", "inLanguage": "de", "mainEntityOfPage": "https://dasinnerederdinge.de/wie-funktioniert-ein-ki-chip.html", "image": "https://dasinnerederdinge.de/img/f9-hero-1920.webp", "dateModified": "2027-01-01", "author": {"@type": "Person", "name": "Ronald Markworth"}, "publisher": {"@type": "Organization", "name": "Das Innere der Dinge", "url": "https://dasinnerederdinge.de/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://dasinnerederdinge.de/"}, {"@type": "ListItem", "position": 2, "name": "Handy und KI", "item": "https://dasinnerederdinge.de/handy-und-ki.html"}, {"@type": "ListItem", "position": 3, "name": "KI-Chip", "item": "https://dasinnerederdinge.de/wie-funktioniert-ein-ki-chip.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie funktioniert ein KI-Chip einfach erklärt?", "acceptedAnswer": {"@type": "Answer", "text": "Ein KI-Chip wandelt deine Frage in Zahlen um und multipliziert sie mit den Zahlen des Sprachmodells. Tausende einfache Rechenkerne arbeiten dabei gleichzeitig. Aus jeder Runde kommt ein Wortstück der Antwort."}}, {"@type": "Question", "name": "Was ist der Unterschied zwischen KI-Chip und Prozessor?", "acceptedAnswer": {"@type": "Answer", "text": "Ein normaler Prozessor hat wenige, vielseitige Kerne für unterschiedliche Aufgaben. Ein KI-Chip hat tausende einfachere Kerne, die dieselbe Art Rechnung gleichzeitig erledigen."}}, {"@type": "Question", "name": "Wie werden Computerchips hergestellt?", "acceptedAnswer": {"@type": "Answer", "text": "Aus Quarz wird reines Silizium, daraus ein Kristall und daraus runde Scheiben. Auf die Scheiben zeichnet Licht das Muster. Dann wird geätzt und mit Kupfer gefüllt, Schicht für Schicht. Zum Schluss wird geprüft und zersägt."}}, {"@type": "Question", "name": "Wie lange dauert die Herstellung eines Chips?", "acceptedAnswer": {"@type": "Answer", "text": "Moderne Chips brauchen rund 80 bis 100 Tage in der Fabrik. Die Zahl der Arbeitsschritte schwankt je nach Quelle, oft sind es mehr als tausend."}}, {"@type": "Question", "name": "Was bedeutet 2 Nanometer bei einem Chip?", "acceptedAnswer": {"@type": "Answer", "text": "Das ist der Name einer Chip-Generation und keine Länge. Der Abstand von einem Transistor-Tor zum nächsten liegt auch dort bei rund 50 Nanometern."}}, {"@type": "Question", "name": "Was kostet ein KI-Chip?", "acceptedAnswer": {"@type": "Answer", "text": "Für einen NVIDIA H100 nennen Marktberichte rund 25.000 bis 40.000 US-Dollar, je nach Ausführung und mit Speicher. Einen offiziellen Listenpreis gibt es nicht."}}, {"@type": "Question", "name": "Warum sind Wafer rund?", "acceptedAnswer": {"@type": "Answer", "text": "Der Siliziumkristall wird drehend aus der Schmelze gezogen und wächst dabei als runde Säule. Die Scheiben werden quer davon abgeschnitten."}}, {"@type": "Question", "name": "Was ist EUV-Lithografie?", "acceptedAnswer": {"@type": "Answer", "text": "Ein Belichtungsverfahren mit Licht von 13,5 Nanometern Wellenlänge. Es zeichnet die feinsten Lagen eines Chips. Weil Luft und Glas dieses Licht verschlucken, arbeitet die Anlage im Vakuum mit Spiegeln."}}]}]}</script>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js"><link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+</head>
+<body>
+<!-- type: product, kind other | Folge 9: KI-Chip | YouTube: noch nicht online -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Zum Inhalt</a>
+    <a class="nav__logo" href="./"><img src="img/signet-96.png" alt="" width="36" height="36">Das Innere der Dinge</a>
+    <nav class="nav__links" aria-label="Hauptmenü">
+      <div class="nav__item"><a class="nav__link" href="rund-ums-auto.html">Rund ums Auto <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu"><div class="wrap grid"><a class="menu-card span-3" href="woher-kommt-benzin.html"><span class="t-card">Benzin</span><span class="t-small muted">Wie entsteht Benzin?</span></a><a class="menu-card span-3" href="wie-funktioniert-ein-benzinmotor.html"><span class="t-card">Benzinmotor</span><span class="t-small muted">Wie funktioniert ein Benzinmotor?</span></a><a class="menu-card span-3" href="wie-funktioniert-ein-automatikgetriebe.html"><span class="t-card">Automatikgetriebe</span><span class="t-small muted">Wie funktioniert ein Automatikgetriebe?</span></a></div></div></div><div class="nav__item"><a class="nav__link" href="rund-ums-haus.html">Rund ums Haus <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu"><div class="wrap grid"><a class="menu-card span-3" href="warum-wird-die-heizung-warm.html"><span class="t-card">Heizung</span><span class="t-small muted">Warum wird die Heizung warm?</span></a><a class="menu-card span-3" href="wie-funktioniert-eine-waermepumpe.html"><span class="t-card">Wärmepumpe</span><span class="t-small muted">Wie funktioniert eine Wärmepumpe?</span></a><a class="menu-card span-3" href="woher-kommt-das-leitungswasser.html"><span class="t-card">Leitungswasser</span><span class="t-small muted">Woher kommt unser Trinkwasser?</span></a><a class="menu-card span-3" href="wie-funktioniert-eine-klaeranlage.html"><span class="t-card">Toilette und Kläranlage</span><span class="t-small muted">Was passiert nach der Toilettenspülung?</span></a></div></div></div><div class="nav__item"><a class="nav__link" href="handy-und-ki.html">Handy und KI <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu"><div class="wrap grid"><a class="menu-card span-3" href="wie-funktioniert-ein-ki-chip.html" aria-current="page"><span class="t-card">KI-Chip</span><span class="t-small muted">Wie funktioniert ein KI-Chip?</span></a><a class="menu-card span-3" href="handy-geht-bei-20-prozent-aus.html"><span class="t-card">Handy-Akku</span><span class="t-small muted">Warum geht das Handy bei 20 Prozent aus?</span></a></div></div></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="https://www.youtube.com/@DasInnereDerDinge" target="_blank" rel="noopener">Kanal öffnen</a></div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menü"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+<main id="top">
+  <section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
+    <img class="hero__bg" src="img/f9-hero-1920.webp" srcset="img/f9-hero-960.webp 960w, img/f9-hero-1920.webp 1920w" sizes="(max-width: 639px) 170vw, 100vw" alt="Geöffneter KI-Chip auf seiner Platine mit hellgrün leuchtenden und einigen dunklen Rechenblöcken" width="1920" height="1080" style="--ly-pos: 60% 50%; --ly-pos-phone: 50% 50%" fetchpriority="high" data-source="client" data-subject="f9-hero">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <nav class="krumen" aria-label="Brotkrumen"><ol><li><a href="./">Start</a></li><li><a href="handy-und-ki.html">Handy und KI</a></li><li aria-current="page">KI-Chip</li></ol></nav>
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Folge 9 · 14 Minuten · Video: 8. Januar 2027</p>
+        <h1 id="hero-h">Wie funktioniert ein KI-Chip?</h1>
+        <p class="hero__lead">Er multipliziert und addiert, tausendfach zur selben Zeit. Dafür sitzen rund 80 Milliarden Schalter auf einer Fläche wie eine Briefmarke. So rechnet der Chip, und so wird er aus Quarz hergestellt.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="https://www.youtube.com/@DasInnereDerDinge" target="_blank" rel="noopener">Kanal öffnen<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="#weg">Weg zum Chip lesen</a>
+        </div>
+      </div>
+    </div></div>
+  </section>
+  <section class="section" id="weg" aria-labelledby="weg-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="weg-h">Vom Quarz zum KI-Chip in sieben Schritten</h2><p>Ein moderner Chip ist rund drei Monate in der Fabrik. Oft sind es mehr als tausend einzelne Arbeitsschritte.</p></div>
+      <div class="grid grid--top fill">
+        <div class="span-5 text"><ul class="rows rows--spec folge-werte"><li><span class="rows__name">1. Quarz</span><span class="rows__value">Saubere, feste Brocken statt Strandsand.</span></li><li><span class="rows__name">2. Ofen</span><span class="rows__value">Kohlenstoff löst bei rund 2.000 °C den Sauerstoff.</span></li><li><span class="rows__name">3. Reinigung</span><span class="rows__value">Höchstens etwa ein störendes Atom auf eine Milliarde.</span></li><li><span class="rows__name">4. Kristall</span><span class="rows__value">Aus der Schmelze wächst eine einzige runde Säule.</span></li><li><span class="rows__name">5. Scheibe</span><span class="rows__value">Wafer mit 300 Millimetern Durchmesser, spiegelglatt.</span></li><li><span class="rows__name">6. Belichtung</span><span class="rows__value">Licht zeichnet das Muster, Schicht für Schicht.</span></li><li><span class="rows__name">7. Prüfung</span><span class="rows__value">Feine Nadeln testen jeden Chip noch auf der Scheibe.</span></li></ul></div>
+        <div class="frame frame--photo frame--fill span-6 start-7 szenen-bild"><img class="frame__img" src="img/f9-quarz-1280.webp" srcset="img/f9-quarz-640.webp 640w, img/f9-quarz-1280.webp 1280w" sizes="(min-width: 1024px) 860px, 130vw" alt="Heller Quarzbrocken neben einem Häufchen Sand" width="1280" height="720" loading="lazy" data-source="client" data-subject="f9-quarz"></div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="rechnen" aria-labelledby="rechnen-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="rechnen-h">So rechnet ein KI-Chip an deiner Frage</h2><p>Der Chip versteht keine Wörter. Für ihn besteht deine Frage aus Zahlen, und mit denen kann er sehr gut umgehen.</p></div>
+      <div class="grid grid--top">
+        <div class="span-5 text"><ol class="folgeschritte"><li><span class="folgeschritte__nr">1.</span><span>Jedes Wortstück der Frage bekommt eine Nummer. Fachleute nennen so ein Stück Token.</span></li><li><span class="folgeschritte__nr">2.</span><span>Zu jeder Nummer gehört eine lange Zahlenreihe. Sie wird mit den Zahlen des Sprachmodells multipliziert, viele Milliarden Mal.</span></li><li><span class="folgeschritte__nr">3.</span><span>Heraus kommt ein Wortstück der Antwort. Dann beginnt die Rechnung für das nächste.</span></li></ol><p>Ein gewöhnlicher Prozessor hat wenige, sehr vielseitige Kerne. Der KI-Chip hat tausende einfachere, die gleichzeitig arbeiten. Deshalb ist er bei dieser Aufgabe schneller, obwohl der einzelne Kern weniger kann.</p><p>Direkt neben dem Chip sitzen gestapelte Speicher, kurz HBM. Sie liefern die Zahlen schnell genug nach.</p></div>
+        <figure class="bildbox span-6 start-7"><img class="frame__img" src="img/f9-bloecke-1280.webp" srcset="img/f9-bloecke-640.webp 640w, img/f9-bloecke-1280.webp 1280w" sizes="(min-width: 1024px) 860px, 130vw" alt="Rechenblöcke eines KI-Chips aus der Nähe, über die hellen Felder laufen weiße Signale" width="1280" height="720" loading="lazy" data-source="client" data-subject="f9-bloecke"></figure>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="transistor" aria-labelledby="transistor-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="transistor-h">Was ein Transistor macht</h2><p>Ein Transistor ist ein Schalter ohne bewegliche Teile. Er lässt Strom durch oder sperrt ihn.</p></div>
+      <div class="grid grid--top">
+        <div class="span-5 text"><p>In der Mitte liegt ein schmaler Steg aus Silizium. Quer darüber greift das Tor, auf Englisch Gate, und umfasst ihn von drei Seiten. Liegt am Tor eine Spannung an, strömen Elektronen durch den Steg, und der Schalter steht auf eins. Ohne Spannung ist er zu und steht auf null.</p><p>Einer allein rechnet nichts. Schaltet man zwei hintereinander, fließt nur Strom, wenn beide auf eins stehen. Aus solchen Schaltungen entstehen Gatter und aus sehr vielen Gattern die Rechenkerne.</p><ul class="rows rows--spec folge-werte"><li><span class="rows__name">Transistoren im Beispielchip (NVIDIA H100)</span><span class="rows__value">rund 80 Milliarden</span></li><li><span class="rows__name">Fläche</span><span class="rows__value">814 mm², etwa eine Briefmarke</span></li><li><span class="rows__name">Transistoren im Handy-Chip</span><span class="rows__value">rund 15 bis über 20 Milliarden</span></li></ul></div>
+        <figure class="bildkarte span-6 start-7"><img class="frame__img" src="img/f9-transistor-1280.webp" srcset="img/f9-transistor-640.webp 640w, img/f9-transistor-1280.webp 1280w" sizes="(min-width: 1024px) 860px, 130vw" alt="Schnitt durch einen Transistor, das grüne Tor umfasst den schmalen Steg von drei Seiten" width="1280" height="720" loading="lazy" data-source="client" data-subject="f9-transistor"></figure>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="nanometer" aria-labelledby="nanometer-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="nanometer-h">Was 2 Nanometer und 3 Nanometer bedeuten</h2><p>In der Werbung klingt es nach einer Länge. Die Zahl ist aber seit Jahrzehnten nur der Name einer Chip-Generation.</p></div>
+      <div class="grid grid--top">
+        <div class="span-5 text"><p>Von einem Tor zum nächsten sind es auch bei den neuesten Chips rund 50 Nanometer. Früher stand die Zahl für eine echte Länge am Schalter, in den 1990er Jahren liefen Name und Maß auseinander.</p><table class="zahlen"><caption class="sr-only">Größenvergleich in Nanometern</caption><thead><tr><th scope="col">Was</th><th scope="col" class="zahl">Größe</th></tr></thead><tbody><tr><th scope="row">Haar</th><td class="zahl">50.000 bis 70.000 nm</td></tr><tr><th scope="row">Virus</th><td class="zahl">rund 100 nm</td></tr><tr><th scope="row">Abstand von Tor zu Tor</th><td class="zahl">rund 50 nm</td></tr><tr><th scope="row">Wellenlänge von EUV-Licht</th><td class="zahl">13,5 nm</td></tr></tbody></table></div>
+        <figure class="bildbox span-6 start-7"><img class="frame__img" src="img/f9-nanometer-1280.webp" srcset="img/f9-nanometer-640.webp 640w, img/f9-nanometer-1280.webp 1280w" sizes="(min-width: 1024px) 860px, 130vw" alt="Zwei Tore von Transistoren, dazwischen ein kleiner Maßstab mit der Aufschrift 2 nm" width="1280" height="720" loading="lazy" data-source="client" data-subject="f9-nanometer"></figure>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="silizium" aria-labelledby="silizium-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="silizium-h">Warum Chips aus Silizium und nicht aus Strandsand sind</h2><p>Quarz ist chemisch derselbe Stoff wie der meiste Sand, nämlich Siliziumdioxid (SiO₂). Für Chips nimmt man trotzdem saubere, feste Brocken.</p></div>
+      <div class="grid grid--top">
+        <div class="span-5 text"><p>Im Lichtbogenofen nimmt Kohlenstoff dem Quarz den Sauerstoff weg: SiO₂ + 2 C → Si + 2 CO. Das Silizium ist danach zu 98 bis 99 Prozent rein. Für Chips reicht das noch lange nicht.</p><p>Also wird es in eine Flüssigkeit verwandelt, mehrfach destilliert und wieder zu festem Silizium gemacht. Ein kleiner Impfkristall wird dann in die Schmelze getaucht und drehend nach oben gezogen. So wächst eine Säule, die ein einziger Kristall ist.</p><p>Weil die Säule rund ist, sind auch die Scheiben rund, die man davon absägt.</p></div>
+        <figure class="bildtafel span-6 start-7"><img class="frame__img" src="img/f9-kristall-1280.webp" srcset="img/f9-kristall-640.webp 640w, img/f9-kristall-1280.webp 1280w" sizes="(min-width: 1024px) 860px, 130vw" alt="Silizium-Einkristall wird an einem dünnen Impfkristall aus der glühenden Schmelze gezogen" width="1280" height="720" loading="lazy" data-source="client" data-subject="f9-kristall"></figure>
+      </div>
+    </div>
+  </section>
+  <section class="section statement" id="merksatz" data-moment="word-highlight" aria-label="Kernaussage der Folge">
+    <div class="wrap"><p class="mo-wh__text">Der Chip, der deine Frage beantwortet, war einmal <strong>ein Stein</strong>.</p></div>
+  </section>
+  <section class="section ground-inverse" id="euv" aria-labelledby="euv-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="euv-h">EUV-Lithografie: Spiegel statt Linsen</h2><p>Die feinsten Muster zeichnet extrem ultraviolettes Licht, kurz EUV. Glas und Luft verschlucken es. Deshalb läuft alles im Vakuum und über Spiegel.</p></div>
+      <div class="grid grid--top fill">
+        <div class="span-5 text"><p>Das Licht entsteht aus flüssigem Zinn. Rund 50.000 Tröpfchen fliegen in jeder Sekunde durch die Kammer, und jedes wird zweimal vom Laser getroffen. Der erste Schuss drückt es flach wie einen Pfannkuchen. Der zweite macht daraus ein Plasma von rund 200.000 °C, und das leuchtet.</p><ul class="rows rows--spec folge-werte"><li><span class="rows__name">Aufbau der Spiegel</span><span class="rows__value">rund 100 hauchdünne Schichten</span></li><li><span class="rows__name">Verlust je Spiegel</span><span class="rows__value">rund 30 Prozent des Lichts</span></li><li><span class="rows__name">Gewicht der Anlage</span><span class="rows__value">fast 200 Tonnen</span></li></ul></div>
+        <div class="frame frame--photo frame--fill span-6 start-7 szenen-bild"><img class="frame__img" src="img/f9-euv-1280.webp" srcset="img/f9-euv-640.webp 640w, img/f9-euv-1280.webp 1280w" sizes="(min-width: 1024px) 860px, 130vw" alt="Violett dargestellte EUV-Strahlen springen in der Belichtungsanlage von Spiegel zu Spiegel" width="1280" height="720" loading="lazy" data-source="client" data-subject="f9-euv"></div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="fehler" aria-labelledby="fehler-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="fehler-h">Warum viele große Chips einen Fehler haben</h2><p>Ein einziges Teilchen auf der Scheibe kann eine Leitung unterbrechen. Je größer der Chip ist, desto eher trifft es ihn.</p></div>
+      <div class="grid grid--top">
+        <div class="span-5 text"><p>Auf eine Scheibe passen rund 60 bis 70 Chips dieser Größe. Rechnet man mit einer üblichen Fehlerzahl, bleibt nur etwa jeder zweite ganz ohne Fehler.</p><p>Wegwerfen muss man die anderen nicht. Gebaut sind 144 Rechenblöcke, verkauft wird der Chip mit 132. Bis zu zwölf dürfen also ausfallen und werden dauerhaft abgeschaltet. Sind es weniger, gehen auch heile Blöcke mit aus, vor allem damit alle Chips eines Modells gleich viele haben.</p></div>
+        <figure class="bildkarte span-6 start-7"><img class="frame__img" src="img/f9-pruefung-1280.webp" srcset="img/f9-pruefung-640.webp 640w, img/f9-pruefung-1280.webp 1280w" sizes="(min-width: 1024px) 860px, 130vw" alt="Fertiger Chip auf der Scheibe bei der Prüfung, ein Rechenblock ist rot markiert" width="1280" height="720" loading="lazy" data-source="client" data-subject="f9-pruefung"></figure>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="strom" aria-labelledby="strom-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="strom-h">Wie viel Strom ein KI-Chip und eine KI-Frage brauchen</h2><p>Unser Beispielchip zieht bis zu 700 Watt. Auf jedem Quadratzentimeter entsteht rund zehnmal so viel Hitze wie auf einer voll aufgedrehten Herdplatte.</p></div>
+      <div class="grid grid--top">
+        <div class="span-5 text"><p>Darum sitzt im Betrieb immer ein Kühler auf dem Chip, oft eine Metallplatte, durch die Wasser fließt. Wird es trotzdem zu heiß, rechnet der Chip langsamer oder schaltet sich ab.</p><ul class="rows rows--spec folge-werte"><li><span class="rows__name">Mittlere Textfrage an Gemini, Messung von Google 2025</span><span class="rows__value">0,24 Wattstunden</span></li><li><span class="rows__name">Kurze Textfrage, Schätzung von Epoch AI 2025</span><span class="rows__value">rund 0,3 Wattstunden</span></li><li><span class="rows__name">Alle Rechenzentren weltweit 2025</span><span class="rows__value">rund 485 Terawattstunden</span></li></ul><p class="weiter-link"><a class="link" href="handy-geht-bei-20-prozent-aus.html">Mehr zu Handy und KI: So altert ein Lithium-Akku</a></p></div>
+        <figure class="bildtafel span-6 start-7"><img class="frame__img" src="img/f9-kuehlung-1280.webp" srcset="img/f9-kuehlung-640.webp 640w, img/f9-kuehlung-1280.webp 1280w" sizes="(min-width: 1024px) 860px, 130vw" alt="Platine eines KI-Chips mit abgehobener kupferner Kühlplatte" width="1280" height="720" loading="lazy" data-source="client" data-subject="f9-kuehlung"></figure>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="fragen" aria-labelledby="fragen-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="fragen-h">Häufige Fragen: KI-Chip</h2></div>
+      <div class="faq"><div class="faq__item"><h3>Wie funktioniert ein KI-Chip einfach erklärt?</h3><p>Ein KI-Chip wandelt deine Frage in Zahlen um und multipliziert sie mit den Zahlen des Sprachmodells. Tausende einfache Rechenkerne arbeiten dabei gleichzeitig. Aus jeder Runde kommt ein Wortstück der Antwort.</p></div><div class="faq__item"><h3>Was ist der Unterschied zwischen KI-Chip und Prozessor?</h3><p>Ein normaler Prozessor hat wenige, vielseitige Kerne für unterschiedliche Aufgaben. Ein KI-Chip hat tausende einfachere Kerne, die dieselbe Art Rechnung gleichzeitig erledigen.</p></div><div class="faq__item"><h3>Wie werden Computerchips hergestellt?</h3><p>Aus Quarz wird reines Silizium, daraus ein Kristall und daraus runde Scheiben. Auf die Scheiben zeichnet Licht das Muster. Dann wird geätzt und mit Kupfer gefüllt, Schicht für Schicht. Zum Schluss wird geprüft und zersägt.</p></div><div class="faq__item"><h3>Wie lange dauert die Herstellung eines Chips?</h3><p>Moderne Chips brauchen rund 80 bis 100 Tage in der Fabrik. Die Zahl der Arbeitsschritte schwankt je nach Quelle, oft sind es mehr als tausend.</p></div><div class="faq__item"><h3>Was bedeutet 2 Nanometer bei einem Chip?</h3><p>Das ist der Name einer Chip-Generation und keine Länge. Der Abstand von einem Transistor-Tor zum nächsten liegt auch dort bei rund 50 Nanometern.</p></div><div class="faq__item"><h3>Was kostet ein KI-Chip?</h3><p>Für einen NVIDIA H100 nennen Marktberichte rund 25.000 bis 40.000 US-Dollar, je nach Ausführung und mit Speicher. Einen offiziellen Listenpreis gibt es nicht.</p></div><div class="faq__item"><h3>Warum sind Wafer rund?</h3><p>Der Siliziumkristall wird drehend aus der Schmelze gezogen und wächst dabei als runde Säule. Die Scheiben werden quer davon abgeschnitten.</p></div><div class="faq__item"><h3>Was ist EUV-Lithografie?</h3><p>Ein Belichtungsverfahren mit Licht von 13,5 Nanometern Wellenlänge. Es zeichnet die feinsten Lagen eines Chips. Weil Luft und Glas dieses Licht verschlucken, arbeitet die Anlage im Vakuum mit Spiegeln.</p></div></div>
+    </div>
+  </section>
+  <section class="section frei" id="quellen" aria-labelledby="quellen-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="quellen-h">Quellen und Stand der Zahlen</h2><p>Stand: 01.01.2027. Alle Fakten sind unabhängig gegen die genannten Quellen geprüft.</p></div>
+      <ul class="quellen"><li><a class="link" href="https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/" target="_blank" rel="noopener">NVIDIA, Hopper Architecture In-Depth</a><br>Transistoren, Fläche, Rechenblöcke, Leistung</li><li><a class="link" href="https://www.together.ai/blog/nvidia-h100-price" target="_blank" rel="noopener">Together AI, NVIDIA H100 price</a><br>Marktpreise, kein Listenpreis</li><li><a class="link" href="https://www.3blue1brown.com/lessons/gpt" target="_blank" rel="noopener">3Blue1Brown, But what is a GPT?</a><br>Wortstücke, Zahlenreihen, Multiplikation</li><li><a class="link" href="https://epoch.ai/gradient-updates/how-much-energy-does-chatgpt-use" target="_blank" rel="noopener">Epoch AI, How much energy does ChatGPT use?</a><br>Strom je Textfrage</li><li><a class="link" href="https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference" target="_blank" rel="noopener">Google Cloud, Measuring the environmental impact of AI inference</a><br>Messung je Textfrage</li><li><a class="link" href="https://en.wikipedia.org/wiki/Fin_field-effect_transistor" target="_blank" rel="noopener">Wikipedia, Fin field-effect transistor</a><br>Steg und Tor im Transistor</li><li><a class="link" href="https://www.jakemp.com/knowledge-hub/understanding-the-3-nanometre-node-in-semiconductor-technology/" target="_blank" rel="noopener">J A Kemp, Understanding the 3-nanometre node</a><br>Nanometer-Namen und echte Abstände</li><li><a class="link" href="https://www.mdpi.com/2075-4701/11/4/670" target="_blank" rel="noopener">MDPI Metals, Quartz Raw Material for Silicon Production</a><br>Quarzbrocken und Ofen</li><li><a class="link" href="https://www.microchemicals.com/de/PRODUKTE/Produktinformationen/Wafer/Technische-Informationen/Vom-Quarzsand-zum-Reinst-Silizium/" target="_blank" rel="noopener">Microchemicals, Vom Quarzsand zum Reinst-Silizium</a><br>Reinigung des Siliziums</li><li><a class="link" href="https://en.wikipedia.org/wiki/Czochralski_method" target="_blank" rel="noopener">Wikipedia, Czochralski method</a><br>Kristallzucht</li><li><a class="link" href="https://www.asml.com/en/technology/lithography-principles/light-and-lasers" target="_blank" rel="noopener">ASML, Light and lasers</a><br>Zinntröpfchen und Laser</li><li><a class="link" href="https://www.zeiss.com/semiconductor-manufacturing-technology/smt-magazine/so-does-euv-lithography-work.html" target="_blank" rel="noopener">ZEISS, So funktioniert EUV-Lithographie</a><br>Plasma, Spiegel, Gewicht</li><li><a class="link" href="https://semiengineering.com/battling-fab-cycle-times" target="_blank" rel="noopener">Semiconductor Engineering, Battling Fab Cycle Times</a><br>Dauer der Fertigung</li><li><a class="link" href="https://cerebras.ai/blog/100x-defect-tolerance-how-cerebras-solved-the-yield-problem" target="_blank" rel="noopener">Cerebras, 100x Defect Tolerance</a><br>Fehler und abgeschaltete Blöcke</li><li><a class="link" href="https://patents.google.com/patent/US12449473B2/en" target="_blank" rel="noopener">NVIDIA, Patent US 12,449,473</a><br>Sperren defekter und heiler Teile</li><li><a class="link" href="https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary" target="_blank" rel="noopener">Internationale Energieagentur, Energy and AI</a><br>Strom aller Rechenzentren</li><li><a class="link" href="https://www.techpowerup.com/344025/apple-a19-pro-a19-die-size-analysis-indicates-9-10-smaller-than-a18-models" target="_blank" rel="noopener">TechPowerUp, Apple A19 Pro und A19</a><br>Chips im Handy</li><li><a class="link" href="https://www.epa.gov/pm-pollution/particulate-matter-pm-basics" target="_blank" rel="noopener">US-Umweltbehörde EPA, Particulate Matter Basics</a><br>Dicke eines Haars</li></ul>
+    </div>
+  </section>
+  <section class="section frei ground-surface" id="mehr" aria-labelledby="mehr-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="mehr-h">Weitere Folgen</h2><p><a class="link" href="handy-und-ki.html">Handy und KI einfach erklärt</a></p></div>
+      <div class="folgengrid folgengrid--2"><a class="tile folge__karte " href="handy-geht-bei-20-prozent-aus.html"><div class="tile__media"><img class="frame__img" src="img/f11-hero-1920.webp" srcset="img/f11-hero-960.webp 960w, img/f11-hero-1920.webp 1920w" sizes="(min-width: 1024px) 720px, 92vw" alt="Smartphone auf einem hellen Holztisch im Tageslicht" width="1920" height="1080" loading="lazy" data-source="client" data-subject="f11-hero"></div><div class="folge__text"><span class="folge__meta">Folge 11 · 12 Minuten · Video: Ende Januar 2027</span><h3 class="t-card">Warum geht das Handy bei 20 Prozent aus?</h3><p>Was im Lithium-Ionen-Akku bei Kälte, beim Laden und mit den Jahren passiert.</p></div></a><a class="tile folge__karte " href="woher-kommt-benzin.html"><div class="tile__media"><img class="frame__img" src="img/f1-tanklager-1280.webp" srcset="img/f1-tanklager-640.webp 640w, img/f1-tanklager-1280.webp 1280w" sizes="(min-width: 1024px) 720px, 92vw" alt="Beladearme mit orangem Kraftstoff in einem Tanklager vor einem Tanklaster" width="1280" height="720" loading="lazy" data-source="client" data-subject="f1-tanklager"></div><div class="folge__text"><span class="folge__meta">Folge 1 · 14 Minuten · jetzt auf YouTube</span><h3 class="t-card">Wie entsteht Benzin?</h3><p>Von der Zapfpistole über Raffinerie und Pipeline bis ins Ölfeld unter der Nordsee.</p></div></a></div>
+    </div>
+  </section>
+</main>
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Neue Folgen kostenlos auf YouTube</h2><p class="t-lead">Abonniere den Kanal, dann verpasst du keine.</p></div>
+        <a class="btn btn--primary" href="https://www.youtube.com/@DasInnereDerDinge" target="_blank" rel="noopener">Kanal öffnen<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">Das Innere der Dinge</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-3 stack-4"><p class="footer__lede">Eine deutsche 3D-Wissensserie von Ronald Markworth auf <a class="link" href="https://www.youtube.com/@DasInnereDerDinge" target="_blank" rel="noopener">YouTube (@DasInnereDerDinge)</a>.</p></div>
+        <div class="span-2 footer__col"><h3><a href="rund-ums-auto.html">Rund ums Auto</a></h3><ul><li><a href="woher-kommt-benzin.html">Benzin</a></li><li><a href="wie-funktioniert-ein-benzinmotor.html">Benzinmotor</a></li><li><a href="wie-funktioniert-ein-automatikgetriebe.html">Automatikgetriebe</a></li></ul></div><div class="span-2 footer__col"><h3><a href="rund-ums-haus.html">Rund ums Haus</a></h3><ul><li><a href="warum-wird-die-heizung-warm.html">Heizung</a></li><li><a href="wie-funktioniert-eine-waermepumpe.html">Wärmepumpe</a></li><li><a href="woher-kommt-das-leitungswasser.html">Leitungswasser</a></li><li><a href="wie-funktioniert-eine-klaeranlage.html">Toilette und Kläranlage</a></li></ul></div><div class="span-2 footer__col"><h3><a href="handy-und-ki.html">Handy und KI</a></h3><ul><li><a href="wie-funktioniert-ein-ki-chip.html">KI-Chip</a></li><li><a href="handy-geht-bei-20-prozent-aus.html">Handy-Akku</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Rechtliches</h3><ul><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul></div>
+      </div>
+      <div class="footer__legal"><span>&copy; 2027 Ronald Markworth</span><span>Bilder in 3D gebaut, Stimme digital erzeugt</span></div>
+    </div>
+  </div>
+</footer>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script src="mail.js"></script>
+</body>
+</html>

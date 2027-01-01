@@ -1,11 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://dasinnerederdinge.de/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://dasinnerederdinge.de/woher-kommt-benzin.html</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://dasinnerederdinge.de/warum-wird-die-heizung-warm.html</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://dasinnerederdinge.de/woher-kommt-das-leitungswasser.html</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://dasinnerederdinge.de/wie-funktioniert-ein-benzinmotor.html</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://dasinnerederdinge.de/wie-funktioniert-eine-waermepumpe.html</loc><lastmod>2026-12-28</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url><loc>https://dasinnerederdinge.de/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://dasinnerederdinge.de/rund-ums-auto.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://dasinnerederdinge.de/rund-ums-haus.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://dasinnerederdinge.de/handy-und-ki.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://dasinnerederdinge.de/woher-kommt-benzin.html</loc><lastmod>2027-01-01</lastmod><video:video><video:thumbnail_loc>https://dasinnerederdinge.de/img/f1-raffinerie-1280.webp</video:thumbnail_loc><video:title>Wie entsteht Benzin? 150 Millionen Jahre in 3D</video:title><video:description>Wie entsteht Benzin und wie wird es aus Rohöl hergestellt? Ölfeld, Raffinerie, Tanklager und Zapfpistole einfach erklärt. Mit 3D-Video und Quellen.</video:description><video:player_loc>https://www.youtube-nocookie.com/embed/iRDGQCA6i3U</video:player_loc><video:duration>829</video:duration><video:publication_date>2027-01-01T16:20:16+01:00</video:publication_date></video:video></url>
+  <url><loc>https://dasinnerederdinge.de/wie-funktioniert-ein-ki-chip.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://dasinnerederdinge.de/warum-wird-die-heizung-warm.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://dasinnerederdinge.de/wie-funktioniert-ein-benzinmotor.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://dasinnerederdinge.de/handy-geht-bei-20-prozent-aus.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://dasinnerederdinge.de/woher-kommt-das-leitungswasser.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://dasinnerederdinge.de/wie-funktioniert-eine-klaeranlage.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://dasinnerederdinge.de/wie-funktioniert-ein-automatikgetriebe.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://dasinnerederdinge.de/wie-funktioniert-eine-waermepumpe.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://dasinnerederdinge.de/impressum.html</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://dasinnerederdinge.de/datenschutz.html</loc><lastmod>2026-12-28</lastmod></url>
 </urlset>

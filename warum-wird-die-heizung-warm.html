@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Warum wird die Heizung warm? Thermostat, Heizkörper und Wärmepumpe erklärt</title>
-<meta name="description" content="Wie funktioniert eine Heizung? Thermostat-Stufen in Grad, Heizkörper, Ausdehnungsgefäß, gluckernde Rohre, Luft-Wärmepumpe bei Frost und Abtauen einfach erklärt.">
+<title>Warum wird die Heizung warm? Vom Thermostat zur Wärmepumpe</title>
+<meta name="description" content="Wie funktioniert eine Heizung? Thermostat-Stufen in Grad, Heizkörper, gluckernde Rohre und Wärmepumpe bei Frost einfach erklärt, mit Quellen.">
 <meta name="site-kind" content="other"><meta name="page-type" content="product">
 <meta property="og:type" content="article"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="Das Innere der Dinge">
 <meta property="og:url" content="https://dasinnerederdinge.de/warum-wird-die-heizung-warm.html">
-<meta property="og:title" content="Warum wird die Heizung warm? Thermostat, Heizkörper und Wärmepumpe erklärt">
-<meta property="og:description" content="Wie funktioniert eine Heizung? Thermostat-Stufen in Grad, Heizkörper, Ausdehnungsgefäß, gluckernde Rohre, Luft-Wärmepumpe bei Frost und Abtauen einfach erklärt.">
+<meta property="og:title" content="Warum wird die Heizung warm? Vom Thermostat zur Wärmepumpe">
+<meta property="og:description" content="Wie funktioniert eine Heizung? Thermostat-Stufen in Grad, Heizkörper, gluckernde Rohre und Wärmepumpe bei Frost einfach erklärt, mit Quellen.">
 <meta property="og:image" content="https://dasinnerederdinge.de/img/f2-hero-share.jpg">
 <meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -45,7 +45,7 @@
   .nav__logo { font-size: 16px; gap: 8px; }
   .nav__logo img { width: 28px; height: 28px; }
 }
-.tile__media { --tile-ratio: 1 / 1; }
+.tile__media { --tile-ratio: 16 / 10; }
 .tile__media > img { object-position: 50% 50%; }
 .statement .mo-wh__text { font-size: clamp(32px, 5.1vw, 74px); line-height: 1.12; max-width: none; }
 @media (max-width: 1023px) {
@@ -65,8 +65,11 @@
   .hero--photo { --photo: 48svh; }
   .footer .closing__links .footer__col { grid-column: auto / span 6; }
 }
-/* vier fertige Folgen auf der Startseite */
-.folgengrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); }
+/* Folgenkarten */
+.folgengrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-6) var(--gutter); }
+.folgengrid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.folgengrid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (min-width: 1024px) { .folgengrid--start { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .folge__karte { display: flex; flex-direction: column; text-decoration: none; color: inherit; }
 .folge__text { display: grid; gap: var(--s-2); margin-top: var(--s-3); }
 .folge__text > * { margin: 0; }
@@ -86,24 +89,59 @@
 .szenen-streifen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gutter); margin-top: var(--s-6); }
 .szenen-streifen > .frame { aspect-ratio: 16 / 10; height: auto; min-height: 0; }
 @media (max-width: 1023px) { .szenen-streifen { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); } }
-.wp-hinweis { margin-top: var(--s-6); padding: var(--s-4) var(--s-5); border-radius: var(--r-lg); background: var(--p-inv-bg); color: var(--p-inv-ink); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-4); }
-.wp-hinweis p { margin: 0; max-width: 56ch; color: var(--p-inv-muted); }
-.wp-hinweis strong { color: var(--p-inv-ink); display: block; font-size: 18px; margin-bottom: 4px; }
 .schritte { row-gap: var(--s-5); }
 .schritte h3 { margin-bottom: var(--s-2); }
 @media (min-width: 1024px) and (max-width: 1279px) { .closing .close__word { font-size: 9.2vw; } }
 main .stack-4 > ul.rows { margin-top: var(--s-5); }
 .close__word { font-size: clamp(28px, 9.7vw, 140px); white-space: nowrap; line-height: 1.15; }
+.footer__lede a.link { display: inline; }
+.footer__lede a.link::after { content: none; }
 .recht { max-width: 720px; }
 .recht h1 { font-size: var(--t-h2); line-height: 1.1; margin: 0 0 var(--s-6); hyphens: manual; }
 .recht h2 { font-size: 20px; line-height: 1.3; margin: var(--s-6) 0 var(--s-2); }
 .recht p { margin: 0 0 var(--s-3); line-height: 1.6; overflow-wrap: anywhere; }
 main > section.rechtstext { height: auto; min-height: 100svh; }
+/* Abschnitte, deren Inhalt die Höhe bestimmt (Karten in zwei Reihen) */
+main > section.frei { height: auto; min-height: 100svh; }
+@media (min-width: 1024px) { main > section.frei.zwei { min-height: 200svh; } }
+/* Videobild mit Abspielknopf */
+.videobild { position: relative; display: block; overflow: hidden; border-radius: var(--r-lg); aspect-ratio: 16 / 9; background: var(--surface); }
+.videobild__img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform var(--dur) var(--ease); }
+.videobild:hover .videobild__img, .videobild:focus-visible .videobild__img { transform: scale(1.02); }
+.play { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: #fdc73b; display: grid; place-items: center; }
+.play svg { width: 34px; height: 34px; fill: #15252a; margin-left: 4px; }
+/* Krümelpfad */
+.krumen ol { display: flex; flex-wrap: wrap; gap: 0 var(--s-2); list-style: none; margin: 0; padding: 0; font-size: var(--t-small); }
+.krumen li { display: flex; align-items: center; gap: var(--s-2); min-height: 44px; }
+.krumen li + li::before { content: ">"; color: var(--muted); }
+.krumen a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; }
+.krumen [aria-current] { color: var(--muted); }
+.hero__text > .krumen + * { margin-top: 0; }
+.footer .footer__col h3 { display: flex; align-items: center; min-height: 44px; margin-top: 0; }
+@media (max-width: 1023px) { .folgengrid--start > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
+/* Startbild: auf schmalen Querformaten mehr dunkle Fläche links, damit der Text nicht ins Bild läuft */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .hero__bg[src*="held"] { --ly-pos: 12% 50% !important; }
+  .hero__bg[src*="held"] ~ .wrap .hero__text { max-width: 320px; }
+  .hero__bg[src*="held"] ~ .wrap h1 { font-size: 38px; }
+}
+@media (min-width: 1280px) and (max-width: 1439px) { .hero__bg[src*="held"] ~ .wrap .hero__text { max-width: 390px; } }
+.statement > .wrap { display: flex; flex-direction: column; justify-content: center; }
+.footer .footer__col h3 a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (min-width: 640px) and (max-width: 1023px) { .footer .closing__links .grid > .span-3:first-child { grid-column: 1 / -1; } .footer .closing__links .footer__col { grid-column: auto / span 6; } }
+@media (max-width: 1023px) {
+  .folgengrid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer .footer__col li a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+@media (max-width: 639px) { .folgengrid--2, .folgengrid--3 { grid-template-columns: 1fr; } .folgengrid--3 .folge__text p, .folgengrid--2 .folge__text p { display: block; } }
 
 .hero--photo:not([data-box="none"]) .hero__text { max-width: 628px; }
-.hero--photo h1 { font-size: clamp(32px, 4.4vw, 60px); max-width: 16ch; }
+.hero--photo h1 { font-size: clamp(30px, 3.7vw, 54px); max-width: 16ch; }
 .hero__kicker { font-weight: 500; }
 .section-head h2 { overflow-wrap: break-word; hyphens: auto; }
+.section-head, .section-head > * { min-width: 0; max-width: 100%; }
+.blockkarten > div { min-width: 0; }
+@media (max-width: 359px) { .section-head h2 { font-size: 26px; } .blockkarten .zahlen th, .blockkarten .zahlen td { overflow-wrap: anywhere; font-size: 11px; } }
 .grid > * { min-width: 0; }
 .zahlen { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: var(--t-small); }
 .zahlen th, .zahlen td { text-align: left; vertical-align: top; padding: var(--s-2) var(--s-3) var(--s-2) 0; border-bottom: 1px solid var(--line); line-height: 1.4; }
@@ -120,8 +158,36 @@ main > section.rechtstext { height: auto; min-height: 100svh; }
 .folge-werte { margin: 0; }
 .folge-werte li { padding-block: var(--s-2); gap: var(--s-3); }
 .folge-werte .rows__name { font-size: 15px; }
-.folge-werte .rows__value { font-size: 15px; text-align: right; }
+.folge-werte .rows__value { font-size: 15px; text-align: right; white-space: normal; min-width: 0; }
 .weiter-link { margin-top: var(--s-2); }
+/* Videoabschnitt mit Kapiteln */
+.kapitel { list-style: none; margin: 0; padding: 0; }
+.kapitel li { border-bottom: 1px solid var(--line); }
+.kapitel a { display: grid; grid-template-columns: 52px 1fr; gap: var(--s-2); align-items: center; min-height: 44px; padding-block: 4px; font-size: 15px; line-height: 1.35; }
+.kapitel a:hover span:last-child { text-decoration: underline; text-underline-offset: 3px; }
+.kapitel__zeit { color: var(--muted); font-variant-numeric: tabular-nums; }
+.video-knopf { margin-top: var(--s-4); }
+/* Abschnitte ohne Bild: die Blöcke als Karten über die volle Breite */
+main > section.ohne-bild { height: auto; min-height: 100svh; }
+main > section.ohne-bild > .wrap > .grid.blockkarten { flex: 0 0 auto; }
+.blockkarten > div { display: flex; flex-direction: column; gap: var(--s-5); background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); padding: clamp(20px, 2.4vw, 40px); }
+.blockkarten .text, .blockkarten { font-size: var(--t-lead); }
+.blockkarten p { margin: 0; line-height: 1.55; }
+.blockkarten .folgeschritte, .blockkarten .folge-werte { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-4); }
+.blockkarten .folge-werte .rows__name, .blockkarten .folge-werte .rows__value { font-size: 17px; }
+.blockkarten .folge-werte li { border-bottom: 1px solid var(--line); }
+.blockkarten .zahlen { font-size: 16px; height: 100%; }
+.blockkarten .folgeschritte li { grid-template-columns: 40px 1fr; position: relative; flex: 1 0 auto; align-content: start; }
+.blockkarten .folgeschritte__nr { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 14px; }
+.blockkarten .folgeschritte li:not(:last-child)::after { content: ""; position: absolute; left: 15px; top: 36px; bottom: -12px; width: 2px; background: var(--line-strong); }
+.blockkarten + .weiter-link { margin-top: var(--s-5); }
+@media (max-width: 1023px) { .blockkarten > div { grid-column: 1 / -1; } }
+@media (max-width: 639px) {
+  .blockkarten, .blockkarten .text { font-size: 16px; }
+  .blockkarten .zahlen { font-size: 14px; }
+  .blockkarten .folge-werte .rows__name, .blockkarten .folge-werte .rows__value { font-size: 15px; }
+}
+.weiter-link a { display: inline-flex; align-items: center; min-height: 44px; }
 /* Vier unterschiedliche Bildcontainer, jeweils hoechstens 2x pro Seite */
 .szenen-bild { min-height: 280px; }
 .bildbox { position: relative; overflow: hidden; border-radius: var(--r-lg); background: var(--surface); aspect-ratio: 16 / 9; }
@@ -162,7 +228,7 @@ main > section.rechtstext { height: auto; min-height: 100svh; }
   #fragen .faq__item h3 { font-size: 16px; }
   #fragen .faq__item p { font-size: 14.5px; line-height: 1.4; }
   .quellen { font-size: 15px; }
-  .quellen li { padding-bottom: 14px; line-height: 1.5; }
+  .quellen li { padding-bottom: 12px; line-height: 1.48; }
 }
 @media (max-width: 639px) {
   .hero--photo { --photo: 36svh; --hgap: 20px; }
@@ -176,47 +242,45 @@ main > section.rechtstext { height: auto; min-height: 100svh; }
   .quellen a { display: inline-block; padding-block: 6px; }
   .quellen li { padding-bottom: 8px; line-height: 1.42; }
   .zahlen { font-size: 13px; }
-  .zahlen th, .zahlen td { padding: 7px 8px 7px 0; overflow-wrap: anywhere; hyphens: auto; }
+  .zahlen th, .zahlen td { padding: 7px 8px 7px 0; overflow-wrap: break-word; hyphens: auto; font-size: 12px; }
   .zahlen .zahl { white-space: normal; }
-  .folge-werte li { flex-direction: column; align-items: flex-start; gap: 2px; }
-  .folge-werte .rows__value { text-align: left; color: var(--muted); }
+  .folge-werte li { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+  .folge-werte .rows__value { text-align: left; color: var(--muted); max-width: none; }
   .szenen-bild { height: 220px; min-height: 220px; }
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Warum wird die Heizung warm? Thermostat, Heizkörper und Wärmepumpe erklärt", "description": "Wie funktioniert eine Heizung? Thermostat-Stufen in Grad, Heizkörper, Ausdehnungsgefäß, gluckernde Rohre, Luft-Wärmepumpe bei Frost und Abtauen einfach erklärt.", "inLanguage": "de", "mainEntityOfPage": "https://dasinnerederdinge.de/warum-wird-die-heizung-warm.html", "image": "https://dasinnerederdinge.de/img/f2-hero-1920.webp", "dateModified": "2026-12-28", "author": {"@type": "Person", "name": "Ronald Markworth"}, "publisher": {"@type": "Organization", "name": "Das Innere der Dinge", "url": "https://dasinnerederdinge.de/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Das Innere der Dinge", "item": "https://dasinnerederdinge.de/"}, {"@type": "ListItem", "position": 2, "name": "Warum die Heizung warm wird", "item": "https://dasinnerederdinge.de/warum-wird-die-heizung-warm.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Welche Stufe am Thermostat entspricht wie viel Grad?", "acceptedAnswer": {"@type": "Answer", "text": "Stufe 3 steht als Richtwert für etwa 20 Grad, jeder Schritt entspricht rund 4 Grad. Stufe 2 liegt bei etwa 16 Grad, Stufe 4 bei 24 Grad und Stufe 5 bei 28 Grad."}}, {"@type": "Question", "name": "Heizt die Heizung auf Stufe 5 schneller auf?", "acceptedAnswer": {"@type": "Answer", "text": "Am Anfang nicht. Im kalten Zimmer steht das Ventil auf Stufe 3 und auf Stufe 5 vollständig offen. Stufe 3 regelt kurz vor 20 Grad ab, während Stufe 5 weiterheizt."}}, {"@type": "Question", "name": "Warum gluckert meine Heizung?", "acceptedAnswer": {"@type": "Answer", "text": "Meist hat sich Luft im Heizkörper gesammelt. Kommt die Luft nach dem Entlüften rasch wieder, steckt oft ein defektes Ausdehnungsgefäß oder zu niedriger Wasserdruck dahinter."}}, {"@type": "Question", "name": "Warum bleibt der Heizkörper oben kalt?", "acceptedAnswer": {"@type": "Answer", "text": "Luft steigt im Heizkörper nach oben und verdrängt das heiße Wasser. Nach dem Entlüften am kleinen Ventil strömt das Wasser wieder bis oben."}}, {"@type": "Question", "name": "Warum hängen Heizkörper meist unter dem Fenster?", "acceptedAnswer": {"@type": "Answer", "text": "An der Scheibe kühlt die Raumluft ab und sinkt nach unten. Die aufsteigende Warmluft des Heizkörpers mischt sich dort direkt mit der kalten Fallluft. In gut gedämmten Neubauten ist dieser Platz weniger wichtig."}}, {"@type": "Question", "name": "Funktioniert eine Luft-Wärmepumpe bei Minusgraden?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Das Kältemittel ist deutlich kälter als Frostluft und entzieht ihr weiter Wärme. Bei starkem Frost sinkt jedoch die Effizienz, weshalb das Gerät mehr Strom je Kilowattstunde Wärme braucht."}}, {"@type": "Question", "name": "Ist meine Wärmepumpe kaputt, wenn sie vereist und dampft?", "acceptedAnswer": {"@type": "Answer", "text": "In den meisten Fällen ist das der normale Abtauvorgang bei feuchtem Wetter um null Grad. Ein Fehler liegt erst vor, wenn das Eis nicht mehr wegtaut und weiter wächst."}}, {"@type": "Question", "name": "Wie viel Strom verbraucht eine Wärmepumpe im Jahr?", "acceptedAnswer": {"@type": "Answer", "text": "Übers Jahr benötigt eine Luft-Wärmepumpe rund ein Drittel der erzeugten Wärme als Strom: Für drei Kilowattstunden Wärme fällt etwa eine Kilowattstunde Strom an."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Warum wird die Heizung warm? Vom Thermostat zur Wärmepumpe", "description": "Wie funktioniert eine Heizung? Thermostat-Stufen in Grad, Heizkörper, gluckernde Rohre und Wärmepumpe bei Frost einfach erklärt, mit Quellen.", "inLanguage": "de", "mainEntityOfPage": "https://dasinnerederdinge.de/warum-wird-die-heizung-warm.html", "image": "https://dasinnerederdinge.de/img/f2-hero-1920.webp", "dateModified": "2027-01-01", "author": {"@type": "Person", "name": "Ronald Markworth"}, "publisher": {"@type": "Organization", "name": "Das Innere der Dinge", "url": "https://dasinnerederdinge.de/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://dasinnerederdinge.de/"}, {"@type": "ListItem", "position": 2, "name": "Rund ums Haus", "item": "https://dasinnerederdinge.de/rund-ums-haus.html"}, {"@type": "ListItem", "position": 3, "name": "Heizung", "item": "https://dasinnerederdinge.de/warum-wird-die-heizung-warm.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Welche Stufe am Thermostat entspricht wie viel Grad?", "acceptedAnswer": {"@type": "Answer", "text": "Stufe 3 steht als Richtwert für etwa 20 Grad, jeder Schritt entspricht rund 4 Grad. Stufe 2 liegt bei etwa 16 Grad, Stufe 4 bei 24 Grad und Stufe 5 bei 28 Grad."}}, {"@type": "Question", "name": "Heizt die Heizung auf Stufe 5 schneller auf?", "acceptedAnswer": {"@type": "Answer", "text": "Am Anfang nicht. Im kalten Zimmer steht das Ventil auf Stufe 3 und auf Stufe 5 vollständig offen. Stufe 3 regelt kurz vor 20 Grad ab, während Stufe 5 weiterheizt."}}, {"@type": "Question", "name": "Warum gluckert meine Heizung?", "acceptedAnswer": {"@type": "Answer", "text": "Meist hat sich Luft im Heizkörper gesammelt. Kommt die Luft nach dem Entlüften rasch wieder, steckt oft ein defektes Ausdehnungsgefäß oder zu niedriger Wasserdruck dahinter."}}, {"@type": "Question", "name": "Warum bleibt der Heizkörper oben kalt?", "acceptedAnswer": {"@type": "Answer", "text": "Luft steigt im Heizkörper nach oben und verdrängt das heiße Wasser. Nach dem Entlüften am kleinen Ventil strömt das Wasser wieder bis oben."}}, {"@type": "Question", "name": "Warum hängen Heizkörper meist unter dem Fenster?", "acceptedAnswer": {"@type": "Answer", "text": "An der Scheibe kühlt die Raumluft ab und sinkt nach unten. Die aufsteigende Warmluft des Heizkörpers mischt sich dort direkt mit der kalten Fallluft. In gut gedämmten Neubauten ist dieser Platz weniger wichtig."}}, {"@type": "Question", "name": "Funktioniert eine Luft-Wärmepumpe bei Minusgraden?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Das Kältemittel ist deutlich kälter als Frostluft und entzieht ihr weiter Wärme. Bei starkem Frost sinkt jedoch die Effizienz, weshalb das Gerät mehr Strom je Kilowattstunde Wärme braucht."}}, {"@type": "Question", "name": "Ist meine Wärmepumpe kaputt, wenn sie vereist und dampft?", "acceptedAnswer": {"@type": "Answer", "text": "In den meisten Fällen ist das der normale Abtauvorgang bei feuchtem Wetter um null Grad. Ein Fehler liegt erst vor, wenn das Eis nicht mehr wegtaut und weiter wächst."}}, {"@type": "Question", "name": "Wie viel Strom verbraucht eine Wärmepumpe im Jahr?", "acceptedAnswer": {"@type": "Answer", "text": "Übers Jahr benötigt eine Luft-Wärmepumpe rund ein Drittel der erzeugten Wärme als Strom: Für drei Kilowattstunden Wärme fällt etwa eine Kilowattstunde Strom an."}}]}]}</script>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js"><link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
 </head>
 <body>
-<!-- type: product, kind other | Folge 2: Heizung | YouTube: vorbereitet (@DasInnereDerDinge) -->
+<!-- type: product, kind other | Folge 2: Heizung | YouTube: noch nicht online -->
 <header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Zum Inhalt</a>
     <a class="nav__logo" href="./"><img src="img/signet-96.png" alt="" width="36" height="36">Das Innere der Dinge</a>
     <nav class="nav__links" aria-label="Hauptmenü">
-      <div class="nav__item"><a class="nav__link" href="./#folgen">Folgen <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav__menu"><div class="wrap grid">
-          <a class="menu-card span-3" href="woher-kommt-benzin.html"><span class="panel"><img class="frame__img" src="img/f1-raffinerie-1280.webp" sizes="300px" alt="" width="1280" height="720" loading="lazy" data-source="client" data-subject="f1-raffinerie"></span><span class="t-card">Benzin</span><span class="t-small muted">Woher kommt dein Benzin?</span></a><a class="menu-card span-3" href="warum-wird-die-heizung-warm.html" aria-current="page"><span class="panel"><img class="frame__img" src="img/f2-waermepumpe-1280.webp" sizes="300px" alt="" width="1280" height="720" loading="lazy" data-source="client" data-subject="f2-waermepumpe"></span><span class="t-card">Heizung</span><span class="t-small muted">Warum wird die Heizung warm?</span></a><a class="menu-card span-3" href="woher-kommt-das-leitungswasser.html"><span class="panel"><img class="frame__img" src="img/f3-pumpe-1280.webp" sizes="300px" alt="" width="1280" height="720" loading="lazy" data-source="client" data-subject="f3-pumpe"></span><span class="t-card">Leitungswasser</span><span class="t-small muted">Woher kommt dein Leitungswasser?</span></a><a class="menu-card span-3" href="wie-funktioniert-ein-benzinmotor.html"><span class="panel"><img class="frame__img" src="img/f4-block-1280.webp" sizes="300px" alt="" width="1280" height="720" loading="lazy" data-source="client" data-subject="f4-block"></span><span class="t-card">Benzinmotor</span><span class="t-small muted">Benzinmotor: Vom Tank zum Auspuff</span></a>
-        </div></div></div>
-      <div class="nav__item"><a class="nav__link" href="#weg">Stationen</a></div>
-      <div class="nav__item"><a class="nav__link" href="#fragen">Fragen</a></div>
-      <div class="nav__item"><a class="nav__link" href="#quellen">Quellen</a></div>
+      <div class="nav__item"><a class="nav__link" href="rund-ums-auto.html">Rund ums Auto <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu"><div class="wrap grid"><a class="menu-card span-3" href="woher-kommt-benzin.html"><span class="t-card">Benzin</span><span class="t-small muted">Wie entsteht Benzin?</span></a><a class="menu-card span-3" href="wie-funktioniert-ein-benzinmotor.html"><span class="t-card">Benzinmotor</span><span class="t-small muted">Wie funktioniert ein Benzinmotor?</span></a><a class="menu-card span-3" href="wie-funktioniert-ein-automatikgetriebe.html"><span class="t-card">Automatikgetriebe</span><span class="t-small muted">Wie funktioniert ein Automatikgetriebe?</span></a></div></div></div><div class="nav__item"><a class="nav__link" href="rund-ums-haus.html">Rund ums Haus <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu"><div class="wrap grid"><a class="menu-card span-3" href="warum-wird-die-heizung-warm.html" aria-current="page"><span class="t-card">Heizung</span><span class="t-small muted">Warum wird die Heizung warm?</span></a><a class="menu-card span-3" href="wie-funktioniert-eine-waermepumpe.html"><span class="t-card">Wärmepumpe</span><span class="t-small muted">Wie funktioniert eine Wärmepumpe?</span></a><a class="menu-card span-3" href="woher-kommt-das-leitungswasser.html"><span class="t-card">Leitungswasser</span><span class="t-small muted">Woher kommt unser Trinkwasser?</span></a><a class="menu-card span-3" href="wie-funktioniert-eine-klaeranlage.html"><span class="t-card">Toilette und Kläranlage</span><span class="t-small muted">Was passiert nach der Toilettenspülung?</span></a></div></div></div><div class="nav__item"><a class="nav__link" href="handy-und-ki.html">Handy und KI <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu"><div class="wrap grid"><a class="menu-card span-3" href="wie-funktioniert-ein-ki-chip.html"><span class="t-card">KI-Chip</span><span class="t-small muted">Wie funktioniert ein KI-Chip?</span></a><a class="menu-card span-3" href="handy-geht-bei-20-prozent-aus.html"><span class="t-card">Handy-Akku</span><span class="t-small muted">Warum geht das Handy bei 20 Prozent aus?</span></a></div></div></div>
     </nav>
-    <div class="nav__actions"><a class="btn btn--primary" href="https://www.youtube.com/@DasInnereDerDinge" target="_blank" rel="noopener">YouTube-Kanal öffnen</a></div>
+    <div class="nav__actions"><a class="btn btn--primary" href="https://www.youtube.com/@DasInnereDerDinge" target="_blank" rel="noopener">Kanal öffnen</a></div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menü"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
 </header>
 <main id="top">
   <section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
-    <img class="hero__bg" src="img/f2-hero-1920.webp" sizes="100vw" alt="Luft-Wärmepumpe mit zwei Ventilatoren vor einem Wohnhaus aus rotem Klinker" width="1920" height="1080" style="--ly-pos: 60% 45%; --ly-pos-phone: 50% 45%" fetchpriority="high" data-source="client" data-subject="f2-hero">
+    <img class="hero__bg" src="img/f2-hero-1920.webp" srcset="img/f2-hero-960.webp 960w, img/f2-hero-1920.webp 1920w" sizes="(max-width: 639px) 170vw, 100vw" alt="Luft-Wärmepumpe mit zwei Ventilatoren vor einem Wohnhaus aus rotem Klinker" width="1920" height="1080" style="--ly-pos: 60% 45%; --ly-pos-phone: 50% 45%" fetchpriority="high" data-source="client" data-subject="f2-hero">
     <div class="wrap"><div class="hero-text">
       <div class="hero__text">
-        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Folge 2 · 12 Minuten · bald auf YouTube</p>
+        <nav class="krumen" aria-label="Brotkrumen"><ol><li><a href="./">Start</a></li><li><a href="rund-ums-haus.html">Rund ums Haus</a></li><li aria-current="page">Heizung</li></ol></nav>
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Folge 2 · 12 Minuten · Video: 15. Januar 2027</p>
         <h1 id="hero-h">Warum die Heizung warm wird</h1>
-        <p class="hero__lead">Durch deine Heizkörper kreist rund 50 Grad warmes Wasser. Wie Thermostat, Plattenheizkörper, Ausdehnungsgefäß und eine Luft-Wärmepumpe selbst bei Minusgraden zusammenspielen, steht hier Station für Station.</p>
+        <p class="hero__lead">Durch deine Heizkörper kreist warmes Wasser, in unserem Beispiel mit rund 50 Grad. Wie Thermostat, Plattenheizkörper, Ausdehnungsgefäß und eine Luft-Wärmepumpe selbst bei Minusgraden zusammenspielen, steht hier Station für Station.</p>
         <div class="btn-row">
-          <a class="btn btn--primary" href="https://www.youtube.com/@DasInnereDerDinge" target="_blank" rel="noopener">YouTube-Kanal öffnen<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--primary" href="https://www.youtube.com/@DasInnereDerDinge" target="_blank" rel="noopener">Kanal öffnen<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
           <a class="btn btn--secondary" href="#weg">Weg des Heizwassers lesen</a>
         </div>
       </div>
@@ -227,7 +291,7 @@ main > section.rechtstext { height: auto; min-height: 100svh; }
       <div class="section-head"><h2 id="weg-h">Der Weg des Heizungswassers im Haus</h2><p>Sechs Stationen in einem geschlossenen Kreislauf mit Heizkörpern und Luft-Wärmepumpe. Bei einer Gasheizung ersetzen Brenner und Wärmetauscher die letzten zwei Schritte.</p></div>
       <div class="grid grid--top fill">
         <div class="span-5 text"><ul class="rows rows--spec folge-werte"><li><span class="rows__name">1. Thermostatventil</span><span class="rows__value">Regelt die Wassermenge nach der Raumtemperatur.</span></li><li><span class="rows__name">2. Heizkörper</span><span class="rows__value">Wasser kommt mit 50 °C an und heizt die Luft.</span></li><li><span class="rows__name">3. Umwälzpumpe</span><span class="rows__value">Schiebt das Wasser stetig durch alle Rohre.</span></li><li><span class="rows__name">4. Ausdehnungsgefäß</span><span class="rows__value">Fängt den Druckanstieg von warmem Wasser auf.</span></li><li><span class="rows__name">5. Rohr nach draußen</span><span class="rows__value">Rücklauf mit etwa 43 °C fließt zur Wärmepumpe.</span></li><li><span class="rows__name">6. Luft-Wärmepumpe</span><span class="rows__value">Hebt das Wasser wieder auf 50 °C Vorlauf an.</span></li></ul></div>
-        <div class="frame frame--photo frame--fill span-6 start-7 szenen-bild"><img class="frame__img" src="img/f2-weg-1280.webp" sizes="(min-width: 1024px) 628px, 92vw" alt="Blaupause eines Wohnhauses mit Heizkörpern, Vorlauf, Rücklauf und Wärmepumpe" width="1280" height="720" loading="lazy" data-source="client" data-subject="f2-weg"></div>
+        <div class="frame frame--photo frame--fill span-6 start-7 szenen-bild"><img class="frame__img" src="img/f2-weg-1280.webp" srcset="img/f2-weg-640.webp 640w, img/f2-weg-1280.webp 1280w" sizes="(min-width: 1024px) 860px, 130vw" alt="Blaupause eines Wohnhauses mit Heizkörpern, Vorlauf, Rücklauf und Wärmepumpe" width="1280" height="720" loading="lazy" data-source="client" data-subject="f2-weg"></div>
       </div>
     </div>
   </section>
@@ -236,7 +300,7 @@ main > section.rechtstext { height: auto; min-height: 100svh; }
       <div class="section-head"><h2 id="thermostat-h">Thermostat-Stufen und Mythos Stufe 5</h2><p>Wird das Zimmer auf Stufe 5 schneller warm? Am Anfang nicht. Im kalten Raum öffnet das Ventil auf Stufe 3 genauso weit wie auf Stufe 5.</p></div>
       <div class="grid grid--top">
         <div class="span-5 text"><p>Im Drehknopf sitzt eine gefaltete Metalldose mit Flüssigkeit oder Gas, bei manchen Köpfen mit Wachs. Wird es im Zimmer wärmer, dehnt sich die Füllung aus und drückt über einen Stift das Ventil zu. Strom braucht der Thermostatkopf dafür nicht.</p><p>Auf Stufe 3 schließt das Ventil bei etwa 20 Grad, auf Stufe 5 erst bei etwa 28 Grad. Hängt ein Vorhang vor dem Knopf, staut sich dort die Wärme, und die Heizung drosselt zu früh.</p><table class="zahlen"><caption class="sr-only">Thermostat-Stufen und Temperaturen im Zimmer</caption><thead><tr><th scope="col">Stufe am Thermostat</th><th scope="col" class="zahl">Richtwert im Raum</th></tr></thead><tbody><tr><th scope="row">Stufe 1</th><td class="zahl">etwa 12 °C</td></tr><tr><th scope="row">Stufe 2</th><td class="zahl">etwa 16 °C</td></tr><tr><th scope="row">Stufe 3</th><td class="zahl">etwa 20 °C</td></tr><tr><th scope="row">Stufe 4</th><td class="zahl">etwa 24 °C</td></tr><tr><th scope="row">Stufe 5</th><td class="zahl">etwa 28 °C</td></tr><tr><th scope="row">Ein Strich dazwischen</th><td class="zahl">etwa 1 °C mehr</td></tr></tbody></table></div>
-        <figure class="bildbox span-6 start-7"><img class="frame__img" src="img/f2-thermostat-1280.webp" sizes="(min-width: 1024px) 628px, 92vw" alt="Querschnitt durch ein Thermostatventil mit gefalteter Metalldose, Feder und Ventilstift" width="1280" height="720" loading="lazy" data-source="client" data-subject="f2-thermostat"></figure>
+        <figure class="bildbox span-6 start-7"><img class="frame__img" src="img/f2-thermostat-1280.webp" srcset="img/f2-thermostat-640.webp 640w, img/f2-thermostat-1280.webp 1280w" sizes="(min-width: 1024px) 860px, 130vw" alt="Querschnitt durch ein Thermostatventil mit gefalteter Metalldose, Feder und Ventilstift" width="1280" height="720" loading="lazy" data-source="client" data-subject="f2-thermostat"></figure>
       </div>
     </div>
   </section>
@@ -245,7 +309,7 @@ main > section.rechtstext { height: auto; min-height: 100svh; }
       <div class="section-head"><h2 id="heizkoerper-h">Wärmeabgabe am Plattenheizkörper</h2><p>Bei einem doppelten Plattenheizkörper mit Konvektorblechen geht weniger als ein Drittel der Wärme als Strahlung ab. Der größere Teil bewegt die Zimmerluft.</p></div>
       <div class="grid grid--top">
         <div class="span-5 text"><p>Hältst du die Hand vor das Blech, spürst du Wärmestrahlung. Über dem oberen Gitter steigt dagegen ein steter Strom warmer Luft auf.</p><p>Zwischen den beiden wasserführenden Platten sitzen gefaltete Bleche. Unten zieht kühle Raumluft hinein, erwärmt sich in den engen Schächten, steigt zur Decke, zieht durch den Raum und sinkt abgekühlt wieder zu Boden.</p><p>Das Heizwasser kühlt im Heizkörper nur um wenige Grad ab, etwa von 50 auf 43 Grad. Einzelplatten ohne Konvektorbleche geben einen höheren Anteil als Strahlung ab.</p></div>
-        <figure class="bildkarte span-6 start-7"><img class="frame__img" src="img/f2-heizkoerper-1280.webp" sizes="(min-width: 1024px) 628px, 92vw" alt="Blick von oben in die gefalteten Bleche zwischen den beiden Platten eines Heizkörpers" width="1280" height="720" loading="lazy" data-source="client" data-subject="f2-heizkoerper"></figure>
+        <figure class="bildkarte span-6 start-7"><img class="frame__img" src="img/f2-heizkoerper-1280.webp" srcset="img/f2-heizkoerper-640.webp 640w, img/f2-heizkoerper-1280.webp 1280w" sizes="(min-width: 1024px) 860px, 130vw" alt="Blick von oben in die gefalteten Bleche zwischen den beiden Platten eines Heizkörpers" width="1280" height="720" loading="lazy" data-source="client" data-subject="f2-heizkoerper"></figure>
       </div>
     </div>
   </section>
@@ -254,7 +318,7 @@ main > section.rechtstext { height: auto; min-height: 100svh; }
       <div class="section-head"><h2 id="ausdehnungsgefaess-h">Ausdehnungsgefäß und gluckernde Heizung</h2><p>Warmes Wasser braucht mehr Raum als kaltes. Ein Stahlbehälter mit Gummimembran fängt diesen Zuwachs auf, bei der Gasheizung genauso wie bei der Wärmepumpe.</p></div>
       <div class="grid grid--top">
         <div class="span-5 text"><p>Aus 100 Litern Wasser mit 10 Grad werden bei 50 Grad gut 101 Liter. Da die Rohre voll sind, drückt der zusätzliche Liter im Ausdehnungsgefäß eine Gummimembran gegen ein Stickstoffpolster. Kühlt die Anlage ab, schiebt das Gas das Wasser zurück.</p><p>Fehlt das Gaspolster, steigt der Druck beim Heizen bis zum Öffnen des Sicherheitsventils, und Wasser entweicht. Beim Abkühlen saugt die Anlage dann Luft an.</p><p>Diese Luft sammelt sich oben im Heizkörper: Das Blech bleibt dort kalt, und die Heizung gluckert. Auch undichte Verschraubungen oder zu niedriger Anlagendruck lösen Gluckern aus.</p></div>
-        <figure class="bildbox span-6 start-7"><img class="frame__img" src="img/f2-membran-1280.webp" sizes="(min-width: 1024px) 628px, 92vw" alt="Aufgeschnittenes Ausdehnungsgefäß im Heizungskeller mit Gummimembran und Manometer" width="1280" height="720" loading="lazy" data-source="client" data-subject="f2-membran"></figure>
+        <figure class="bildbox span-6 start-7"><img class="frame__img" src="img/f2-membran-1280.webp" srcset="img/f2-membran-640.webp 640w, img/f2-membran-1280.webp 1280w" sizes="(min-width: 1024px) 860px, 130vw" alt="Aufgeschnittenes Ausdehnungsgefäß im Heizungskeller mit Gummimembran und Manometer" width="1280" height="720" loading="lazy" data-source="client" data-subject="f2-membran"></figure>
       </div>
     </div>
   </section>
@@ -266,7 +330,7 @@ main > section.rechtstext { height: auto; min-height: 100svh; }
       <div class="section-head"><h2 id="waermepumpe-h">So holt eine Wärmepumpe Wärme aus Frostluft</h2><p>Im Außengerät einer Luft-Wasser-Wärmepumpe kreist ein Kältemittel wie Propan im geschlossenen Kreis. So nutzt die Heizung sogar Kälte unter null Grad.</p></div>
       <div class="grid grid--top">
         <div class="span-5 text"><ol class="folgeschritte"><li><span class="folgeschritte__nr">1.</span><span>Das flüssige Propan ist kälter als die Winterluft. Wärme fließt stets zum Kälteren, also nimmt das Propan der Außenluft Energie ab und verdampft.</span></li><li><span class="folgeschritte__nr">2.</span><span>Ein elektrischer Verdichter presst das Gas zusammen. Wie bei einer Fahrradpumpe wird der Dampf dabei stark erhitzt, heißer als das Heizungswasser.</span></li><li><span class="folgeschritte__nr">3.</span><span>Im Wärmetauscher gibt der heiße Dampf seine Energie durch dünne Metallwände ans Heizwasser ab und wird wieder flüssig.</span></li><li><span class="folgeschritte__nr">4.</span><span>Hinter dem Expansionsventil fällt der Druck ab. Das Propan kühlt eisig herunter und fließt zurück in die äußeren Lamellen.</span></li></ol><p>Die ausgeblasene Luft ist kälter als die angesaugte. Bei der Bauart Monoblock sitzt der komplette Kältekreis draußen, und nur isolierte Heizwasserrohre führen ins Haus.</p><p class="weiter-link"><a class="link" href="wie-funktioniert-eine-waermepumpe.html">Ausführliche Erklärung: Wie funktioniert eine Wärmepumpe?</a></p></div>
-        <figure class="bildtafel span-6 start-7"><img class="frame__img" src="img/f2-waermepumpe-1280.webp" sizes="(min-width: 1024px) 628px, 92vw" alt="Aufgeschnittene Luft-Wärmepumpe vor dem Haus mit Verdichter und leuchtendem Kältekreis" width="1280" height="720" loading="lazy" data-source="client" data-subject="f2-waermepumpe"></figure>
+        <figure class="bildtafel span-6 start-7"><img class="frame__img" src="img/f2-waermepumpe-1280.webp" srcset="img/f2-waermepumpe-640.webp 640w, img/f2-waermepumpe-1280.webp 1280w" sizes="(min-width: 1024px) 860px, 130vw" alt="Aufgeschnittene Luft-Wärmepumpe vor dem Haus mit Verdichter und leuchtendem Kältekreis" width="1280" height="720" loading="lazy" data-source="client" data-subject="f2-waermepumpe"></figure>
       </div>
     </div>
   </section>
@@ -275,7 +339,7 @@ main > section.rechtstext { height: auto; min-height: 100svh; }
       <div class="section-head"><h2 id="stromverbrauch-h">Stromverbrauch und Jahresarbeitszahl der Wärmepumpe</h2><p>Ein einfacher Heizdraht liefert je Kilowattstunde Strom genau eine Kilowattstunde Wärme. Eine Luft-Wärmepumpe schafft übers Jahr etwa das Dreifache.</p></div>
       <div class="grid grid--top fill">
         <div class="span-5 text"><p>Feldtests des Fraunhofer ISE in bestehenden Häusern zeigten im Schnitt 3,1 bis 3,4 Kilowattstunden Wärme je Kilowattstunde Strom für Heizung und Warmwasser zusammen. Selbst am kältesten Tag eines britischen Feldtests lag der mittlere Wert noch bei 2,4.</p><p>Ein elektrischer Heizstab springt nur im Notfall ein. In der Fraunhofer-Messung lag sein Anteil bei den Geräten mit Heizstab insgesamt bei 1,9 Prozent.</p><table class="zahlen"><caption class="sr-only">Gemessene Wärme je Kilowattstunde Strom im Feldtest</caption><thead><tr><th scope="col">Messreihe</th><th scope="col" class="zahl">Anlagen</th><th scope="col" class="zahl">Wärme / kWh Strom</th></tr></thead><tbody><tr><th scope="row">Fraunhofer ISE 2018/19</th><td class="zahl">29</td><td class="zahl">3,1 kWh</td></tr><tr><th scope="row">Fraunhofer ISE 2024</th><td class="zahl">49</td><td class="zahl">3,4 kWh</td></tr><tr><th scope="row">Feldtest UK, Jahreswert</th><td class="zahl">291</td><td class="zahl">2,8 bis 2,9 kWh</td></tr><tr><th scope="row">Feldtest UK, kältester Tag</th><td class="zahl">484</td><td class="zahl">2,4 kWh</td></tr></tbody></table></div>
-        <div class="frame frame--photo frame--fill span-6 start-7 szenen-bild"><img class="frame__img" src="img/f2-keller-1280.webp" sizes="(min-width: 1024px) 628px, 92vw" alt="Heizungskeller mit weißem Pufferspeicher, Umwälzpumpe und isolierten Rohren" width="1280" height="720" loading="lazy" data-source="client" data-subject="f2-keller"></div>
+        <div class="frame frame--photo frame--fill span-6 start-7 szenen-bild"><img class="frame__img" src="img/f2-keller-1280.webp" srcset="img/f2-keller-640.webp 640w, img/f2-keller-1280.webp 1280w" sizes="(min-width: 1024px) 860px, 130vw" alt="Heizungskeller mit weißem Pufferspeicher, Umwälzpumpe und isolierten Rohren" width="1280" height="720" loading="lazy" data-source="client" data-subject="f2-keller"></div>
       </div>
     </div>
   </section>
@@ -284,13 +348,13 @@ main > section.rechtstext { height: auto; min-height: 100svh; }
       <div class="section-head"><h2 id="abtauen-h">Wärmepumpe vereist und dampft beim Abtauen</h2><p>Bei feuchter Luft um den Gefrierpunkt friert Luftfeuchte an den kalten Lamellen fest. Die Steuerung erkennt das Eis und startet eine kurze Abtauphase.</p></div>
       <div class="grid grid--top">
         <div class="span-5 text"><p>Während des Abtauens stoppt der Ventilator, und ein Umschaltventil kehrt den Kältekreis kurz um. Das heiße Kältemittel strömt in die vereisten Lamellen und holt sich die nötige Wärme aus dem Heizwasser.</p><p>Weiße Wolken über dem Außengerät sind dabei feine Wassertröpfchen und kein Rauch. Ein Defekt liegt erst vor, wenn das Eis trotz Abtauen weiter wächst.</p><ul class="rows rows--spec folge-werte"><li><span class="rows__name">Typisches Wetter für Eis</span><span class="rows__value">feuchte Luft, +5 bis -5 °C</span></li><li><span class="rows__name">Dauer eines Abtauvorgangs</span><span class="rows__value">etwa 3 bis 15 Minuten</span></li><li><span class="rows__name">Häufigkeit</span><span class="rows__value">je nach Wetter mehrmals täglich</span></li><li><span class="rows__name">Bei strengem Frost</span><span class="rows__value">seltener wegen trockenerer Luft</span></li></ul></div>
-        <figure class="bildkarte span-6 start-7"><img class="frame__img" src="img/f2-eis-1280.webp" sizes="(min-width: 1024px) 628px, 92vw" alt="Nahaufnahme von feinen Eiskristallen an den Metalllamellen einer Wärmepumpe" width="1280" height="720" loading="lazy" data-source="client" data-subject="f2-eis"></figure>
+        <figure class="bildkarte span-6 start-7"><img class="frame__img" src="img/f2-eis-1280.webp" srcset="img/f2-eis-640.webp 640w, img/f2-eis-1280.webp 1280w" sizes="(min-width: 1024px) 860px, 130vw" alt="Nahaufnahme von feinen Eiskristallen an den Metalllamellen einer Wärmepumpe" width="1280" height="720" loading="lazy" data-source="client" data-subject="f2-eis"></figure>
       </div>
     </div>
   </section>
   <section class="section" id="fragen" aria-labelledby="fragen-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="fragen-h">Häufige Fragen zu Heizung</h2></div>
+      <div class="section-head"><h2 id="fragen-h">Häufige Fragen: Heizung</h2></div>
       <div class="faq"><div class="faq__item"><h3>Welche Stufe am Thermostat entspricht wie viel Grad?</h3><p>Stufe 3 steht als Richtwert für etwa 20 Grad, jeder Schritt entspricht rund 4 Grad. Stufe 2 liegt bei etwa 16 Grad, Stufe 4 bei 24 Grad und Stufe 5 bei 28 Grad.</p></div><div class="faq__item"><h3>Heizt die Heizung auf Stufe 5 schneller auf?</h3><p>Am Anfang nicht. Im kalten Zimmer steht das Ventil auf Stufe 3 und auf Stufe 5 vollständig offen. Stufe 3 regelt kurz vor 20 Grad ab, während Stufe 5 weiterheizt.</p></div><div class="faq__item"><h3>Warum gluckert meine Heizung?</h3><p>Meist hat sich Luft im Heizkörper gesammelt. Kommt die Luft nach dem Entlüften rasch wieder, steckt oft ein defektes Ausdehnungsgefäß oder zu niedriger Wasserdruck dahinter.</p></div><div class="faq__item"><h3>Warum bleibt der Heizkörper oben kalt?</h3><p>Luft steigt im Heizkörper nach oben und verdrängt das heiße Wasser. Nach dem Entlüften am kleinen Ventil strömt das Wasser wieder bis oben.</p></div><div class="faq__item"><h3>Warum hängen Heizkörper meist unter dem Fenster?</h3><p>An der Scheibe kühlt die Raumluft ab und sinkt nach unten. Die aufsteigende Warmluft des Heizkörpers mischt sich dort direkt mit der kalten Fallluft. In gut gedämmten Neubauten ist dieser Platz weniger wichtig.</p></div><div class="faq__item"><h3>Funktioniert eine Luft-Wärmepumpe bei Minusgraden?</h3><p>Ja. Das Kältemittel ist deutlich kälter als Frostluft und entzieht ihr weiter Wärme. Bei starkem Frost sinkt jedoch die Effizienz, weshalb das Gerät mehr Strom je Kilowattstunde Wärme braucht.</p></div><div class="faq__item"><h3>Ist meine Wärmepumpe kaputt, wenn sie vereist und dampft?</h3><p>In den meisten Fällen ist das der normale Abtauvorgang bei feuchtem Wetter um null Grad. Ein Fehler liegt erst vor, wenn das Eis nicht mehr wegtaut und weiter wächst.</p></div><div class="faq__item"><h3>Wie viel Strom verbraucht eine Wärmepumpe im Jahr?</h3><p>Übers Jahr benötigt eine Luft-Wärmepumpe rund ein Drittel der erzeugten Wärme als Strom: Für drei Kilowattstunden Wärme fällt etwa eine Kilowattstunde Strom an.</p></div></div>
     </div>
   </section>
@@ -299,14 +363,20 @@ main > section.rechtstext { height: auto; min-height: 100svh; }
       <div class="section-head"><h2 id="heizungsarten-h">Heizungsarten in deutschen Wohnungen</h2><p>Im Bestand liegt Gas vorn. Bei neu verkauften Heizungen erreichten Wärmepumpen im ersten Halbjahr 2026 bereits 55 Prozent Marktanteil.</p></div>
       <div class="grid grid--top">
         <div class="span-5 text"><table class="zahlen"><caption class="sr-only">Verteilung der Heizungsarten im Wohnungsbestand 2025</caption><thead><tr><th scope="col">Energieträger</th><th scope="col" class="zahl">Anteil der Wohnungen</th></tr></thead><tbody><tr><th scope="row">Gas</th><td class="zahl">56,1 %</td></tr><tr><th scope="row">Heizöl</th><td class="zahl">17,2 %</td></tr><tr><th scope="row">Fernwärme</th><td class="zahl">15,5 %</td></tr><tr><th scope="row">Wärmepumpe, Solar, Erdwärme</th><td class="zahl">4,5 %</td></tr><tr><th scope="row">Holz</th><td class="zahl">4,1 %</td></tr><tr><th scope="row">Strom</th><td class="zahl">2,5 %</td></tr><tr><th scope="row">Sonstige</th><td class="zahl">0,2 %</td></tr></tbody></table><p>Unabhängig von der Wärmequelle gilt laut Verbraucherzentrale: Jedes Grad weniger Raumtemperatur spart rund sechs Prozent Heizenergie. Woher das Wasser in deinen Hausleitungen stammt, erklärt Folge 3.</p><p class="weiter-link"><a class="link" href="woher-kommt-das-leitungswasser.html">Weiter zu Folge 3: Woher dein Leitungswasser kommt</a></p></div>
-        <figure class="bildtafel span-6 start-7"><img class="frame__img" src="img/f2-gas-1280.webp" sizes="(min-width: 1024px) 628px, 92vw" alt="Gastherme mit blauer Flamme neben einem Modell eines Mehrfamilienhauses" width="1280" height="720" loading="lazy" data-source="client" data-subject="f2-gas"></figure>
+        <figure class="bildtafel span-6 start-7"><img class="frame__img" src="img/f2-gas-1280.webp" srcset="img/f2-gas-640.webp 640w, img/f2-gas-1280.webp 1280w" sizes="(min-width: 1024px) 860px, 130vw" alt="Gastherme mit blauer Flamme neben einem Modell eines Mehrfamilienhauses" width="1280" height="720" loading="lazy" data-source="client" data-subject="f2-gas"></figure>
       </div>
     </div>
   </section>
-  <section class="section" id="quellen" aria-labelledby="quellen-h">
+  <section class="section frei" id="quellen" aria-labelledby="quellen-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="quellen-h">Quellen und Stand der Zahlen</h2><p>Stand: 28.12.2026. Alle Fakten sind unabhängig gegen die genannten Quellen geprüft.</p></div>
+      <div class="section-head"><h2 id="quellen-h">Quellen und Stand der Zahlen</h2><p>Stand: 01.01.2027. Alle Fakten sind unabhängig gegen die genannten Quellen geprüft.</p></div>
       <ul class="quellen"><li><a class="link" href="https://www.verbraucherzentrale.de/wissen/energie/heizen-und-warmwasser/heizkosten-sparen-thermostat-richtig-einstellen-und-wechseln-7940" target="_blank" rel="noopener">Verbraucherzentrale, Thermostat richtig einstellen</a><br>Thermostat-Stufen, Wärmestau, 6 % je Grad</li><li><a class="link" href="https://www.berliner-mieterverein.de/recht/infoblaetter/info-33-thermostatventile-regeln-die-raumtemperatur-funktionsweise-richtige-bedienung-fehler-stoerungen-und-mietrecht/" target="_blank" rel="noopener">Berliner Mieterverein, Infoblatt 33 zu Thermostatventilen</a><br>Ventilöffnung auf Stufe 3, Aufbau</li><li><a class="link" href="https://de.wikipedia.org/wiki/Thermostatventil" target="_blank" rel="noopener">Wikipedia, Thermostatventil</a><br>Füllung der Metalldose, Drosseln</li><li><a class="link" href="https://de.wikipedia.org/wiki/Heizkörper" target="_blank" rel="noopener">Wikipedia, Heizkörper</a><br>Strahlung und Konvektion, Platz unter dem Fenster</li><li><a class="link" href="https://www.co2online.de/modernisieren-und-bauen/heizung/heizkoerper/" target="_blank" rel="noopener">co2online, Heizkörper und Heizungspumpe</a><br>Luftstrom im Zimmer, Aufgabe der Pumpe</li><li><a class="link" href="https://help.iesve.com/ve2021/table_13_heat_emitter_radiant_fraction.htm" target="_blank" rel="noopener">IES, Tabelle zum Strahlungsanteil</a><br>Strahlungsanteil bei doppelten Plattenheizkörpern</li><li><a class="link" href="https://42watt.de/magazin/spreizung-warmepumpe" target="_blank" rel="noopener">42watt, Spreizung bei Wärmepumpen</a><br>Temperaturabfall im Heizkörper</li><li><a class="link" href="https://www.chemie.de/lexikon/Wasser_(Stoffdaten).html" target="_blank" rel="noopener">chemie.de, Stoffdaten von Wasser</a><br>Wärmeausdehnung von 10 auf 50 °C</li><li><a class="link" href="https://www.bosch-homecomfort.com/de/de/wohngebaeude/wissen/glossar/ausdehnungsgefaess/" target="_blank" rel="noopener">Bosch Home Comfort, Ausdehnungsgefäß</a><br>Membran, Stickstoffpolster, Sicherheitsventil</li><li><a class="link" href="https://www.enbw.com/blog/wohnen/energie-sparen/wenns-gluckert-heizung-entlueften-in-10-schritten/" target="_blank" rel="noopener">EnBW, Heizung entlüften</a><br>Luft im Heizkörper, Gluckern</li><li><a class="link" href="https://www.umweltbundesamt.de/umwelttipps-fuer-den-alltag/umweltfreundliches-heizen-dank-effizienter" target="_blank" rel="noopener">Umweltbundesamt, Heizen mit Wärmepumpe</a><br>Kältekreis, Propan, Heizstab</li><li><a class="link" href="https://www.viessmann.de/de/wissen/technik-und-systeme/luft-wasser-waermepumpe/funktion.html" target="_blank" rel="noopener">Viessmann, Funktion der Luft-Wasser-Wärmepumpe</a><br>Kreislauf des Kältemittels bei Frost</li><li><a class="link" href="https://www.ise.fraunhofer.de/de/forschungsprojekte/wp-qs-im-bestand.html" target="_blank" rel="noopener">Fraunhofer ISE, Feldtest WP-QS im Bestand 2024</a><br>Jahresarbeitszahlen 3,1 und 3,4, Heizstabanteil</li><li><a class="link" href="https://es.catapult.org.uk/wp-content/uploads/2023/03/EoH-Interim-Heat-Pump-Performance-Data-Analysis-Report-1.pdf" target="_blank" rel="noopener">Energy Systems Catapult, Zwischenbericht März 2023</a><br>Britischer Feldtest, Wert am kältesten Tag</li><li><a class="link" href="https://www.bosch-homecomfort.com/de/de/wohngebaeude/wissen/heizungsratgeber/waermepumpe/waermepumpe-vereist/" target="_blank" rel="noopener">Bosch Home Comfort, Wärmepumpe vereist</a><br>Abtauphase, Dauer, Ventilatorstopp</li><li><a class="link" href="https://1komma5.com/de/waermepumpe/vereisung/" target="_blank" rel="noopener">1Komma5°, Wärmepumpe vereist</a><br>Wasserdampf beim Abtauen, Defekt erkennen</li><li><a class="link" href="https://www.bdew.de/media/documents/Wohnungsbestand_Beheizungsstruktur_2025_online_o_dw_jaehrlich_CMi_19062026.pdf" target="_blank" rel="noopener">BDEW, Beheizungsstruktur Wohnungsbestand 2025</a><br>Heizungsarten in Deutschland</li><li><a class="link" href="https://www.bdh-industrie.de/fileadmin/user_upload/Downloads/PresseMeldungen/PM_BDH_Heizungsmarkt_legt_zu_11082026.pdf" target="_blank" rel="noopener">BDH, Pressemitteilung vom 11. August 2026</a><br>55 Prozent Wärmepumpen im Neugeschäft 2026</li></ul>
+    </div>
+  </section>
+  <section class="section frei ground-surface" id="mehr" aria-labelledby="mehr-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="mehr-h">Weitere Folgen</h2><p><a class="link" href="rund-ums-haus.html">Haustechnik einfach erklärt</a></p></div>
+      <div class="folgengrid folgengrid--3"><a class="tile folge__karte " href="wie-funktioniert-eine-waermepumpe.html"><div class="tile__media"><img class="frame__img" src="img/f2-waermepumpe-b-1280.webp" srcset="img/f2-waermepumpe-b-640.webp 640w, img/f2-waermepumpe-b-1280.webp 1280w" sizes="(min-width: 1024px) 420px, 92vw" alt="" width="1280" height="720" loading="lazy" data-source="client" data-subject="f2-waermepumpe-b"></div><div class="folge__text"><span class="folge__meta">Folge 2 · 12 Minuten · Video: 15. Januar 2027</span><h3 class="t-card">Wie funktioniert eine Wärmepumpe?</h3><p>Kältekreis mit Propan, Heizen bei Minusgraden, Jahresarbeitszahl, Stromverbrauch und Abtauen in 3D.</p></div></a><a class="tile folge__karte " href="woher-kommt-das-leitungswasser.html"><div class="tile__media"><img class="frame__img" src="img/f3-pumpe-1280.webp" srcset="img/f3-pumpe-640.webp 640w, img/f3-pumpe-1280.webp 1280w" sizes="(min-width: 1024px) 420px, 92vw" alt="Aufgeschnittene blaue Kreiselpumpe im Wasserwerk mit goldenem Laufrad und Dichtung" width="1280" height="720" loading="lazy" data-source="client" data-subject="f3-pumpe"></div><div class="folge__text"><span class="folge__meta">Folge 3 · 12 Minuten · Video: Anfang Februar 2027</span><h3 class="t-card">Woher kommt unser Trinkwasser?</h3><p>Vom Wasserhahn über Rohrnetz, Wasserwerk und Tiefbrunnen zurück bis zum Winterregen.</p></div></a><a class="tile folge__karte " href="wie-funktioniert-eine-klaeranlage.html"><div class="tile__media"><img class="frame__img" src="img/f5-hero-1920.webp" srcset="img/f5-hero-960.webp 960w, img/f5-hero-1920.webp 1920w" sizes="(min-width: 1024px) 420px, 92vw" alt="Silberne, eiförmige Faultürme eines Klärwerks unter blauem Himmel" width="1920" height="1080" loading="lazy" data-source="client" data-subject="f5-hero"></div><div class="folge__text"><span class="folge__meta">Folge 5 · 12 Minuten · Video: Februar 2027</span><h3 class="t-card">Was passiert nach der Toilettenspülung?</h3><p>In einer Großstadt rund 25 Stunden vom Spülkasten bis in den Fluss.</p></div></a></div>
     </div>
   </section>
 </main>
@@ -314,18 +384,18 @@ main > section.rechtstext { height: auto; min-height: 100svh; }
   <div class="wrap">
     <div class="closing__cta close--word">
       <div class="section-head--split">
-        <div><h2 id="close-h">Folge 2: Warum wird die Heizung warm?</h2><p class="t-lead">Die komplette 3D-Folge ist fertig gerendert und erscheint bald kostenlos auf YouTube.</p></div>
-        <a class="btn btn--primary" href="https://www.youtube.com/@DasInnereDerDinge" target="_blank" rel="noopener">YouTube-Kanal öffnen<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        <div><h2 id="close-h">Neue Folgen kostenlos auf YouTube</h2><p class="t-lead">Abonniere den Kanal, dann verpasst du keine.</p></div>
+        <a class="btn btn--primary" href="https://www.youtube.com/@DasInnereDerDinge" target="_blank" rel="noopener">Kanal öffnen<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
       <p class="close__word" aria-hidden="true">Das Innere der Dinge</p>
     </div>
     <div class="closing__links">
       <div class="grid">
-        <div class="span-6 stack-4"><p class="footer__lede">Eine deutsche 3D-Wissensserie von Ronald Markworth auf <a class="link" href="https://www.youtube.com/@DasInnereDerDinge" target="_blank" rel="noopener">YouTube (@DasInnereDerDinge)</a>.</p></div>
-        <div class="span-3 footer__col"><h3>Folgen</h3><ul><li><a href="woher-kommt-benzin.html">Benzin</a></li><li><a href="warum-wird-die-heizung-warm.html">Heizung</a></li><li><a href="woher-kommt-das-leitungswasser.html">Leitungswasser</a></li><li><a href="wie-funktioniert-ein-benzinmotor.html">Benzinmotor</a></li><li><a href="wie-funktioniert-eine-waermepumpe.html">Wärmepumpe</a></li></ul></div>
+        <div class="span-3 stack-4"><p class="footer__lede">Eine deutsche 3D-Wissensserie von Ronald Markworth auf <a class="link" href="https://www.youtube.com/@DasInnereDerDinge" target="_blank" rel="noopener">YouTube (@DasInnereDerDinge)</a>.</p></div>
+        <div class="span-2 footer__col"><h3><a href="rund-ums-auto.html">Rund ums Auto</a></h3><ul><li><a href="woher-kommt-benzin.html">Benzin</a></li><li><a href="wie-funktioniert-ein-benzinmotor.html">Benzinmotor</a></li><li><a href="wie-funktioniert-ein-automatikgetriebe.html">Automatikgetriebe</a></li></ul></div><div class="span-2 footer__col"><h3><a href="rund-ums-haus.html">Rund ums Haus</a></h3><ul><li><a href="warum-wird-die-heizung-warm.html">Heizung</a></li><li><a href="wie-funktioniert-eine-waermepumpe.html">Wärmepumpe</a></li><li><a href="woher-kommt-das-leitungswasser.html">Leitungswasser</a></li><li><a href="wie-funktioniert-eine-klaeranlage.html">Toilette und Kläranlage</a></li></ul></div><div class="span-2 footer__col"><h3><a href="handy-und-ki.html">Handy und KI</a></h3><ul><li><a href="wie-funktioniert-ein-ki-chip.html">KI-Chip</a></li><li><a href="handy-geht-bei-20-prozent-aus.html">Handy-Akku</a></li></ul></div>
         <div class="span-3 footer__col"><h3>Rechtliches</h3><ul><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul></div>
       </div>
-      <div class="footer__legal"><span>&copy; 2026 Ronald Markworth</span><span>Bilder in 3D gebaut, Stimme digital erzeugt</span></div>
+      <div class="footer__legal"><span>&copy; 2027 Ronald Markworth</span><span>Bilder in 3D gebaut, Stimme digital erzeugt</span></div>
     </div>
   </div>
 </footer>
